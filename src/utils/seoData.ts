@@ -51,15 +51,16 @@ function formatParagraphs(text?: string): string {
 }
 
 function renderContactSection(): string {
-  // Street address is intentionally omitted here until the owner confirms
-  // which candidate address (102 North Mine St vs 100 N Breton St) is the official office.
+  // Represented as a service-area business based in Potosi, MO until the owner
+  // confirms whether a private client-facing street address should be published.
   return `
       <section id="contact">
         <h2>Contact ${escapeHtml(BUSINESS.legalName)} — 24/7 Dispatch</h2>
         <p><strong>Phone (Call or Text 24/7):</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
         <p><strong>Email:</strong> <a href="mailto:${escapeHtml(EMAIL_ADDRESS)}">${escapeHtml(EMAIL_ADDRESS)}</a></p>
-        <p><strong>Service Base:</strong> ${escapeHtml(BUSINESS.location.locality)}, ${escapeHtml(BUSINESS.location.region)}</p>
+        <p><strong>Service Base:</strong> ${escapeHtml(BUSINESS.location.displayLabel)}</p>
         <p><strong>Hours:</strong> ${escapeHtml(BUSINESS.hoursDescription)}</p>
+        <p><strong>Notice:</strong> ${escapeHtml(BUSINESS.legalDisclaimer)}</p>
       </section>`;
 }
 
@@ -103,12 +104,13 @@ function buildPrimaryOrganizationNode() {
   };
 }
 
-function buildPrimaryLegalServiceNode(includeFullAreaServed = false) {
+function buildPrimaryBusinessNode(includeFullAreaServed = false) {
   const node: Record<string, any> = {
-    "@type": "LegalService",
-    "@id": BUSINESS.schemaIds.legalService,
+    "@type": "LocalBusiness",
+    "@id": BUSINESS.schemaIds.business,
     "name": BUSINESS.legalName,
     "description": `24-hour Missouri bail bond services across ${BUSINESS.primaryCountiesCount} primary Missouri counties.`,
+    "disambiguatingDescription": BUSINESS.legalDisclaimer,
     "url": `${SITE_URL}/`,
     "image": LOGO_IMAGE,
     "telephone": PHONE_INTL,
@@ -222,15 +224,15 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
     },
     {
       question: `How long does the bail release process take at ${details.jailName}?`,
-      answer: `Release schedules at the ${details.jailName} in ${details.countySeat} generally take between 1 to 3 hours once our certified agent delivers the approved surety or cash filing. Actual transit times depend on active duty intake volumes and court schedules.`
+      answer: `${BUSINESS.releaseTimelineNote} Release processing at the ${details.jailName} in ${details.countySeat} depends entirely on facility staff and court schedules.`
     },
     {
       question: `Does Jody Story accept flexible payment plans in ${county.name}?`,
-      answer: `Yes, we understand that sudden legal problems are stressful and expensive. We offer customizable financing plans with low down payments and installment configurations suited to your home budget. We service all of ${county.name} with honest, completely transparent, non-interest terms for qualifying clients.`
+      answer: `Yes, we understand that sudden arrests are stressful and unexpected. We offer payment plan options for qualifying co-signers in ${county.name}. Terms are reviewed before signing.`
     },
     {
       question: `What types of bail bonds does Jody Story handle in ${county.name}?`,
-      answer: `We handle all types of bonds across ${county.name} and ${county.circuit}, including Felony charges, Misdemeanors, DWI / DUI, Traffic Warrants, Failure to Appear (FTA), Domestic incidents, and Drug charges.`
+      answer: `We handle bail bonds across ${county.name} and ${county.circuit}, including felony, misdemeanor, DWI/DUI, traffic warrant, and failure-to-appear (FTA) bonds.`
     }
   ];
 
@@ -243,7 +245,7 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
 
   const schemaGraph = [
     buildPrimaryOrganizationNode(),
-    buildPrimaryLegalServiceNode(false),
+    buildPrimaryBusinessNode(false),
     buildWebSiteNode(),
     {
       "@type": "Service",
@@ -253,7 +255,7 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
       "description": `24-hour bail bond services serving ${county.name}, Missouri (${county.circuit}).`,
       "url": canonicalUrl,
       "provider": {
-        "@id": BUSINESS.schemaIds.legalService
+        "@id": BUSINESS.schemaIds.business
       },
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -420,12 +422,12 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
     {
       question: `How long does the bail release process take in ${city.name}?`,
       answer: countyDetails
-        ? `Release schedules at the ${countyDetails.jailName} in ${countyDetails.countySeat} generally take between 1 to 3 hours once our certified agent delivers the approved surety or cash filing.`
-        : "Standard releases typically range between 1 and 3 hours from the moment our agent registers the authorized bond paperwork with the correctional officers on duty."
+        ? `${BUSINESS.releaseTimelineNote} Timing at the ${countyDetails.jailName} in ${countyDetails.countySeat} depends on jail staff and active intake volume.`
+        : BUSINESS.releaseTimelineNote
     },
     {
       question: `Does Jody Story offer payment plans in ${city.name}?`,
-      answer: `Yes, we understand that sudden legal problems are stressful and expensive. We offer customizable financing plans with low down payments and installment configurations suited to your home budget.`
+      answer: `Yes, we offer payment plan options for qualifying co-signers in ${city.name}. All terms are explained before signing.`
     }
   ];
 
@@ -439,7 +441,7 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
 
   const schemaGraph = [
     buildPrimaryOrganizationNode(),
-    buildPrimaryLegalServiceNode(false),
+    buildPrimaryBusinessNode(false),
     buildWebSiteNode(),
     {
       "@type": "Service",
@@ -449,7 +451,7 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
       "description": `24-hour bail bond services serving ${city.name} and ${city.countyName}, Missouri.`,
       "url": canonicalUrl,
       "provider": {
-        "@id": BUSINESS.schemaIds.legalService
+        "@id": BUSINESS.schemaIds.business
       },
       "areaServed": {
         "@type": "City",
@@ -512,7 +514,7 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
     </header>
     <main>
       <section>
-        <h2>Fast Jail Release &amp; Legal Overview for ${escapeHtml(city.name)}</h2>
+        <h2>Fast Jail Release &amp; Local Overview for ${escapeHtml(city.name)}</h2>
         ${cityExtended?.overview
           ? formatParagraphs(cityExtended.overview)
           : `<p>${escapeHtml(`Arrests in ${city.name} require immediate, professional bail bond intervention. Jody Story Bail Bonds provides 24/7 coverage across ${city.countyName} (${city.circuit}).`)}</p>`}
@@ -596,7 +598,7 @@ export function getSeoForHome(): SeoMetadata {
 
   const schemaGraph = [
     buildPrimaryOrganizationNode(),
-    buildPrimaryLegalServiceNode(true),
+    buildPrimaryBusinessNode(true),
     buildWebSiteNode(),
     {
       "@type": "WebPage",
@@ -605,7 +607,7 @@ export function getSeoForHome(): SeoMetadata {
       "name": title,
       "description": description,
       "isPartOf": { "@id": BUSINESS.schemaIds.website },
-      "about": { "@id": BUSINESS.schemaIds.legalService },
+      "about": { "@id": BUSINESS.schemaIds.business },
       "breadcrumb": { "@id": `${SITE_URL}/#breadcrumb` }
     },
     {
@@ -656,7 +658,7 @@ export function getSeoForHome(): SeoMetadata {
           <li><strong>Call 24/7 Dispatch:</strong> Contact Jody Story at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</li>
           <li><strong>Verify Charges &amp; Bond:</strong> Have the defendant's full legal name, date of birth, jail facility, and charges or bail amount if known.</li>
           <li><strong>Payment Arrangements:</strong> Standard 10% non-refundable bail bond premium, with flexible payment plans available.</li>
-          <li><strong>Post Bond &amp; Release:</strong> Once paperwork is complete and the bond is posted, release typically takes 2 to 6 hours depending on jail staffing and processing speed.</li>
+          <li><strong>Post Bond &amp; Release:</strong> Once paperwork is complete and the bond is posted, ${escapeHtml(BUSINESS.releaseTimelineNote)}</li>
         </ol>
       </section>
       <section id="service-areas">

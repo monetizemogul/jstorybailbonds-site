@@ -94,7 +94,7 @@ export const countyDetailsMap: Record<string, DetailedCountyInfo> = {
     nearbyStreets: 'Bruns Ln, E Main St, Washington Ave, and Highway 50',
     localCourts: ['20th Judicial Circuit Court - Franklin County', 'Union Municipal Court', 'Washington Municipal Court'],
     majorCities: ['Union', 'Washington', 'Pacific', 'Sullivan', 'St. Clair'],
-    customIntro: "In Union, Washington, Pacific, Sullivan, and St. Clair, Jody Story Bail Bonds delivers round-the-clock bail release services. We work closely with the Franklin County Adult Detention Center to guarantee quick dispatch.",
+    customIntro: "In Union, Washington, Pacific, Sullivan, and St. Clair, Jody Story Bail Bonds provides round-the-clock bail bond assistance for Franklin County Adult Detention Center bookings.",
     localProcedures: 'Bail bonds are lodged 24/7 at the Franklin County Adult Detention Center in Union. Our bondsmen submit state-compliant surety bonds to minimize wait time.',
     extendedContent: tier1Data['franklin']
   },

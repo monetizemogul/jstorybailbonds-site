@@ -4,12 +4,13 @@ import { counties } from '../pages/counties';
 import { cities } from '../pages/cities';
 import Logo from './Logo';
 import { getCityUrl } from '../utils/urls';
+import { BUSINESS } from '../config/business';
 
 export default function Footer() {
   const trustBadges = [
-    { icon: <ShieldCheck className="w-4 h-4" />, label: "Licensed" },
-    { icon: <Award className="w-4 h-4" />, label: "Insured" },
-    { icon: <Clock className="w-4 h-4" />, label: "24/7 Service" },
+    { icon: <ShieldCheck className="w-4 h-4" />, label: "Missouri Bail Bonds" },
+    { icon: <Award className="w-4 h-4" />, label: BUSINESS.serviceAreaShortLabel },
+    { icon: <Clock className="w-4 h-4" />, label: "24/7 Dispatch" },
     { icon: <Lock className="w-4 h-4" />, label: "Confidential" },
   ];
 
@@ -32,10 +33,11 @@ export default function Footer() {
             </p>
             <div className="space-y-4 text-[10px] uppercase tracking-widest font-bold text-gray-500">
               <div>
-                <p className="text-brand-accent mb-1 uppercase tracking-widest">Office HQ</p>
-                <p className="text-white/80">102 North Mine St, Potosi, MO 63664</p>
+                <p className="text-brand-accent mb-1 uppercase tracking-widest">Service Base</p>
+                <p className="text-white/80">{BUSINESS.location.displayLabel}</p>
               </div>
-              <p>Direct 24/7: <span className="text-brand-accent font-mono text-xs">(573) 854-9264</span></p>
+              <p>Direct 24/7: <a href={BUSINESS.phone.href} className="text-brand-accent font-mono text-xs hover:text-white transition-colors">{BUSINESS.phone.display}</a></p>
+              <p>Email: <a href={`mailto:${BUSINESS.email}`} className="text-white/80 normal-case tracking-normal hover:text-brand-accent transition-colors">{BUSINESS.email}</a></p>
             </div>
           </div>
           
@@ -44,7 +46,7 @@ export default function Footer() {
             <ul className="space-y-4 text-brand-text-dim text-[11px] uppercase tracking-widest font-medium">
               <li><Link to="/#how-it-works" className="hover:text-brand-accent transition-colors">Process Guide</Link></li>
               <li><Link to="/#calculator" className="hover:text-brand-accent transition-colors">Fee Calculator</Link></li>
-              <li><Link to="/#faq" className="hover:text-brand-accent transition-colors">Legal FAQ</Link></li>
+              <li><Link to="/#faq" className="hover:text-brand-accent transition-colors">Bail Bond FAQ</Link></li>
               <li><Link to="/#contact" className="hover:text-brand-accent transition-colors">Contact Agent</Link></li>
             </ul>
           </div>
@@ -96,15 +98,15 @@ export default function Footer() {
         
         <div className="bg-brand-muted/50 border-l-4 border-brand-accent p-6 mb-12">
           <p className="text-[11px] md:text-xs text-brand-text-dim leading-relaxed font-medium uppercase tracking-wider">
-            <span className="text-brand-accent font-black">Legal Disclaimer:</span> Jody Story Bail Bonds LLC is a licensed bail bond agency in Missouri. We provide surety services specifically related to bail bonds. <span className="text-white decoration-brand-accent underline underline-offset-4 decoration-2">We do not provide legal advice, legal representations, or any form of professional legal counsel.</span> Information provided on this website is for educational purposes only. Users should consult with a licensed attorney for all legal matters and case-specific advice.
+            <span className="text-brand-accent font-black">Legal Disclaimer:</span> {BUSINESS.legalName} is a Missouri bail bond agency. We assist with bail bonds only. <span className="text-white decoration-brand-accent underline underline-offset-4 decoration-2">We do not provide legal advice, legal representation, or any form of attorney counsel.</span> Information provided on this website is for general informational purposes only. Consult a licensed Missouri attorney for legal matters and case-specific advice.
           </p>
         </div>
 
         <div className="pt-4 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] uppercase tracking-[0.2em] text-gray-600 font-bold">
-          <p>© {new Date().getFullYear()} Jody Story Bail Bonds LLC. Licensed & Insured Agent.</p>
+          <p>© {new Date().getFullYear()} {BUSINESS.legalName}. All Rights Reserved.</p>
           <div className="flex gap-10">
-            <span>Security Verified</span>
-            <span className="text-brand-accent italic font-serif lowercase tracking-wider">discretion guaranteed</span>
+            <span>24/7 Dispatch</span>
+            <span className="text-brand-accent italic font-serif lowercase tracking-wider">confidential &amp; discreet</span>
           </div>
         </div>
       </div>

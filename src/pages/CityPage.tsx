@@ -168,8 +168,8 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
                     <Scale className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">{city.countyName} Judicial Experts</h3>
-                    <p className="text-xs text-brand-text-dim leading-relaxed">Deep knowledge of local {city.name} municipal court procedures and county detention protocol.</p>
+                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">{city.countyName} Bond Procedures</h3>
+                    <p className="text-xs text-brand-text-dim leading-relaxed">Familiarity with {city.name} and {city.countyName} detention center bonding procedures.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 sm:gap-6">
@@ -177,8 +177,8 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
                     <ShieldCheck className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">100% Discreet & Confidential</h3>
-                    <p className="text-xs text-brand-text-dim leading-relaxed">Your family's privacy and dignity are strictly protected throughout the entire release process in {city.name}.</p>
+                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">Discreet &amp; Confidential</h3>
+                    <p className="text-xs text-brand-text-dim leading-relaxed">Your family's privacy and dignity are respected throughout the bail bond process in {city.name}.</p>
                   </div>
                 </div>
               </div>

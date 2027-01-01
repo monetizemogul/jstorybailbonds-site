@@ -19,8 +19,8 @@ const steps = [
     icon: Lock,
   },
   {
-    title: "Rapid Release",
-    description: "We post the bond and work with the facility to ensure the fastest possible release.",
+    title: "Bond Posting & Release",
+    description: "We submit the required bond paperwork to the facility. Release timing depends on jail staffing and processing.",
     icon: CheckCircle2,
   },
 ];
@@ -88,17 +88,17 @@ export default function Process() {
               {/* Document Header */}
               <div className="relative z-10 flex justify-between items-start">
                 <div>
-                  <span className="text-[9px] uppercase font-mono tracking-widest text-[#00D2FF]/85">Missouri Judicial Bond Decree</span>
+                  <span className="text-[9px] uppercase font-mono tracking-widest text-[#00D2FF]/85">Illustrative Process Summary</span>
                   <h4 className="font-serif text-lg leading-tight text-white tracking-wide mt-1 font-semibold uppercase">
                     Jody Story <span className="text-brand-accent font-normal italic font-serif">Bail Bonds</span>
                   </h4>
-                  <p className="text-[7px] text-[#E0E4EC]/40 uppercase tracking-[0.2em] mt-0.5">Licensed & Registered State Bondsman LLC</p>
+                  <p className="text-[7px] text-[#E0E4EC]/40 uppercase tracking-[0.2em] mt-0.5">Service-Area Bail Bond Agency • Potosi, MO</p>
                 </div>
                 <div className="text-right">
                   <div className="inline-block px-1.5 py-0.5 border border-brand-accent/30 bg-brand-accent/5 text-[8px] font-mono font-bold text-brand-accent tracking-widest uppercase rounded">
-                    BOND #7783496
+                    SAMPLE GUIDE
                   </div>
-                  <div className="text-[7px] font-mono text-[#E0E4EC]/40 mt-1">STATUS: SECURED & ACTIVE</div>
+                  <div className="text-[7px] font-mono text-[#E0E4EC]/40 mt-1">NOT A COURT DOCUMENT</div>
                 </div>
               </div>
 
@@ -109,19 +109,19 @@ export default function Process() {
               <div className="relative z-10 grid grid-cols-2 gap-4 my-1 text-left">
                 <div className="space-y-2">
                   <div>
-                    <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Primary Jurisdictions</span>
-                    <span className="block text-[10px] font-bold text-white tracking-wide font-sans mt-0.5">Washington • St. Francois • Jefferson Counties</span>
+                    <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Primary Service Areas</span>
+                    <span className="block text-[10px] font-bold text-white tracking-wide font-sans mt-0.5">Washington • St. Francois • Iron &amp; 8 More</span>
                   </div>
                   <div>
-                    <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Circuit Court Districts</span>
-                    <span className="block text-[10px] font-bold text-[#00D2FF] tracking-wide font-sans mt-0.5">Circuit 24, 23, 18 @ 10% Statutory Premium</span>
+                    <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Judicial Circuits Covered</span>
+                    <span className="block text-[10px] font-bold text-[#00D2FF] tracking-wide font-sans mt-0.5">Circuits 20, 24, 35 &amp; 42 • Typical 10% Premium</span>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <div>
-                    <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Bail Release Guarantee</span>
+                    <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Release Timing Note</span>
                     <p className="text-[9px] text-[#E0E4EC]/70 leading-relaxed font-serif italic mt-0.5 font-normal">
-                      "Immediate judicial filing and processing in compliance with State legal divisions."
+                      "Release times vary by detention facility staffing, booking volume, and court processing."
                     </p>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function Process() {
 
               {/* Document Footer: Seal & Signatures & Brass Keys */}
               <div className="relative z-10 flex justify-between items-end mt-1">
-                {/* Official Stamp */}
+                {/* Decorative Emblem */}
                 <div className="flex items-center gap-3">
                   <div className="relative w-11 h-11 border border-brand-accent/30 rounded-full flex items-center justify-center bg-brand-surface/40 hover:scale-105 transition-transform duration-300">
                     <div className="absolute inset-0.5 border border-dashed border-brand-accent/20 rounded-full" />
@@ -143,15 +143,15 @@ export default function Process() {
                     <span className="absolute text-[5px] font-bold text-brand-accent tracking-tighter uppercase scale-75">J. S. BAIL</span>
                   </div>
                   <div>
-                    <span className="block text-[6px] font-mono text-[#E0E4EC]/30">ISSUED IN COMPLIANCE BY</span>
+                    <span className="block text-[6px] font-mono text-[#E0E4EC]/30">24/7 DISPATCH</span>
                     <span className="block text-[11px] font-serif italic font-bold tracking-wide text-brand-accent mt-0.5">Jody Story</span>
-                    <span className="block text-[5px] font-mono text-brand-primary uppercase tracking-widest leading-none">Registered Bondsman</span>
+                    <span className="block text-[5px] font-mono text-brand-primary uppercase tracking-widest leading-none">Bail Bonds LLC</span>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="block text-[6px] font-mono text-[#E0E4EC]/30">LEGAL COMPLIANCE SEAL</span>
-                  <span className="block text-[9px] font-mono text-white/80 uppercase tracking-widest mt-1">STATE APPROVED</span>
+                  <span className="block text-[6px] font-mono text-[#E0E4EC]/30">NOT A LAW FIRM</span>
+                  <span className="block text-[9px] font-mono text-white/80 uppercase tracking-widest mt-1">BAIL BONDS ONLY</span>
                 </div>
               </div>
 
@@ -210,22 +210,22 @@ export default function Process() {
             </div>
           </div>
           <div>
-            <h3 className="text-2xl font-serif text-white italic font-bold mb-6 italic underline decoration-brand-accent/30 underline-offset-8">Dedicated Representation.</h3>
+            <h3 className="text-2xl font-serif text-white italic font-bold mb-6 underline decoration-brand-accent/30 underline-offset-8">Dedicated Bail Bond Assistance.</h3>
             <p className="text-brand-text-dim text-sm leading-relaxed mb-8 uppercase tracking-[0.15em] font-bold">
-              We aren't just agents; we are your advocates. Jody Story Bail Bonds LLC specializes in complex cases requiring immediate attention and absolute confidentiality.
+              Jody Story Bail Bonds LLC helps families navigate the bail bond process 24/7 with discreet, respectful service. We are a bail bond agency—not a law firm—and do not provide legal advice or attorney representation.
             </p>
             <div className="space-y-4">
               <div className="flex items-center gap-4 text-xs font-bold text-white uppercase tracking-widest">
                 <div className="w-2 h-2 bg-brand-accent" />
-                Legal Paperwork Specialists
+                Clear Bond Paperwork Guidance
               </div>
               <div className="flex items-center gap-4 text-xs font-bold text-white uppercase tracking-widest">
                 <div className="w-2 h-2 bg-brand-accent" />
-                Direct Court Liaisons
+                Local Jail Intake Coordination
               </div>
               <div className="flex items-center gap-4 text-xs font-bold text-white uppercase tracking-widest">
                 <div className="w-2 h-2 bg-brand-accent" />
-                No Hidden Processing Fees
+                Transparent 10% Standard Premium Terms
               </div>
             </div>
           </div>

@@ -7,7 +7,7 @@ A full-stack web application for Jody Story Bail Bonds providing 24/7 bail bond 
 ## 🚀 Features
 
 - **Full-Stack Express + Vite Architecture**: Ultra-fast server-rendered SPA handling dynamic routes, canonical tag injection, and sitemap generation.
-- **Dynamic County & City Routing**: Detailed pages for over 20+ Missouri counties and cities with customized SEO schemas (`BreadcrumbList`, `LegalService`, `FAQPage` JSON-LD).
+- **Dynamic County & City Routing**: Detailed pages for 11 primary Missouri counties and 16 cities with customized SEO schemas (`BreadcrumbList`, `LocalBusiness`, `Service`, `FAQPage` JSON-LD).
 - **SEO & Canonical URL Handling**: Dynamic sitemap builder (`scripts/generateSitemap.ts`) and automatic server-side head metadata injection.
 - **24/7 Jail Release & Contact**: Fast contact form with optional Resend API email integration.
 - **Fully Responsive & Accessible**: Custom Tailwind CSS styling and Lucide icons.

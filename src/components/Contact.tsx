@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { counties } from '../pages/counties';
+import { BUSINESS } from '../config/business';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name is required").max(100, "Name too long"),
@@ -41,7 +42,7 @@ export default function Contact() {
         `Message Details:\n${data.message}\n\n` +
         `Submitted on: ${new Date().toLocaleString()}`;
 
-      const mailtoUrl = `mailto:jodystory95@yahoo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoUrl = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       
       // Open default email application
       window.location.href = mailtoUrl;
@@ -63,9 +64,9 @@ export default function Contact() {
             <div className="mb-12 p-6 bg-brand-accent/10 border border-brand-accent/20">
               <span className="text-[10px] uppercase font-bold tracking-[0.3em] text-brand-accent mb-2 block">Emergency Hotline</span>
               <p className="text-white text-lg font-serif italic mb-4">Need help right now? Our agents are standing by 24/7 for immediate jail release.</p>
-              <a href="tel:5738549264" className="inline-flex items-center gap-3 text-brand-accent font-mono font-bold text-xl hover:text-white transition-colors">
+              <a href={BUSINESS.phone.href} className="inline-flex items-center gap-3 text-brand-accent font-mono font-bold text-xl hover:text-white transition-colors">
                 <Phone className="w-5 h-5" />
-                573-854-9264
+                {BUSINESS.phone.display}
               </a>
             </div>
 
@@ -74,7 +75,7 @@ export default function Contact() {
               Reliable <span className="text-brand-accent italic font-bold">Assistance</span>
             </h2>
             <p className="text-brand-text-dim mb-16 text-lg leading-relaxed font-light">
-              Our agents are positioned for immediate deployment across the region. Discreet, professional, and rapid response at any hour.
+              Mobile bail bond dispatch {BUSINESS.serviceAreaLabel.toLowerCase()}. Discreet, professional service 24 hours a day.
             </p>
             
             <div className="space-y-12">
@@ -83,9 +84,9 @@ export default function Contact() {
                   <Phone className="w-5 h-5 text-brand-accent -rotate-45 group-hover:rotate-0 transition-all" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-2 font-mono">Immediate Line</div>
-                  <div className="text-2xl font-mono font-bold text-white tracking-tight">573-854-9264</div>
-                  <div className="text-[10px] text-brand-accent/60 uppercase tracking-widest mt-1 font-bold">Direct & Anonymous</div>
+                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-2 font-mono">24/7 Dispatch Line</div>
+                  <div className="text-2xl font-mono font-bold text-white tracking-tight">{BUSINESS.phone.display}</div>
+                  <div className="text-[10px] text-brand-accent/60 uppercase tracking-widest mt-1 font-bold">Call or Text 24/7</div>
                 </div>
               </div>
               
@@ -94,8 +95,8 @@ export default function Contact() {
                   <Mail className="w-5 h-5 text-brand-accent -rotate-45 group-hover:rotate-0 transition-all" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-2 font-mono">Secure Email</div>
-                  <a href="mailto:jodystory95@yahoo.com" className="text-2xl font-serif italic font-bold text-white tracking-tight underline decoration-brand-accent/30 hover:decoration-brand-accent transition-all cursor-pointer">jodystory95@yahoo.com</a>
+                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-2 font-mono">Email</div>
+                  <a href={`mailto:${BUSINESS.email}`} className="text-2xl font-serif italic font-bold text-white tracking-tight underline decoration-brand-accent/30 hover:decoration-brand-accent transition-all cursor-pointer">{BUSINESS.email}</a>
                 </div>
               </div>
 
@@ -104,9 +105,9 @@ export default function Contact() {
                   <MapPin className="w-5 h-5 text-brand-accent -rotate-45 group-hover:rotate-0 transition-all" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-2 font-mono">Headquarters</div>
-                  <div className="text-2xl font-serif text-white/80 font-normal">102 North Mine St</div>
-                  <div className="text-[10px] text-brand-muted uppercase tracking-widest mt-1">Potosi, MO 63664</div>
+                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-2 font-mono">Service Area Base</div>
+                  <div className="text-2xl font-serif text-white/80 font-normal">{BUSINESS.location.locality}, {BUSINESS.location.region}</div>
+                  <div className="text-[10px] text-brand-muted uppercase tracking-widest mt-1">Service-Area Business • {BUSINESS.serviceAreaShortLabel}</div>
                 </div>
               </div>
             </div>
@@ -277,9 +278,9 @@ export default function Contact() {
                     By submitting this form, you agree to our <a href="#privacy" className="underline hover:text-brand-accent">Privacy Policy</a>.
                   </p>
                   <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-2">
-                    <span className="text-brand-accent">Disclaimer:</span> We do not provide legal advice. Please consult an attorney for legal matters.
+                    <span className="text-brand-accent">Disclaimer:</span> {BUSINESS.legalDisclaimer}
                   </p>
-                  <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-2">Agents typically respond in under 15 minutes.</p>
+                  <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-2">Call 24/7 for fastest assistance; response and jail release times vary by facility and call volume.</p>
                 </motion.form>
               )}
             </AnimatePresence>

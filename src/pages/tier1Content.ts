@@ -33,7 +33,7 @@ After you sign the paperwork and pay the fee, our agent takes the documents stra
       },
       {
         question: "How quickly can someone be released from the jail in Potosi?",
-        answer: "Because we are based directly in the Washington County area, our dispatch time is nearly immediate. Once we submit the signed surety documents to the jail, the administrative processing and physical release typically take between 1 to 3 hours, depending on jail volume and shift changes."
+        answer: "Because Washington County is our home base, we can coordinate promptly after you call. Once signed bond documents are submitted to the jail, release times vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours—and cannot be guaranteed."
       },
       {
         question: "What happens if the defendant misses a court date at the 24th Judicial Circuit?",
@@ -221,7 +221,7 @@ The deputies review our documents, and the release process begins. We stay on-si
       },
       {
         question: "How fast is the release process at the Fredericktown jail?",
-        answer: "Because of our deep-rooted relationships and operational dominance at the Madison County Jail, administrative release usually processes exceedingly fast—typically between 1 to 2.5 hours after we file the certified bond."
+        answer: "Release times at the Madison County Jail vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       },
       {
         question: "What happens if someone forgets a court date in Fredericktown?",
@@ -259,7 +259,7 @@ The deputies review the paperwork, and the physical release process begins immed
       },
       {
         question: "Can Jody Story get someone released quickly if they are arrested in rural Viburnum?",
-        answer: "Absolutely. Regardless of whether the arrest occurs in remote Viburnum, Pilot Knob, or right in Ironton, all state-level defendants are processed at the central Ironton facility. Our agents deploy there instantly 24/7 to guarantee rapid release."
+        answer: "Yes. Regardless of whether the arrest occurs in Viburnum, Pilot Knob, or Ironton, county bookings are handled at the Ironton facility. Call us 24/7 to begin the bond process."
       },
       {
         question: "How do you handle the 10% premium if a family cannot afford it all at once?",
@@ -267,7 +267,7 @@ The deputies review the paperwork, and the physical release process begins immed
       },
       {
         question: "How long does a standard release take at the South Main Street jail?",
-        answer: "Due to our massive, dominant operational relationship with the Iron County deputies, the administrative discharge procedure usually executes at lightning speed—typically taking only 1 to 2.5 hours after we file the certified surety bond."
+        answer: "Release times at the Iron County Jail vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       },
       {
         question: "What if the defendant misses a date at the 42nd Judicial Circuit Court in Ironton?",
@@ -313,7 +313,7 @@ Once everything is signed, our agent takes the certified document straight to th
       },
       {
         question: "How long does it take to get released from the Centerville facility?",
-        answer: "Once our agents lodge the certified bond, administrative release usually takes 2 to 4 hours depending on their volume. However, our presence and constant communication with the desk officers ensure it happens as fast as possible."
+        answer: "Once the bond is submitted, release times vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours—and cannot be guaranteed."
       },
       {
         question: "What happens if a court date at the Reynolds County courthouse is missed?",
@@ -359,7 +359,7 @@ Once everything is signed, our agent takes the certified document straight to th
       },
       {
         question: "How long does it take to get released from the Salem facility?",
-        answer: "Once our agents lodge the certified bond, administrative release usually takes 2 to 4 hours depending on their volume. However, our presence and constant communication with the desk officers ensure it happens as fast as possible."
+        answer: "Once the bond is submitted, release times vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours—and cannot be guaranteed."
       },
       {
         question: "What happens if a court date at the Dent County courthouse is missed?",
@@ -405,7 +405,7 @@ Once everything is signed, our agent takes the certified document straight to th
       },
       {
         question: "How long does it take to get released from the Greenville facility?",
-        answer: "Once our agents lodge the certified bond, administrative release usually takes 2 to 4 hours depending on their volume. However, our presence and constant communication with the desk officers ensure it happens as fast as possible."
+        answer: "Once the bond is submitted, release times vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours—and cannot be guaranteed."
       },
       {
         question: "What happens if a court date at the Wayne County courthouse is missed?",
@@ -430,23 +430,23 @@ Our bail bond office stays synchronized with the 35th Circuit Clerk's office and
 1. Immediate Contact: Call our 24/7 emergency hotline at (573) 854-9264 as soon as an arrest occurs or bail is set at the Bloomfield jail.
 2. Verification & Plan: We contact the Stoddard County Jail booking desk to verify exact charges, bond amounts, and conditions, then customize an affordable 10% premium payment plan.
 3. Paperwork Execution: Complete the quick bond agreement electronically via smartphone or in person with our mobile agent.
-4. Fast Jail Release: Our licensed agent hand-delivers certified surety paperwork directly to the Stoddard County Jail officers in Bloomfield, securing release within 1 to 3 hours.`,
+4. Bond Submission: Bond paperwork is submitted to the Stoddard County Jail officers in Bloomfield. Release timing varies by facility staffing, booking volume, and court processing.`,
     faqs: [
       {
         question: "Where is the Stoddard County Jail located and what is its phone number?",
-        answer: "The Stoddard County Jail is located at 207 S Sisson St, Bloomfield, MO 63825. You can reach the jail booking desk at (573) 568-4654, or call Jody Story Bail Bonds 24/7 at (573) 854-9264 for immediate release assistance."
+        answer: "The Stoddard County Jail is located at 207 S Sisson St, Bloomfield, MO 63825. You can reach the jail booking desk at (573) 568-4654, or call Jody Story Bail Bonds 24/7 at (573) 854-9264 for bail bond assistance."
       },
       {
         question: "Do you provide 24/7 bail bonds for arrests in Dexter, MO?",
-        answer: "Yes! We serve Dexter, Bloomfield, Bernie, Advance, Puxico, and all surrounding areas in Stoddard County 24 hours a day, 7 days a week, including holidays."
+        answer: "Yes! We serve Dexter, Bloomfield, Bernie, Advance, Puxico, and surrounding areas in Stoddard County 24 hours a day, 7 days a week, including holidays."
       },
       {
         question: "How much does a bail bond cost in Stoddard County, Missouri?",
-        answer: "Under Missouri law, standard bail bond premiums are set at 10% of the total bail amount set by the judge. For example, a $5,000 bond requires a $500 fee. Jody Story offers flexible down payments and interest-free installment plans."
+        answer: "In Missouri, standard bail bond premiums are typically 10% of the total bail amount (generally non-refundable once posted). Payment plan options are available for qualifying co-signers."
       },
       {
         question: "How long does it take to get released from the Bloomfield detention facility?",
-        answer: "Once our licensed agent submits the certified surety bond to the Stoddard County Jail staff in Bloomfield, physical inmate release typically takes between 1 and 3 hours, depending on jail staff workload and shift changes."
+        answer: "Release times at the Stoddard County Jail vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       },
       {
         question: "What happens if someone misses a court date at the Stoddard County Courthouse?",
@@ -491,7 +491,7 @@ Our agency works closely with the 35th Circuit Court Clerk to monitor case filin
       },
       {
         question: "How long does release take at the Dunklin County Justice Center?",
-        answer: "Once our agent delivers the certified surety bond to the Justice Center in Kennett, inmate release usually takes between 1 and 3 hours, depending on booking room activity and shift changes."
+        answer: "Release times at the Dunklin County Justice Center vary by facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       },
       {
         question: "What happens if a defendant misses court at the Dunklin County Courthouse in Kennett?",

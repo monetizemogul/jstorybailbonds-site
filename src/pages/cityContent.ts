@@ -8,41 +8,41 @@ export interface CityExtendedContent {
 
 export const cityContentMap: Record<string, CityExtendedContent> = {
   potosi: {
-    overview: `Potosi is the county seat of Washington County, Missouri, and serves as the operational headquarters for Jody Story Bail Bonds. Positioned at the intersection of Missouri Route 21, Missouri Route 8, and Route 185, Potosi experiences steady local police and county sheriff patrol activity. When an arrest occurs within Potosi or the surrounding Washington County area, our licensed bondsmen respond immediately—often arriving at the jail within minutes.
+    overview: `Potosi is the county seat of Washington County, Missouri, and serves as the home base for Jody Story Bail Bonds LLC (a service-area bail bond agency). Positioned at the intersection of Missouri Route 21, Missouri Route 8, and Route 185, Potosi sees regular local police and county sheriff patrol activity. When an arrest occurs within Potosi or the surrounding Washington County area, you can call us 24/7 for bail bond assistance.
 
-Because our main office is located right here in Potosi, we maintain unmatched working relationships with the Washington County Sheriff's Department, Potosi Police Department, and 24th Judicial Circuit Court clerks. We handle all bail paperwork on-site, providing rapid, compassionate, 24/7 service to bring your loved ones home without delay.`,
+We help families navigate bail paperwork and coordinate with the Washington County Jail intake desk to keep the process clear, discreet, and respectful.`,
     policeInfo: `Individuals arrested by the Potosi Police Department (121 E High St, Potosi, MO 63664) are processed locally before being transferred to the Washington County Jail located at 116 W High St, Potosi, MO 63664. 
 
-The detention center operates 24/7 under Sheriff's Office supervision. Booking involves identity verification, mugshots, fingerprinting, and warrant checks. Jody Story Bail Bonds has direct access to post bonds at the High Street jail 24 hours a day, 365 days a year.`,
-    courtInfo: `Court appearances for offenses originating in Potosi are held at the Washington County Courthouse (102 N Mine St, Potosi, MO 63664), under the authority of the 24th Judicial Circuit Court of Missouri. Potosi Municipal Court handles local traffic and ordinance violations.
+The detention center operates 24/7 under Sheriff's Office supervision. Booking involves identity verification, mugshots, fingerprinting, and warrant checks.`,
+    courtInfo: `Court appearances for offenses originating in Potosi are held at the Washington County Courthouse (102 N Missouri St, Potosi, MO 63664), under the authority of the 24th Judicial Circuit Court of Missouri. Potosi Municipal Court handles local traffic and ordinance violations.
 
-Our agents track court calendars on Missouri Case.net to remind co-signers and defendants of upcoming appearance dates, ensuring complete compliance and safeguarding your collateral.`,
-    localBondProcess: `Posting a bail bond in Potosi, MO is simple and fast with Jody Story:
+Defendants and co-signers can also check scheduled hearing dates publicly on Missouri Case.net.`,
+    localBondProcess: `Posting a bail bond in Potosi, MO with Jody Story Bail Bonds:
 
-1. Call (573) 854-9264 immediately following an arrest in Potosi.
-2. We contact the Washington County Jail booking desk to verify exact bail terms.
-3. We set up an affordable 10% premium payment plan with low down payments.
-4. Our agent walks directly to the jail on High Street to lodge certified surety documents for instant release.`,
+1. Call (573) 854-9264 following an arrest in Potosi.
+2. We contact the Washington County Jail booking desk to verify bail terms.
+3. We review the standard 10% bail bond premium and any qualifying payment plan options.
+4. Once the agreement is completed, bond documents are submitted at the jail on High Street. Release timing varies by facility staffing and processing.`,
     faqs: [
       {
         question: "Where is someone held if arrested in Potosi, MO?",
-        answer: "Arrentees in Potosi are held at the Washington County Jail, located at 116 W High St, Potosi, MO 63664. Jody Story Bail Bonds is headquartered right here in Potosi for instant response."
+        answer: "Individuals arrested in Potosi are typically held at the Washington County Jail, located at 116 W High St, Potosi, MO 63664."
       },
       {
-        question: "How fast can Jody Story Bail Bonds post bond in Potosi?",
-        answer: "Because Potosi is our home base, our agents can typically arrive at the Washington County Jail in under 15 minutes to file certified bond paperwork once bail is set."
+        question: "How long does the bail release process take in Potosi?",
+        answer: "Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       },
       {
         question: "How much does a bail bond cost in Potosi, Missouri?",
-        answer: "By Missouri statutory regulation, standard bail bond premiums are set at 10% of the total bail amount. We offer customizable, flexible payment arrangements and low down payments."
+        answer: "In Missouri, standard bail bond premiums are typically 10% of the total bail amount (generally non-refundable once posted). Payment plan options are available for qualifying co-signers."
       },
       {
         question: "What courts handle Potosi cases?",
-        answer: "Potosi cases are processed at the Washington County Courthouse (24th Judicial Circuit) located at 102 N Mine St, Potosi, MO."
+        answer: "Potosi cases are processed at the Washington County Courthouse (24th Judicial Circuit) located at 102 N Missouri St, Potosi, MO 63664."
       },
       {
         question: "Is Jody Story Bail Bonds open 24/7 in Potosi?",
-        answer: "Yes, our phone line (573) 854-9264 and dispatch agents are active 24 hours a day, 7 days a week, including all weekends and holidays."
+        answer: "Yes, our phone line (573) 854-9264 is answered 24 hours a day, 7 days a week, including weekends and holidays."
       }
     ]
   },
@@ -62,7 +62,7 @@ We provide full docket monitoring and court date notification services so defend
 1. Call Jody Story Bail Bonds 24/7 at (573) 854-9264.
 2. We verify inmate status and bail figures with the Doubet Road Detention Center.
 3. We arrange an affordable 10% state premium payment plan.
-4. Our agent lodges official surety papers at the jail, securing release in 1 to 3 hours.`,
+4. Bond paperwork is submitted to the jail; release timing varies by detention facility staffing, booking volume, and court processing.`,
     faqs: [
       {
         question: "Where is the jail located in Farmington, MO?",
@@ -70,7 +70,7 @@ We provide full docket monitoring and court date notification services so defend
       },
       {
         question: "How long does inmate release take in Farmington?",
-        answer: "Inmate release at the St. Francois County Detention Center generally takes between 1 and 3 hours after our agent lodges approved bail paperwork."
+        answer: "Release times at the St. Francois County Detention Center vary by staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       },
       {
         question: "Are payment plans available for Farmington bail bonds?",
@@ -156,7 +156,7 @@ Jody Story Bail Bonds provides fast 24/7 bail bond assistance in Ste. Genevieve,
 Booking includes fingerprinting, warrant checks, and bail confirmation. Our licensed agents file approved surety bonds on-site 24/7.`,
     courtInfo: `Court cases are conducted at the Ste. Genevieve County Courthouse (55 S Third St, Ste. Genevieve, MO 63670) under the 24th Judicial Circuit Court. Municipal violations are handled at the Ste. Genevieve Municipal Court.
 
-We provide full schedule reminders to protect your bond and guarantee appearance compliance.`,
+We encourage defendants and co-signers to track upcoming court dates to protect their bond and avoid failure-to-appear warrants.`,
     localBondProcess: `Bail bond release in Ste. Genevieve:
 
 1. Call Jody Story Bail Bonds at (573) 854-9264.
@@ -198,7 +198,7 @@ We assist co-signers with case tracking on Missouri Case.net.`,
       },
       {
         question: "How fast can I get someone out of jail in Fredericktown?",
-        answer: "Release usually takes 1 to 3 hours after our agent files the approved bond with jail staff."
+        answer: "Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
       }
     ]
   },

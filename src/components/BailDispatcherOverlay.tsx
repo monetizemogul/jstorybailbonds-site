@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Send, User, ShieldCheck, X, Smartphone, ArrowRight, Phone, MapPin } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { BUSINESS } from '../config/business';
 
 interface Message {
   id: string;
@@ -21,7 +22,7 @@ interface IntakeData {
 
 const STEPS = [
   { id: 'start', text: "Hello, this is the Jody Story 24/7 Bail Dispatcher. We are one call away from setting you free. \n\nWho are we trying to help today? (Enter Defendant's Name)", next: 'county' },
-  { id: 'county', text: "Understood. Which county are they being held in?", options: ['Washington', 'Jefferson', 'St. Francois', 'St. Charles', 'Howell', 'Iron', 'Other'], next: 'bond' },
+  { id: 'county', text: "Understood. Which county are they being held in?", options: ['Washington', 'St. Francois', 'Ste. Genevieve', 'Madison', 'Franklin', 'Iron', 'Other'], next: 'bond' },
   { id: 'bond', text: "Do you know the bail amount? (Example: 5000, or type 'Unknown')", next: 'requester' },
   { id: 'requester', text: "Got it. And what is your name?", next: 'contact' },
   { id: 'contact', text: "One last thing: What is the best phone number for an agent to call you back on?", next: 'final' }
@@ -277,7 +278,7 @@ export default function BailDispatcherOverlay({ onClose }: BailDispatcherOverlay
       <div className="px-6 py-4 bg-[#050505] border-t border-brand-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MapPin className="w-3 h-3 text-brand-primary" />
-          <span className="text-[8px] text-gray-500 uppercase tracking-widest font-bold">Serving 20+ MO Counties</span>
+          <span className="text-[8px] text-gray-500 uppercase tracking-widest font-bold">{BUSINESS.serviceAreaShortLabel}</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-1 h-1 rounded-full bg-brand-primary" />

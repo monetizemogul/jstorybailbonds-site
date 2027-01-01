@@ -1,4 +1,5 @@
 import { PhoneCall, Search, FileSignature, DoorOpen } from 'lucide-react';
+import { BUSINESS } from '../config/business';
 
 interface BailProcessStepsProps {
   locationName: string;
@@ -28,8 +29,8 @@ export default function BailProcessSteps({ locationName, jailName }: BailProcess
     {
       number: "04",
       icon: DoorOpen,
-      title: "Immediate Jail Release",
-      detail: `Our agent physically delivers approved surety documents to the jail intake desk. Discharge is typically completed within 1 to 3 hours.`
+      title: "Bond Posting & Release",
+      detail: `Bond documents are delivered to the jail intake desk. ${BUSINESS.releaseTimelineNote}`
     }
   ];
 

@@ -1,14 +1,18 @@
 /**
  * Centralized Business Entity Configuration — Jody Story Bail Bonds LLC
  *
+ * Single source of truth for verified business identity, contact info, service
+ * coverage, disclaimers, and Schema.org entity identifiers.
+ *
  * IMPORTANT: Unverified or conflicting facts are explicitly marked as
- * `UNCONFIRMED` below so they are NOT asserted as verified Schema.org claims
- * without owner confirmation or authoritative public documentation.
+ * `UNCONFIRMED` below so they are NOT asserted as verified public claims or
+ * Schema.org statements without owner confirmation or authoritative records.
  */
 
 export const BUSINESS = {
   legalName: 'Jody Story Bail Bonds LLC',
   shortName: 'Jody Story Bail Bonds',
+  businessType: 'Service-Area Bail Bond Agency',
   siteUrl: 'https://www.jstorybailbonds.com',
   canonicalHost: 'www.jstorybailbonds.com',
   bareHost: 'jstorybailbonds.com',
@@ -24,16 +28,45 @@ export const BUSINESS = {
 
   email: 'jodystory95@yahoo.com',
   hoursDescription: 'Open 24 hours a day, 7 days a week, 365 days a year.',
-  primaryCountiesCount: 11,
+  tagline: 'One Call Away From Setting You Free!',
 
-  // Confirmed locality only; street address requires owner confirmation
-  // because two conflicting addresses appeared in the codebase:
-  //   - "102 North Mine St, Potosi, MO 63664" (also listed as Washington County Courthouse in cityContent.ts)
-  //   - "100 N Breton St, Potosi, MO 63664" (previously in seoData.ts and llms.txt)
+  primaryCountiesCount: 11,
+  serviceAreaLabel: 'Serving 11 Primary Missouri Counties',
+  serviceAreaShortLabel: '11 Primary MO Counties',
+  primaryCountyNames: [
+    'Washington County',
+    'St. Francois County',
+    'Ste. Genevieve County',
+    'Madison County',
+    'Franklin County',
+    'Iron County',
+    'Dent County',
+    'Wayne County',
+    'Reynolds County',
+    'Stoddard County',
+    'Dunklin County',
+  ],
+
+  legalDisclaimer:
+    'Jody Story Bail Bonds LLC is a bail bond agency, not a law firm. We do not provide legal advice, legal counsel, or attorney representation.',
+
+  releaseTimelineNote:
+    'Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.',
+
+  // Represented as a service-area business based in Potosi, MO until the owner
+  // confirms whether a private client-facing street address should be published.
+  // Audit notes (Jan 2027):
+  //   - "102 North Mine St, Potosi, MO 63664" appears on third-party listings (e.g., BBB)
+  //     and is also used by local administrative offices / Criminal Justice Services.
+  //   - Official Washington County Courthouse is "102 N. Missouri St., Potosi, MO 63664"
+  //     (distinct from 102 North Mine St).
+  //   - "100 N Breton St, Potosi, MO 63664" appeared in older code and is unverified.
   location: {
+    serviceModel: 'service-area' as const,
     locality: 'Potosi',
     region: 'MO',
     country: 'US',
+    displayLabel: 'Potosi, MO (Service-Area Business)',
     // Approximate coordinates for Potosi, MO
     geo: {
       latitude: 37.9356,
@@ -46,26 +79,39 @@ export const BUSINESS = {
     ],
   },
 
-  // Observed in src/components/LegalModals.tsx:42 — pending independent
-  // confirmation with Missouri Department of Commerce & Insurance (DCI)
+  // Pending owner confirmation & direct lookup on the Missouri Department of
+  // Commerce and Insurance (DCI) licensing portal (public search returned no
+  // indexed .mo.gov records for "Jody Story" or "115793").
   licensing: {
     status: 'UNCONFIRMED' as const,
+    regulatorName: 'Missouri Department of Commerce and Insurance (DCI)',
+    regulatorUrl: 'https://insurance.mo.gov/',
     observedAgentLicenseNumber: '115793',
-    observedSource: 'src/components/LegalModals.tsx',
+    observedSource: 'src/components/LegalModals.tsx (removed from public UI pending verification)',
   },
 
-  // Observed "Serving 20+ Missouri Counties" copy in Navbar.tsx,
-  // BailDispatcherOverlay.tsx, and README.md while route registry has 11 counties.
+  // Public web search did not verify membership in PBAM (note: Missouri trade
+  // association found in search is Missouri Alliance of Professional Bail Agents / MAPBA).
+  associations: {
+    pbamStatus: 'UNCONFIRMED' as const,
+    observedClaim: 'Professional Bail Agents of Missouri (PBAM)',
+    note: 'Removed from public UI pending owner confirmation of active membership.',
+  },
+
+  // Route registry & sitemap cover 11 primary counties. Broader regional claims
+  // ("Serving 20+ Missouri Counties") are removed pending owner confirmation.
   coverageClaim: {
     status: 'NEEDS_CONFIRMATION' as const,
     routeRegistryCountyCount: 11,
-    observedUiClaim: 'Serving 20+ Missouri Counties',
+    previousUnverifiedUiClaim: 'Serving 20+ Missouri Counties',
   },
 
+  // Schema.org uses LocalBusiness (NOT LegalService) so search engines do not
+  // misclassify a bail bond agency as a law firm or attorney practice.
   schemaIds: {
     organization: 'https://www.jstorybailbonds.com/#organization',
     website: 'https://www.jstorybailbonds.com/#website',
-    legalService: 'https://www.jstorybailbonds.com/#legalservice',
+    business: 'https://www.jstorybailbonds.com/#business',
   },
 } as const;
 
@@ -82,17 +128,17 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'What exactly is a Bail Bond?',
     answer:
-      'A bail bond is a financial guarantee provided by a bondsman to the court that a defendant will appear for all scheduled court proceedings. It allows the defendant to be released from custody while their case is pending, rather than staying in jail.',
+      'A bail bond is a financial surety commitment posted to the court to help secure a defendant’s release from custody while their case is pending, subject to appearing at all scheduled court proceedings.',
   },
   {
     question: 'How long does the release process take?',
     answer:
-      "Usually, once the paperwork is complete and the bond is posted, the release process can take between 2 to 6 hours. This depends entirely on the jail facility's current staff levels and processing speed.",
+      `Once paperwork is complete and the bond is posted, ${BUSINESS.releaseTimelineNote}`,
   },
   {
     question: 'Is the 10% premium refundable?',
     answer:
-      "No. The 10% fee is the payment for the bondsman's service and for taking the financial risk of the full bail amount. This fee is non-refundable, regardless of whether the charges are dropped or the case is dismissed.",
+      'No. In Missouri, the standard bail bond premium (typically 10% of the bail amount) is the fee for the bondsman’s service and financial risk. It is generally non-refundable once the bond is posted and the defendant is released, regardless of the outcome of the case.',
   },
   {
     question: 'What information do I need when I call you?',
@@ -102,11 +148,11 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'What happens if the defendant misses court?',
     answer:
-      "If a court date is missed, the bond can be forfeited and a warrant is issued. In this situation, you should contact us immediately. We can often work with you and the court to 're-instate' the bond and resolve the warrant without going back to jail.",
+      'If a court date is missed, the bond can be forfeited and a bench warrant may be issued. Contact us immediately so we can discuss next steps with you. For legal advice or court representation, consult a licensed Missouri attorney.',
   },
   {
     question: 'What types of collateral do I need?',
     answer:
-      "While many smaller bonds only require a co-signer's signature, larger bonds may require collateral such as car titles, property deeds, or other items of value. We assess this on a case-by-case basis.",
+      "While many smaller bonds only require a co-signer's signature, larger bonds may require collateral such as vehicle titles, property deeds, or other items of value. Requirements are assessed on a case-by-case basis.",
   },
 ];

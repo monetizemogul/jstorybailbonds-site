@@ -3,6 +3,7 @@ import { Phone, Clock, ShieldCheck, MapPin, Share2, Check } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useState, type MouseEvent } from 'react';
 import Logo from './Logo';
+import { BUSINESS } from '../config/business';
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -60,8 +61,8 @@ export default function Navbar() {
                 </div>
               </Link>
               <div className="hidden sm:flex flex-col border-l-2 border-brand-primary/50 pl-3 ml-3">
-                <span className="text-[10px] uppercase tracking-[0.4em] text-brand-accent font-black leading-tight">Serving 20+ Missouri Counties</span>
-                <span className="text-[8px] uppercase tracking-[0.2em] text-white font-bold opacity-80 uppercase">One Call Away From Setting You Free!</span>
+                <span className="text-[10px] uppercase tracking-[0.4em] text-brand-accent font-black leading-tight">{BUSINESS.serviceAreaLabel}</span>
+                <span className="text-[8px] uppercase tracking-[0.2em] text-white font-bold opacity-80">{BUSINESS.tagline}</span>
               </div>
             </div>
             
@@ -69,7 +70,7 @@ export default function Navbar() {
               <a href="/#how-it-works" onClick={(e) => handleNavClick(e, 'how-it-works')} className="text-brand-accent hover:text-white transition-colors cursor-pointer" aria-label="View our step-by-step bail process">Process</a>
               <a href="/#service-areas" onClick={(e) => handleNavClick(e, 'service-areas')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="View our service areas in Missouri">Areas</a>
               <a href="/#calculator" onClick={(e) => handleNavClick(e, 'calculator')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Use bail fee calculator">Calculator</a>
-              <a href="/#faq" onClick={(e) => handleNavClick(e, 'faq')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Read frequently asked legal questions">FAQ</a>
+              <a href="/#faq" onClick={(e) => handleNavClick(e, 'faq')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Read frequently asked bail bond questions">FAQ</a>
               <a href="/#contact" onClick={(e) => handleNavClick(e, 'contact')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Contact bail bond agent">Contact</a>
             </div>
 
@@ -83,10 +84,10 @@ export default function Navbar() {
               </button>
               <div className="hidden sm:flex flex-col items-end">
                 <span className="text-[10px] uppercase text-brand-muted tracking-wider">24/7 Response</span>
-                <p className="text-xl font-mono text-brand-accent font-bold leading-none blue-glow">573-854-9264</p>
+                <p className="text-xl font-mono text-brand-accent font-bold leading-none blue-glow">{BUSINESS.phone.compact}</p>
               </div>
               <a 
-                href="tel:5738549264" 
+                href={BUSINESS.phone.href} 
                 className="bg-brand-accent text-black px-6 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-brand-accent/80 transition-all active:scale-95 animate-pulse"
                 aria-label="Call Jody Story Bail Bonds immediately"
               >

@@ -211,7 +211,7 @@ export default function CountyPage() {
                   </div>
                   <div>
                     <p className="text-[10px] text-brand-accent font-black uppercase tracking-[0.3em] leading-none">Location Confirmed</p>
-                    <p className="text-white text-xs font-light mt-1">Success! You are within our immediate {county.name} dispatch circle. Call now to guarantee fast agent arrival!</p>
+                    <p className="text-white text-xs font-light mt-1">You are within our {county.name} service area. Call 24/7 for dispatch assistance.</p>
                   </div>
                 </motion.div>
               )}
@@ -309,8 +309,8 @@ export default function CountyPage() {
                     <ShieldCheck className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">100% Confidential & Respectful</h3>
-                    <p className="text-xs text-brand-text-dim leading-relaxed">Strict client privacy and absolute discretion are guaranteed throughout your entire release process.</p>
+                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">Confidential &amp; Respectful</h3>
+                    <p className="text-xs text-brand-text-dim leading-relaxed">We handle every inquiry discreetly and respectfully throughout the bail bond process.</p>
                   </div>
                 </div>
               </div>
