@@ -1,22 +1,8 @@
-import { Resend } from 'resend';
+import { EMAIL_REGEX, sendLeadEmail, stripHeaderControls } from './_lib/email';
 
-const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 const ipHits = new Map<string, number[]>();
-
-function escapeHtml(value: string): string {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function stripHeaderControls(value: string): string {
-  return String(value ?? '').replace(/[\r\n\0]+/g, ' ').trim();
-}
 
 function getAllowedOrigin(origin: string | undefined): string | null {
   if (!origin) return null;
@@ -88,7 +74,7 @@ export default async function handler(req: any, res: any) {
   const rate = checkRateLimit(getClientIp(req));
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(rate.retryAfterSec));
-    return res.status(429).json({ error: 'Too many requests. Please call (573) 854-9264 directly.' });
+    return res.status(429).json({ error: 'Too many requests. Please call or text (573) 854-9264 directly.' });
   }
 
   try {
@@ -106,7 +92,8 @@ export default async function handler(req: any, res: any) {
       body = req.body;
     }
 
-    const isDispatcher = body.source === 'express-dispatcher';
+    const source = body.source === 'express-dispatcher' ? 'express-dispatcher' : 'contact-form';
+    const isDispatcher = source === 'express-dispatcher';
     const name = stripHeaderControls(String(body.name ?? '').slice(0, 200));
     const phone = stripHeaderControls(String(body.phone ?? '').slice(0, 60));
     const email = stripHeaderControls(String(body.email ?? '').slice(0, 150));
@@ -122,101 +109,45 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const contactEmail = (process.env.CONTACT_EMAIL || process.env.VITE_CONTACT_EMAIL || 'jodystory95@yahoo.com').trim();
-    const fromEmail = (process.env.FROM_EMAIL || process.env.VITE_FROM_EMAIL || 'Jody Story Bail Bonds <onboarding@resend.dev>').trim();
+    const result = await sendLeadEmail({
+      source,
+      name,
+      phone,
+      email: email || undefined,
+      county,
+      inmateName: inmateName || undefined,
+      message,
+    });
 
-    if (!resendApiKey) {
-      return res.status(200).json({ success: true, demo: true, message: 'Email delivery is not configured on this environment.' });
-    }
-
-    const resend = new Resend(resendApiKey);
-    const safeName = escapeHtml(name);
-    const safePhone = escapeHtml(phone);
-    const safePhoneHref = escapeHtml(phone.replace(/[^0-9+]/g, ''));
-    const safeEmail = escapeHtml(email || 'Not provided');
-    const safeCounty = escapeHtml(county);
-    const safeInmate = escapeHtml(inmateName || 'N/A');
-    const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br />');
-
-    let adminSent = false;
-    try {
-      const { error } = await resend.emails.send({
-        from: fromEmail,
-        to: [contactEmail],
-        ...(email ? { replyTo: email } : {}),
-        subject: isDispatcher
-          ? `Express Dispatch Lead: ${name} (${county})`
-          : `New Bail Bond Lead: ${name} (${county})`,
-        html: `
-          <div style="font-family: serif; padding: 30px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
-            <h2 style="color: #0b132b; font-style: italic; margin-bottom: 20px;">New Bond Inquiry Alert</h2>
-            <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;" />
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
-              <tr><td style="padding: 6px 0; font-weight: bold; width: 150px;">Name:</td><td style="padding: 6px 0;">${safeName}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td style="padding: 6px 0;"><a href="tel:${safePhoneHref}" style="color: #00A3E0; text-decoration: none; font-weight: bold;">${safePhone}</a></td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td style="padding: 6px 0;">${email ? `<a href="mailto:${safeEmail}" style="color: #00A3E0; text-decoration: none;">${safeEmail}</a>` : 'Not provided'}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">County of Arrest:</td><td style="padding: 6px 0;">${safeCounty}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Inmate Name:</td><td style="padding: 6px 0;">${safeInmate}</td></tr>
-            </table>
-            <h3 style="color: #0b132b; margin-top: 25px; margin-bottom: 10px; font-size: 15px;">Inquiry Message:</h3>
-            <blockquote style="background: #f7f9fa; padding: 15px; border-left: 4px solid #00D2FF; font-style: italic; margin: 0;">
-              ${safeMessage}
-            </blockquote>
-            <div style="margin-top: 30px; font-size: 11px; color: #555; text-align: center;">
-              Generated from www.jstorybailbonds.com • Available 24/7/365
-            </div>
-          </div>
-        `,
+    if (!result.configured) {
+      return res.status(503).json({
+        success: false,
+        accepted: false,
+        demo: true,
+        error: 'Email delivery is temporarily unavailable. Please call or text (573) 854-9264 directly.',
       });
-      adminSent = !error;
-    } catch {
-      adminSent = false;
     }
 
-    // Minimal auto-responder without echoing untrusted user text (reduces spam/phishing relay risk).
-    let clientSent = false;
-    if (!isDispatcher && email) {
-      try {
-        const { error } = await resend.emails.send({
-          from: fromEmail,
-          to: [email],
-          subject: 'Inquiry Received: Jody Story Bail Bonds LLC',
-          html: `
-            <div style="font-family: serif; padding: 30px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
-              <h2 style="color: #0b132b; font-style: italic; margin-bottom: 20px;">We Have Received Your Inquiry</h2>
-              <p style="font-size: 15px; line-height: 1.6; color: #333;">
-                Thank you for contacting Jody Story Bail Bonds LLC. If you did not submit this request, you may safely disregard this email.
-              </p>
-              <div style="background-color: #f0fafc; padding: 20px; border: 1px solid #d0f0f5; border-radius: 4px; margin: 25px 0;">
-                <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 16px; color: #0b132b;">Need Immediate Help?</p>
-                <p style="margin: 0; font-size: 15px; line-height: 1.6;">
-                  Call us directly 24/7 at <a href="tel:5738549264" style="font-size: 18px; color: #00A3E0; font-weight: bold; text-decoration: none;">(573) 854-9264</a>
-                </p>
-              </div>
-              <p style="font-size: 12px; color: #555;">
-                Jody Story Bail Bonds LLC is a bail bond agency, not a law firm.
-              </p>
-            </div>
-          `,
-        });
-        clientSent = !error;
-      } catch {
-        clientSent = false;
-      }
-    }
-
-    if (!adminSent) {
-      return res.status(502).json({ error: 'Unable to deliver inquiry email. Please call (573) 854-9264 directly.' });
+    if (!result.accepted) {
+      return res.status(502).json({
+        success: false,
+        accepted: false,
+        error: result.error || 'Unable to deliver inquiry email. Please call or text (573) 854-9264 directly.',
+      });
     }
 
     return res.status(200).json({
       success: true,
-      adminSent,
-      clientSent,
+      accepted: true,
+      adminSent: result.adminSent,
+      clientSent: result.clientSent,
     });
   } catch (err) {
-    console.error('Vercel /api/contact error:', err);
-    return res.status(500).json({ error: 'Internal server error' });
+    console.error('Vercel /api/contact error:', err instanceof Error ? err.message : 'Unknown error');
+    return res.status(500).json({
+      success: false,
+      accepted: false,
+      error: 'Internal server error. Please call or text (573) 854-9264 directly.',
+    });
   }
 }

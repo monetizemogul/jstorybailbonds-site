@@ -1,22 +1,9 @@
 import { GoogleGenAI } from '@google/genai';
-import { Resend } from 'resend';
+import { sendChatLeadAlert } from './_lib/email';
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 15;
 const ipHits = new Map<string, number[]>();
-
-function escapeHtml(value: string): string {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function stripHeaderControls(value: string): string {
-  return String(value ?? '').replace(/[\r\n\0]+/g, ' ').trim();
-}
 
 function getAllowedOrigin(origin: string | undefined): string | null {
   if (!origin) return null;
@@ -124,7 +111,7 @@ export default async function handler(req: any, res: any) {
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(rate.retryAfterSec));
     return res.status(429).json({
-      text: 'Our chat assistant is receiving many requests right now. Please call Jody Story Bail Bonds directly at (573) 854-9264 for 24/7 assistance.',
+      text: 'Our chat assistant is receiving many requests right now. Please call or text Jody Story Bail Bonds directly at (573) 854-9264 for 24/7 assistance.',
     });
   }
 
@@ -150,61 +137,28 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'Message is required.' });
     }
 
-    const geminiApiKey = process.env.GEMINI_API_KEY?.trim();
-    if (!geminiApiKey) {
-      return res.status(200).json({
-        text: 'For immediate 24/7 Missouri bail bond assistance, please call Jody Story Bail Bonds directly at (573) 854-9264.',
+    const contents = [...history, { role: 'user' as const, parts: [{ text: message }] }];
+
+    // Route detected contact leads through the centralized Resend delivery system.
+    const phoneRegex = /\b(?:\+?1[-. ]?)?\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})\b/;
+    const emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
+    const phoneMatch = message.match(phoneRegex);
+    const emailMatch = message.match(emailRegex);
+
+    if (phoneMatch || emailMatch) {
+      await sendChatLeadAlert({
+        latestMessage: message,
+        transcript: contents.map((c) => ({ role: c.role, text: c.parts[0].text })),
+        detectedPhone: phoneMatch?.[0],
+        detectedEmail: emailMatch?.[0],
       });
     }
 
-    const contents = [...history, { role: 'user' as const, parts: [{ text: message }] }];
-
-    const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const contactEmail = (process.env.CONTACT_EMAIL || process.env.VITE_CONTACT_EMAIL || 'jodystory95@yahoo.com').trim();
-    const fromEmail = (process.env.FROM_EMAIL || process.env.VITE_FROM_EMAIL || 'Jody Story Bail Bonds <onboarding@resend.dev>').trim();
-
-    if (resendApiKey) {
-      const phoneRegex = /\b(?:\+?1[-. ]?)?\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})\b/;
-      const emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
-      const hasPhone = phoneRegex.test(message);
-      const isLead = hasPhone || emailRegex.test(message);
-
-      if (isLead) {
-        const resend = new Resend(resendApiKey);
-        const phoneMatch = message.match(phoneRegex);
-        const detectedPhone = stripHeaderControls(phoneMatch ? phoneMatch[0] : 'New Chat Lead');
-        const safeDetectedPhone = escapeHtml(detectedPhone);
-        const safePhoneHref = escapeHtml(detectedPhone.replace(/[^0-9+]/g, ''));
-        const safeLatestMessage = escapeHtml(message).replace(/\r?\n/g, '<br />');
-        const safeTranscript = contents
-          .slice(-6)
-          .map((c) => {
-            const roleLabel = c.role === 'user' ? 'Visitor' : 'AI Assistant';
-            const partText = escapeHtml(c.parts[0].text);
-            return `<div style="margin-bottom: 8px;"><strong>${roleLabel}:</strong> ${partText}</div>`;
-          })
-          .join('');
-
-        await resend.emails
-          .send({
-            from: fromEmail,
-            to: [contactEmail],
-            subject: `AI Chat Lead Notification (${detectedPhone})`,
-            html: `
-              <div style="font-family: serif; padding: 25px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
-                <h2 style="color: #0b132b; margin-bottom: 15px; font-style: italic;">AI Chat Lead Notification</h2>
-                <div style="background: #f0fafc; padding: 15px; border-left: 4px solid #00D2FF; margin: 15px 0;">
-                  <p style="margin: 0; font-size: 15px; color: #111; font-style: italic;">"${safeLatestMessage}"</p>
-                </div>
-                ${hasPhone ? `<p style="font-size: 16px; font-weight: bold; color: #00A3E0; margin: 15px 0;">Direct Phone Number: <a href="tel:${safePhoneHref}">${safeDetectedPhone}</a></p>` : ''}
-                <div style="background: #f7f9fa; padding: 12px; border-radius: 4px; font-size: 12px; color: #444; font-family: monospace;">
-                  ${safeTranscript}
-                </div>
-              </div>
-            `,
-          })
-          .catch((e) => console.error('AI chat lead alert error:', e));
-      }
+    const geminiApiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!geminiApiKey) {
+      return res.status(200).json({
+        text: 'For immediate 24/7 Missouri bail bond assistance, please call or text Jody Story Bail Bonds directly at (573) 854-9264.',
+      });
     }
 
     const ai = new GoogleGenAI({ apiKey: geminiApiKey });
@@ -216,9 +170,9 @@ export default async function handler(req: any, res: any) {
 
     return res.status(200).json({ text: response.text });
   } catch (err) {
-    console.error('Vercel /api/chat error:', err);
+    console.error('Vercel /api/chat error:', err instanceof Error ? err.message : 'Unknown error');
     return res.status(200).json({
-      text: 'Our AI assistant is temporarily offline. For immediate 24/7 assistance with Missouri bail bonds, please call us at (573) 854-9264.',
+      text: 'Our AI assistant is temporarily offline. For immediate 24/7 assistance with Missouri bail bonds, please call or text us at (573) 854-9264.',
     });
   }
 }

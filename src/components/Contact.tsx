@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, Loader2, AlertCircle, MessageSquare } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -22,36 +22,61 @@ type ContactFormData = z.infer<typeof contactSchema>;
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formDataVal, setFormDataVal] = useState<ContactFormData | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submittedConfirmationSent, setSubmittedConfirmationSent] = useState(false);
+  const [lastAttempt, setLastAttempt] = useState<ContactFormData | null>(null);
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema)
   });
 
-  const onSubmit = (data: ContactFormData) => {
-    setIsSubmitting(true);
-    setFormDataVal(data);
-    
-    try {
-      const subject = `Bail Bond Lead: ${data.name} (${data.county})`;
-      const body = `Jody Story Bail Bonds LLC Contact Form Submission:\n\n` +
-        `Name: ${data.name}\n` +
-        `Phone: ${data.phone}\n` +
-        `Email: ${data.email}\n` +
-        `County of Arrest: ${data.county}\n` +
-        `Inmate Name: ${data.inmateName || 'N/A'}\n\n` +
-        `Message Details:\n${data.message}\n\n` +
-        `Submitted on: ${new Date().toLocaleString()}`;
+  const buildSmsFallbackHref = (data: ContactFormData | null) => {
+    const summary = data
+      ? `BAIL BOND INQUIRY:\nName: ${data.name}\nPhone: ${data.phone}\nCounty: ${data.county}${data.inmateName ? `\nInmate: ${data.inmateName}` : ''}\nDetails: ${data.message}`
+      : 'Hi Jody Story Bail Bonds, I need help with a bail bond inquiry.';
+    return `sms:5738549264?body=${encodeURIComponent(summary)}`;
+  };
 
-      const mailtoUrl = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      
-      // Open default email application
-      window.location.href = mailtoUrl;
-      
-      setIsSubmitted(true);
-      reset();
-    } catch (error) {
-      console.error("Submission error:", error);
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    setSubmitError(null);
+    setLastAttempt(data);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          source: 'contact-form',
+          name: data.name,
+          phone: data.phone,
+          email: data.email,
+          county: data.county,
+          inmateName: data.inmateName || '',
+          message: data.message,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      // Confirm success ONLY after Resend explicitly accepts the message.
+      if (response.ok && result.success === true && result.accepted === true && !result.demo) {
+        setSubmittedConfirmationSent(Boolean(result.clientSent));
+        setIsSubmitted(true);
+        reset();
+      } else {
+        setSubmitError(
+          typeof result.error === 'string' && result.error.trim()
+            ? result.error
+            : 'We could not deliver your inquiry online right now. Please call or text (573) 854-9264 directly.'
+        );
+      }
+    } catch {
+      setSubmitError(
+        'Connection issue while sending your inquiry. Please call or text (573) 854-9264 directly for 24/7 assistance.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -128,42 +153,46 @@ export default function Contact() {
                   className="h-full flex flex-col items-center justify-center text-center py-12"
                 >
                   <div className="w-20 h-20 bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center rounded-full mb-8">
-                    <CheckCircle2 className="w-10 h-10 text-brand-accent animate-pulse" />
+                    <CheckCircle2 className="w-10 h-10 text-brand-accent" aria-hidden="true" />
                   </div>
                   <h3 className="text-2xl font-serif text-white mb-4 italic font-bold">
-                    Email Client Launched
+                    Inquiry Received
                   </h3>
-                  <p className="text-brand-text-dim text-sm max-w-sm leading-relaxed mb-8 font-light">
-                    Your default mail application has been opened with your pre-populated inquiry draft. Simply click <strong className="text-white">"Send"</strong> in your mail application to instantly transmit these details to <strong className="text-brand-accent">jodystory95@yahoo.com</strong>.
+                  <p className="text-brand-text-dim text-sm max-w-sm leading-relaxed mb-6 font-light">
+                    Your inquiry has been delivered to <strong className="text-brand-accent">{BUSINESS.legalName}</strong>.
+                    {submittedConfirmationSent ? ' A brief confirmation email has also been sent to your address.' : ''}
+                  </p>
+                  <p className="text-xs text-brand-muted max-w-sm leading-relaxed mb-8">
+                    Need urgent help right away? Call or text our 24/7 line for the fastest response.
                   </p>
 
-                  {formDataVal && (
-                    <div className="w-full space-y-4 mb-4">
-                      <a 
-                        href={`mailto:jodystory95@yahoo.com?subject=${encodeURIComponent(`Bail Bond Lead: ${formDataVal.name} (${formDataVal.county})`)}&body=${encodeURIComponent(
-                          `Jody Story Bail Bonds LLC Contact Form Submission:\n\n` +
-                          `Name: ${formDataVal.name}\n` +
-                          `Phone: ${formDataVal.phone}\n` +
-                          `Email: ${formDataVal.email}\n` +
-                          `County of Arrest: ${formDataVal.county}\n` +
-                          `Inmate Name: ${formDataVal.inmateName || 'N/A'}\n\n` +
-                          `Message:\n${formDataVal.message}\n`
-                        )}`}
-                        className="w-full bg-brand-accent text-black py-4 px-6 text-xs font-bold uppercase tracking-[0.2em] hover:bg-brand-accent/90 transition-all shadow-lg flex items-center justify-center gap-4 select-none cursor-pointer"
-                      >
-                        Re-open Email App / Send Manually
-                        <Send className="w-4 h-4" />
-                      </a>
-                    </div>
-                  )}
+                  <div className="w-full max-w-sm grid sm:grid-cols-2 gap-3 mb-6">
+                    <a
+                      href={BUSINESS.phone.href}
+                      className="w-full bg-brand-accent text-black py-3.5 px-4 text-xs font-black uppercase tracking-widest hover:bg-brand-accent-light transition-all flex items-center justify-center gap-2"
+                    >
+                      <Phone className="w-4 h-4" aria-hidden="true" />
+                      Call Now
+                    </a>
+                    <a
+                      href="sms:5738549264"
+                      className="w-full border border-brand-primary text-brand-primary py-3.5 px-4 text-xs font-black uppercase tracking-widest hover:bg-brand-primary hover:text-black transition-all flex items-center justify-center gap-2"
+                    >
+                      <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                      Text 24/7
+                    </a>
+                  </div>
 
                   <button 
+                    type="button"
                     onClick={() => {
                       setIsSubmitted(false);
+                      setSubmittedConfirmationSent(false);
+                      setSubmitError(null);
                     }}
-                    className="mt-6 text-[10px] font-bold text-brand-muted uppercase tracking-[0.3em] hover:text-white transition-colors"
+                    className="mt-2 text-[10px] font-bold text-brand-muted uppercase tracking-[0.3em] hover:text-white transition-colors"
                   >
-                    ← Edit details / Send Another message
+                    ← Send Another Message
                   </button>
                 </motion.div>
               ) : (
@@ -174,6 +203,34 @@ export default function Contact() {
                   onSubmit={handleSubmit(onSubmit)} 
                   className="space-y-8 relative z-10"
                 >
+                  {submitError && (
+                    <div
+                      role="alert"
+                      aria-live="assertive"
+                      className="p-5 bg-red-950/50 border border-red-400/60 text-white space-y-4"
+                    >
+                      <div className="flex items-start gap-3">
+                        <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <p className="text-xs leading-relaxed text-brand-text-dim">{submitError}</p>
+                      </div>
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        <a
+                          href={BUSINESS.phone.href}
+                          className="w-full bg-brand-accent text-black py-3 px-4 text-[11px] font-black uppercase tracking-widest hover:bg-brand-accent-light transition-all flex items-center justify-center gap-2"
+                        >
+                          <Phone className="w-4 h-4" aria-hidden="true" />
+                          Call {BUSINESS.phone.display}
+                        </a>
+                        <a
+                          href={buildSmsFallbackHref(lastAttempt)}
+                          className="w-full border border-brand-primary text-brand-primary py-3 px-4 text-[11px] font-black uppercase tracking-widest hover:bg-brand-primary hover:text-black transition-all flex items-center justify-center gap-2"
+                        >
+                          <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                          Text Inquiry
+                        </a>
+                      </div>
+                    </div>
+                  )}
                   <div className="space-y-4">
                     <div className="grid sm:grid-cols-2 gap-8">
                       <div className="space-y-2">
@@ -285,14 +342,17 @@ export default function Contact() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => reset()}
+                      onClick={() => {
+                        setSubmitError(null);
+                        reset();
+                      }}
                       className="w-full text-[10px] font-bold text-brand-muted uppercase tracking-widest hover:text-brand-accent transition-colors py-2"
                     >
                       Clear Form
                     </button>
                   </div>
                   <p className="text-[10px] text-brand-text-dim uppercase tracking-wider text-center font-medium mt-4">
-                    By submitting this form, you open a draft email in your mail app and agree to our <Link to="/#privacy" className="underline text-brand-accent hover:text-white">Privacy Policy</Link>. Please do not include SSNs or payment card numbers.
+                    By submitting this form, your inquiry is sent securely to {BUSINESS.legalName} and you agree to our <Link to="/#privacy" className="underline text-brand-accent hover:text-white">Privacy Policy</Link>. Please do not include SSNs or payment card numbers.
                   </p>
                   <p className="text-[10px] text-brand-muted uppercase tracking-wider text-center font-bold mt-2">
                     <span className="text-brand-accent">Disclaimer:</span> {BUSINESS.legalDisclaimer}

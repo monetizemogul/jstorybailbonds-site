@@ -45,8 +45,8 @@ A full-stack web application for Jody Story Bail Bonds providing 24/7 bail bond 
    GEMINI_API_KEY="your-gemini-api-key"
    APP_URL="https://your-domain.com"
    RESEND_API_KEY="your-resend-api-key"
-   VITE_CONTACT_EMAIL="jodystory95@yahoo.com"
-   VITE_FROM_EMAIL="Jody Story Bail Bonds <onboarding@resend.dev>"
+   CONTACT_EMAIL="jodystory95@yahoo.com"
+   FROM_EMAIL="Jody Story Bail Bonds <notifications@jstorybailbonds.com>"
    ```
 
 4. **Start Development Server**:

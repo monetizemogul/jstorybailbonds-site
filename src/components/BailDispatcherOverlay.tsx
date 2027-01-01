@@ -123,13 +123,18 @@ export default function BailDispatcherOverlay({ onClose }: BailDispatcherOverlay
       })
         .then(async (res) => {
           const data = await res.json().catch(() => ({}));
-          const delivered = res.ok && data.success && !data.demo;
+          const delivered =
+            res.ok &&
+            data.success === true &&
+            data.accepted === true &&
+            data.adminSent === true &&
+            !data.demo;
           setMessages(prev => [...prev, {
             id: (Date.now() + 1).toString(),
             type: 'bot',
             text: delivered
-              ? "Intake submitted! For the fastest response, you can also tap below to text or call our 24/7 line directly."
-              : "Summary ready! Please tap Text Dispatch Team or Call Direct Now below to send these details directly to Jody Story Bail Bonds."
+              ? "Intake received! For the fastest response, you can also tap below to text or call our 24/7 line directly."
+              : "Summary ready! Automated email delivery is unavailable right now—please tap Text Dispatch Team or Call Direct Now below to reach Jody Story Bail Bonds."
           }]);
         })
         .catch(() => {
