@@ -19,7 +19,7 @@ import {
   Home,
   CheckCircle2
 } from 'lucide-react';
-import { counties } from './counties';
+import { counties, normalizeCountyId } from './counties';
 import { countyDetailsMap } from './countyDetails';
 import { cities } from './cities';
 import Logo from '../components/Logo';
@@ -36,8 +36,8 @@ const Contact = lazy(() => import('../components/Contact'));
 
 export default function CountyPage() {
   const { countyId: rawCountyId } = useParams<{ countyId: string }>();
-  const normalizedCountyId = (rawCountyId || '').toLowerCase().replace(/-county$/, '');
-  const county = counties.find(c => c.id === normalizedCountyId || c.id === rawCountyId);
+  const normalizedCountyId = normalizeCountyId(rawCountyId);
+  const county = counties.find(c => c.id === normalizedCountyId);
   const details = county ? (countyDetailsMap[county.id] || {
     id: county.id,
     name: county.name,

@@ -23,4 +23,72 @@ export const counties: County[] = [
   { id: 'dunklin', name: 'Dunklin County', circuit: 'Circuit 35', description: 'Fast bail release in Kennett, Malden, and Dunklin County.', lat: 36.23, lng: -90.05 }
 ];
 
+export const COUNTY_ALIASES: Record<string, string> = {
+  'washington': 'washington',
+  'washington-county': 'washington',
+  
+  'st-francois': 'st-francois',
+  'st-francois-county': 'st-francois',
+  'saint-francois': 'st-francois',
+  'saint-francois-county': 'st-francois',
+  'stfrancois': 'st-francois',
+  'stfrancois-county': 'st-francois',
+  'st.-francois': 'st-francois',
+  'st.-francois-county': 'st-francois',
+  'st-francis': 'st-francois',
+  'st-francis-county': 'st-francois',
+  'saint-francis': 'st-francois',
+  'saint-francis-county': 'st-francois',
+  'stfrancis': 'st-francois',
+
+  'iron': 'iron',
+  'iron-county': 'iron',
+
+  'ste-genevieve': 'ste-genevieve',
+  'ste-genevieve-county': 'ste-genevieve',
+  'st-genevieve': 'ste-genevieve',
+  'st-genevieve-county': 'ste-genevieve',
+  'saint-genevieve': 'ste-genevieve',
+  'saint-genevieve-county': 'ste-genevieve',
+  'stegenevieve': 'ste-genevieve',
+  'stegenevieve-county': 'ste-genevieve',
+  'ste.-genevieve': 'ste-genevieve',
+  'ste.-genevieve-county': 'ste-genevieve',
+
+  'madison': 'madison',
+  'madison-county': 'madison',
+
+  'franklin': 'franklin',
+  'franklin-county': 'franklin',
+
+  'dent': 'dent',
+  'dent-county': 'dent',
+
+  'wayne': 'wayne',
+  'wayne-county': 'wayne',
+
+  'reynolds': 'reynolds',
+  'reynolds-county': 'reynolds',
+
+  'stoddard': 'stoddard',
+  'stoddard-county': 'stoddard',
+
+  'dunklin': 'dunklin',
+  'dunklin-county': 'dunklin',
+};
+
+export function normalizeCountyId(rawId: string | undefined | null): string {
+  if (!rawId) return '';
+  const clean = rawId.toLowerCase().trim().replace(/^\/+|\/+$/g, '').replace(/^service-areas?\//, '').replace(/-county$/, '');
+  if (COUNTY_ALIASES[clean]) {
+    return COUNTY_ALIASES[clean];
+  }
+  const alt = rawId.toLowerCase().trim().replace(/^\/+|\/+$/g, '');
+  if (COUNTY_ALIASES[alt]) {
+    return COUNTY_ALIASES[alt];
+  }
+  return clean;
+}
+
+
 

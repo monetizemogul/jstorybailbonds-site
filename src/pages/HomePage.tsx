@@ -1,8 +1,8 @@
-
 import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Hero from '../components/Hero';
 import LazyRender from '../components/LazyRender';
+import { getSeoForHome } from '../utils/seoData';
 
 const Calculator = lazy(() => import('../components/Calculator'));
 const Process = lazy(() => import('../components/Process'));
@@ -12,25 +12,36 @@ const WorkRecord = lazy(() => import('../components/WorkRecord'));
 const ServiceAreas = lazy(() => import('../components/ServiceAreas'));
 
 export default function HomePage() {
+  const seo = getSeoForHome();
+
   return (
     <main>
       <Helmet>
-        <title>Missouri Bail Bonds | Fast 24/7 Jail Release | Jody Story</title>
-        <meta name="description" content="Need a bail bondsman in Missouri? Jody Story Bail Bonds provides fast, professional 24/7 jail release services. Call 573-854-9264 for immediate help." />
-        <meta name="keywords" content="Missouri Bail Bonds, 24/7 Bail Bondsman MO,Washington County Bail Bonds, Potosi Bail Bonds, Farmington MO Bail Bonds, Jefferson County Bail Bonds MO, Missouri Surety Bonds" />
-        <link rel="canonical" href="https://jstorybailbonds.com/" />
-        <meta property="og:title" content="Missouri Bail Bonds | Fast 24/7 Jail Release | Jody Story" />
-        <meta property="og:description" content="Need a bail bondsman in Missouri? Jody Story Bail Bonds provides fast, professional 24/7 jail release services. Call 573-854-9264 for immediate help." />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="keywords" content={seo.keywords} />
+        <link rel="canonical" href={seo.canonicalUrl} />
+
+        <meta property="og:title" content={seo.ogTitle} />
+        <meta property="og:description" content={seo.ogDescription} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://jstorybailbonds.com/" />
-        <meta property="og:image" content="https://jstorybailbonds.com/jody_story_bailbonds.jpg" />
+        <meta property="og:url" content={seo.ogUrl} />
+        <meta property="og:image" content={seo.ogImage} />
+        <meta property="og:image:secure_url" content={seo.ogImage} />
         <meta property="og:site_name" content="Jody Story Bail Bonds" />
-        
+
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content="https://jstorybailbonds.com/" />
-        <meta name="twitter:title" content="Missouri Bail Bonds | Fast 24/7 Jail Release | Jody Story" />
-        <meta name="twitter:description" content="Need a bail bondsman in Missouri? Jody Story Bail Bonds provides fast, professional 24/7 jail release services. Call 573-854-9264 for immediate help." />
-        <meta name="twitter:image" content="https://jstorybailbonds.com/jody_story_bailbonds.jpg" />
+        <meta name="twitter:url" content={seo.ogUrl} />
+        <meta name="twitter:title" content={seo.twitterTitle} />
+        <meta name="twitter:description" content={seo.twitterDescription} />
+        <meta name="twitter:image" content={seo.twitterImage} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': seo.schemaGraph,
+          })}
+        </script>
       </Helmet>
       <Hero />
       <LazyRender>

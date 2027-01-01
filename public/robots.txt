@@ -1,10 +1,15 @@
+# robots.txt for https://www.jstorybailbonds.com/
 # https://www.robotstxt.org/robotstxt.html
+
+# Default rule for all crawlers
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Major Search Engine Crawlers
+# 1. Traditional Search Engine Crawlers
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot-Image
 Allow: /
@@ -14,70 +19,88 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
-
-User-agent: msnbot
-Allow: /
+Disallow: /api/
 
 User-agent: Slurp
 Allow: /
+Disallow: /api/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /api/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /api/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /api/
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
 
-# AI Answer Engines & LLM Crawlers (AEO / GEO / Generative Search)
-User-agent: Google-Extended
+# 2. AI Search Discovery & User-Triggered Retrieval Crawlers
+# Allowed so public service pages remain visible and citable in AI search results.
+User-agent: OAI-SearchBot
 Allow: /
-
-User-agent: GPTBot
-Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
-User-agent: Bytespider
+User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+# 3. AI Model Training Crawlers (managed separately from search discovery)
+# Currently allowed for public content; change Allow to Disallow below if you
+# ever want to opt out of model training without affecting search indexing.
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
 
 User-agent: CCBot
 Allow: /
+Disallow: /api/
 
-User-agent: cohere-ai
+User-agent: Bytespider
 Allow: /
-
-User-agent: Diffbot
-Allow: /
-
-User-agent: FacebookBot
-Allow: /
+Disallow: /api/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /api/
 
-# LLM Documentation Directives
-# See /llms.txt and /llms-full.txt for AI Search indexing data
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /api/
 
 # Sitemap Directive
-Sitemap: https://jstorybailbonds.com/sitemap.xml
+Sitemap: https://www.jstorybailbonds.com/sitemap.xml

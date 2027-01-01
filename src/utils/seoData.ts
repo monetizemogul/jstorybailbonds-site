@@ -1,8 +1,9 @@
-import { counties } from '../pages/counties';
+import { counties, normalizeCountyId } from '../pages/counties';
 import { cities } from '../pages/cities';
-import { countyDetailsMap, DetailedCountyInfo } from '../pages/countyDetails';
-import { cityContentMap, CityExtendedContent } from '../pages/cityContent';
+import { countyDetailsMap } from '../pages/countyDetails';
+import { cityContentMap } from '../pages/cityContent';
 import { getCityUrl } from './urls';
+import { BUSINESS, HOME_FAQS, FaqItem } from '../config/business';
 
 export interface SeoMetadata {
   title: string;
@@ -17,18 +18,170 @@ export interface SeoMetadata {
   twitterDescription: string;
   twitterImage: string;
   breadcrumbs: { name: string; url: string }[];
-  faqs: { question: string; answer: string }[];
+  faqs: FaqItem[];
   schemaGraph: any[];
   htmlFallback: string;
 }
 
-const DEFAULT_IMAGE = "https://jstorybailbonds.com/jody_story_bailbonds.jpg";
-const LOGO_IMAGE = "https://jstorybailbonds.com/Jody_Story_Bailbonds_Logo.jpg";
-const PHONE_NUMBER = "(573) 854-9264";
-const PHONE_INTL = "+1-573-854-9264";
+export const SITE_URL = BUSINESS.siteUrl;
+const DEFAULT_IMAGE = BUSINESS.defaultImage;
+const LOGO_IMAGE = BUSINESS.logoImage;
+const PHONE_NUMBER = BUSINESS.phone.display;
+const PHONE_HREF = BUSINESS.phone.href;
+const PHONE_INTL = BUSINESS.phone.intl;
+const EMAIL_ADDRESS = BUSINESS.email;
+
+export function escapeHtml(value: string): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatParagraphs(text?: string): string {
+  if (!text) return '';
+  return text
+    .split(/\n\s*\n/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => `<p>${escapeHtml(p)}</p>`)
+    .join('\n        ');
+}
+
+function renderContactSection(): string {
+  // Street address is intentionally omitted here until the owner confirms
+  // which candidate address (102 North Mine St vs 100 N Breton St) is the official office.
+  return `
+      <section id="contact">
+        <h2>Contact ${escapeHtml(BUSINESS.legalName)} — 24/7 Dispatch</h2>
+        <p><strong>Phone (Call or Text 24/7):</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
+        <p><strong>Email:</strong> <a href="mailto:${escapeHtml(EMAIL_ADDRESS)}">${escapeHtml(EMAIL_ADDRESS)}</a></p>
+        <p><strong>Service Base:</strong> ${escapeHtml(BUSINESS.location.locality)}, ${escapeHtml(BUSINESS.location.region)}</p>
+        <p><strong>Hours:</strong> ${escapeHtml(BUSINESS.hoursDescription)}</p>
+      </section>`;
+}
+
+function renderCountyLinks(excludeCountyId?: string): string {
+  return counties
+    .filter(c => c.id !== excludeCountyId)
+    .map(c => `<li><a href="/service-area/${escapeHtml(c.id)}">${escapeHtml(c.name)} Bail Bonds</a> (${escapeHtml(c.circuit)})</li>`)
+    .join('\n          ');
+}
+
+function renderCityLinks(cityList = cities): string {
+  return cityList
+    .map(ct => `<li><a href="${escapeHtml(getCityUrl(ct.id))}">${escapeHtml(ct.name)} MO Bail Bonds</a> (${escapeHtml(ct.countyName)})</li>`)
+    .join('\n          ');
+}
+
+/**
+ * Shared primary business entity referenced across ALL 28 canonical pages.
+ * Prevents fictitious per-city or per-county local branch offices in Schema.org.
+ */
+function buildPrimaryOrganizationNode() {
+  return {
+    "@type": "Organization",
+    "@id": BUSINESS.schemaIds.organization,
+    "name": BUSINESS.legalName,
+    "url": `${SITE_URL}/`,
+    "logo": {
+      "@type": "ImageObject",
+      "url": LOGO_IMAGE,
+      "width": 1320,
+      "height": 1320
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": PHONE_INTL,
+      "email": EMAIL_ADDRESS,
+      "contactType": "customer service",
+      "areaServed": "US-MO",
+      "availableLanguage": "en"
+    }
+  };
+}
+
+function buildPrimaryLegalServiceNode(includeFullAreaServed = false) {
+  const node: Record<string, any> = {
+    "@type": "LegalService",
+    "@id": BUSINESS.schemaIds.legalService,
+    "name": BUSINESS.legalName,
+    "description": `24-hour Missouri bail bond services across ${BUSINESS.primaryCountiesCount} primary Missouri counties.`,
+    "url": `${SITE_URL}/`,
+    "image": LOGO_IMAGE,
+    "telephone": PHONE_INTL,
+    "email": EMAIL_ADDRESS,
+    "priceRange": "$$",
+    "currenciesAccepted": "USD",
+    "paymentAccepted": "Cash, Credit Card, Debit Card, Wire Transfer, Payment Plans",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    ],
+    // Confirmed locality only; unverified streetAddress is omitted until owner confirmation.
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": BUSINESS.location.locality,
+      "addressRegion": BUSINESS.location.region,
+      "addressCountry": BUSINESS.location.country
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": BUSINESS.location.geo.latitude,
+      "longitude": BUSINESS.location.geo.longitude
+    },
+    "parentOrganization": {
+      "@id": BUSINESS.schemaIds.organization
+    }
+  };
+
+  if (includeFullAreaServed) {
+    node.areaServed = [
+      ...counties.map(c => ({
+        "@type": "AdministrativeArea",
+        "name": `${c.name}, MO`,
+        "url": `${SITE_URL}/service-area/${c.id}`
+      })),
+      ...cities.map(ct => ({
+        "@type": "City",
+        "name": `${ct.name}, MO`,
+        "url": `${SITE_URL}${getCityUrl(ct.id)}`
+      }))
+    ];
+    node.knowsAbout = [
+      "Bail Bonds",
+      "Missouri Bail Bond Process",
+      "Surety Bonds",
+      "Jail Release",
+      "Warrant Checks",
+      "Payment Plans for Bail"
+    ];
+  }
+
+  return node;
+}
+
+function buildWebSiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": BUSINESS.schemaIds.website,
+    "url": `${SITE_URL}/`,
+    "name": BUSINESS.shortName,
+    "description": `24/7 Missouri bail bond services across ${BUSINESS.primaryCountiesCount} primary counties.`,
+    "publisher": {
+      "@id": BUSINESS.schemaIds.organization
+    }
+  };
+}
 
 export function getSeoForCounty(countyId: string): SeoMetadata | null {
-  const normalizedId = (countyId || '').toLowerCase().replace(/-county$/, '');
+  const normalizedId = normalizeCountyId(countyId);
   const county = counties.find(c => c.id === normalizedId);
   if (!county) return null;
 
@@ -48,17 +201,17 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
   };
 
   const localCities = cities.filter(c => c.countyId === county.id);
-  const canonicalUrl = `https://jstorybailbonds.com/service-area/${county.id}`;
+  const canonicalUrl = `${SITE_URL}/service-area/${county.id}`;
   const title = `${county.name} Bail Bonds | 24/7 Fast Jail Release | Jody Story`;
-  
-  let description = `Fast 24/7 bail bonds in ${county.name}, MO. We offer reliable jail release at ${details.jailName} in ${details.countySeat}. Call Jody Story at (573) 854-9264.`;
+
+  let description = `Fast 24/7 bail bonds in ${county.name}, MO. We offer reliable jail release at ${details.jailName} in ${details.countySeat}. Call Jody Story at ${PHONE_NUMBER}.`;
   if (description.length > 160) {
-    description = `24/7 bail bonds in ${county.name}. Fast release at ${details.jailName}. Call Jody Story at (573) 854-9264.`;
+    description = `24/7 bail bonds in ${county.name}. Fast release at ${details.jailName}. Call Jody Story at ${PHONE_NUMBER}.`;
   }
 
   const keywords = `${county.name} Bail Bonds, ${details.countySeat} MO Bondsman, ${details.jailName}, ${county.circuit} Bail Service, ${county.name} Sheriff, Bail Bonds near ${county.name} Missouri, Jody Story Bail Bonds, 24/7 Jail Release ${county.name}`;
 
-  const faqs = details.extendedContent?.faqs || [
+  const faqs: FaqItem[] = details.extendedContent?.faqs || [
     {
       question: `How do I secure a bail bond in ${county.name}, MO?`,
       answer: `To secure an immediate bail bond, contact Jody Story Bail Bonds 24/7 at ${PHONE_NUMBER}. Our experienced bondsmen coordinate directly with the court clerk and duty deputies. You will typically need to pay a standard 10% premium or establish certified collateral to initiate the release procedure. We deal with everything immediately so you can focus on your family.`
@@ -81,62 +234,52 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
     }
   ];
 
+  // Matches visible breadcrumbs in src/pages/CountyPage.tsx
   const breadcrumbs = [
-    { name: "Home", url: "https://jstorybailbonds.com/" },
-    { name: "Service Areas", url: "https://jstorybailbonds.com/#service-areas" },
-    { name: `${county.name} Bail Bonds`, url: canonicalUrl }
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Missouri Service Areas", url: `${SITE_URL}/#service-areas` },
+    { name: county.name, url: canonicalUrl }
   ];
 
   const schemaGraph = [
+    buildPrimaryOrganizationNode(),
+    buildPrimaryLegalServiceNode(false),
+    buildWebSiteNode(),
     {
-      "@type": "Organization",
-      "@id": "https://jstorybailbonds.com/#organization",
-      "name": "Jody Story Bail Bonds LLC",
-      "url": "https://jstorybailbonds.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": LOGO_IMAGE
+      "@type": "Service",
+      "@id": `${canonicalUrl}/#service`,
+      "name": `${county.name} Bail Bond Services`,
+      "serviceType": "Bail Bond Services",
+      "description": `24-hour bail bond services serving ${county.name}, Missouri (${county.circuit}).`,
+      "url": canonicalUrl,
+      "provider": {
+        "@id": BUSINESS.schemaIds.legalService
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": `${county.name}, MO`,
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Missouri"
+        },
+        ...(localCities.length > 0 ? {
+          "containsPlace": localCities.map(c => ({
+            "@type": "City",
+            "name": `${c.name}, MO`,
+            "url": `${SITE_URL}${getCityUrl(c.id)}`
+          }))
+        } : {})
       }
     },
     {
-      "@type": "LegalService",
-      "@id": `${canonicalUrl}/#bailservice`,
-      "name": `Jody Story Bail Bonds - ${county.name} Division`,
-      "description": `Professional 24-hour bail bond services specializing in ${county.name} and ${county.circuit}.`,
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}/#webpage`,
       "url": canonicalUrl,
-      "telephone": PHONE_INTL,
-      "priceRange": "$$",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      ],
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": county.name,
-        "containsPlace": localCities.map(c => ({
-          "@type": "City",
-          "name": c.name,
-          "url": `https://jstorybailbonds.com${getCityUrl(c.id)}`
-        }))
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": details.countySeat,
-        "addressRegion": "MO",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": county.lat,
-        "longitude": county.lng
-      },
-      "parentOrganization": {
-        "@id": "https://jstorybailbonds.com/#organization"
-      }
+      "name": title,
+      "description": description,
+      "isPartOf": { "@id": BUSINESS.schemaIds.website },
+      "about": { "@id": `${canonicalUrl}/#service` },
+      "breadcrumb": { "@id": `${canonicalUrl}/#breadcrumb` }
     },
     {
       "@type": "FAQPage",
@@ -165,44 +308,67 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
   ];
 
   const htmlFallback = `
-    <header style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto;">
-      <nav aria-label="Breadcrumbs">
-        <a href="/">Home</a> &gt; <a href="/#service-areas">Service Areas</a> &gt; <span>${county.name}</span>
+    <header>
+      <nav aria-label="Breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/#service-areas">Missouri Service Areas</a> &gt; <span>${escapeHtml(county.name)}</span>
       </nav>
-      <h1>${county.name} Bail Bonds - 24/7 Fast Jail Release</h1>
-      <p><strong>Immediate Dispatch Hotline:</strong> <a href="tel:5738549264">${PHONE_NUMBER}</a></p>
-      <p>${details.customIntro}</p>
+      <h1>${escapeHtml(county.name)} Bail Bonds — 24/7 Fast Jail Release</h1>
+      <p><strong>Immediate 24/7 Dispatch:</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
+      <p>${escapeHtml(details.customIntro)}</p>
     </header>
-    <main style="padding: 1rem; max-width: 1200px; margin: 0 auto;">
+    <main>
+      ${details.extendedContent?.overview ? `
       <section>
-        <h2>${county.name} Detention Center & Jail Information</h2>
-        <p><strong>Jail Name:</strong> ${details.jailName}</p>
-        <p><strong>Address:</strong> ${details.jailAddress}</p>
-        <p><strong>Supervising Agency:</strong> ${details.sheriffOffice}</p>
-        <p><strong>Courts Served:</strong> ${details.localCourts.join(', ')}</p>
-        <p>${details.localProcedures}</p>
+        <h2>24/7 Bail Bond Services in ${escapeHtml(county.name)}, Missouri</h2>
+        ${formatParagraphs(details.extendedContent.overview)}
+      </section>` : ''}
+      <section>
+        <h2>${escapeHtml(county.name)} Detention Center &amp; Jail Information</h2>
+        <ul>
+          <li><strong>Jail Name:</strong> ${escapeHtml(details.jailName)}</li>
+          <li><strong>Address:</strong> ${escapeHtml(details.jailAddress)}</li>
+          <li><strong>Supervising Agency:</strong> ${escapeHtml(details.sheriffOffice)}</li>
+          <li><strong>County Seat:</strong> ${escapeHtml(details.countySeat)}, MO</li>
+          <li><strong>Judicial Circuit:</strong> ${escapeHtml(county.circuit)}</li>
+          <li><strong>Courts Served:</strong> ${escapeHtml(details.localCourts.join(', '))}</li>
+          <li><strong>Major Highways:</strong> ${escapeHtml(details.highways)}</li>
+        </ul>
+        <p>${escapeHtml(details.localProcedures)}</p>
+        ${formatParagraphs(details.extendedContent?.jailInfo)}
       </section>
+      ${details.extendedContent?.courtInfo ? `
       <section>
-        <h2>How to Post Bail in ${county.name}, MO</h2>
-        <ol>
-          <li>Call Jody Story Bail Bonds 24/7 at <a href="tel:5738549264">${PHONE_NUMBER}</a>.</li>
-          <li>We confirm inmate booking details, charges, and bail amount with ${details.jailName}.</li>
+        <h2>${escapeHtml(county.name)} Court &amp; Judicial Circuit Guide</h2>
+        ${formatParagraphs(details.extendedContent.courtInfo)}
+      </section>` : ''}
+      <section>
+        <h2>How to Post Bail in ${escapeHtml(county.name)}, MO</h2>
+        ${details.extendedContent?.localBondProcess
+          ? formatParagraphs(details.extendedContent.localBondProcess)
+          : `<ol>
+          <li>Call Jody Story Bail Bonds 24/7 at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</li>
+          <li>We confirm inmate booking details, charges, and bail amount with ${escapeHtml(details.jailName)}.</li>
           <li>We arrange a flexible 10% premium payment plan tailored to your budget.</li>
           <li>Our licensed bondsman delivers official surety documents to the jail for fast release.</li>
-        </ol>
+        </ol>`}
       </section>
       <section>
-        <h2>Frequently Asked Questions (${county.name})</h2>
-        ${faqs.map(f => `<article><h3>${f.question}</h3><p>${f.answer}</p></article>`).join('\n')}
+        <h2>Municipalities &amp; Cities Served in ${escapeHtml(county.name)}</h2>
+        ${localCities.length > 0 ? `<ul>\n          ${renderCityLinks(localCities)}\n        </ul>` : ''}
+        <p>Communities covered: ${escapeHtml((details.majorCities || []).join(', '))}.</p>
       </section>
       <section>
-        <h2>Municipalities & Cities Served in ${county.name}</h2>
+        <h2>Frequently Asked Questions — ${escapeHtml(county.name)}</h2>
+        ${faqs.map(f => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('\n        ')}
+      </section>
+      <section>
+        <h2>Nearby Missouri Counties Served 24/7</h2>
         <ul>
-          ${(details.majorCities || []).map(city => `<li>${city}, Missouri</li>`).join('\n')}
+          ${renderCountyLinks(county.id)}
         </ul>
       </section>
-    </main>
-  `;
+      ${renderContactSection()}
+    </main>`;
 
   return {
     title,
@@ -224,29 +390,30 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
 }
 
 export function getSeoForCity(cityId: string): SeoMetadata | null {
-  const city = cities.find(c => c.id === cityId);
+  const normalizedCityId = (cityId || '').toLowerCase().trim();
+  const city = cities.find(c => c.id === normalizedCityId);
   if (!city) return null;
 
   const countyDetails = countyDetailsMap[city.countyId];
   const cityExtended = cityContentMap[city.id];
-  const canonicalUrl = `https://jstorybailbonds.com${getCityUrl(city.id)}`;
+  const canonicalUrl = `${SITE_URL}${getCityUrl(city.id)}`;
   const title = `${city.name} MO Bail Bonds | 24/7 Fast Jail Release | Jody Story`;
-  
-  let description = `Fast 24/7 bail bonds in ${city.name}, MO. Jody Story offers reliable jail release across ${city.countyName}. Call (573) 854-9264 for immediate assistance.`;
+
+  let description = `Fast 24/7 bail bonds in ${city.name}, MO. Jody Story offers reliable jail release across ${city.countyName}. Call ${PHONE_NUMBER} for immediate assistance.`;
   if (description.length > 160) {
-    description = `24/7 bail bonds in ${city.name}, MO. Reliable jail release across ${city.countyName}. Call (573) 854-9264 for immediate assistance.`;
+    description = `24/7 bail bonds in ${city.name}, MO. Reliable jail release across ${city.countyName}. Call ${PHONE_NUMBER} for immediate assistance.`;
   }
 
   const keywords = `${city.name} Bail Bonds, ${city.name} MO Bondsman, ${city.circuit} Bail Service, Bail Bonds near ${city.name} Missouri, 24 Hour Jail Release ${city.name}, ${city.countyName} Bail Bonds`;
 
-  const faqs = cityExtended?.faqs || countyDetails?.extendedContent?.faqs || [
+  const faqs: FaqItem[] = cityExtended?.faqs || countyDetails?.extendedContent?.faqs || [
     {
       question: `How do I secure a bail bond in ${city.name}, MO?`,
       answer: `To secure an immediate bail bond, contact Jody Story Bail Bonds 24/7 at ${PHONE_NUMBER}. Our experienced bondsmen coordinate directly with the court clerk and duty deputies. You will typically need to pay a standard 10% premium or establish certified collateral to initiate the release procedure.`
     },
     {
       question: `Where will someone arrested in ${city.name} be taken?`,
-      answer: countyDetails 
+      answer: countyDetails
         ? `Individuals arrested in ${city.name} are processed and held at the ${countyDetails.jailName}, located at ${countyDetails.jailAddress}.`
         : `Most individuals arrested within ${city.name} are processed and held at the county detention center near the local courthouse.`
     },
@@ -262,52 +429,47 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
     }
   ];
 
+  // Matches visible breadcrumbs in src/pages/CityPage.tsx
   const breadcrumbs = [
-    { name: "Home", url: "https://jstorybailbonds.com/" },
-    { name: city.countyName, url: `https://jstorybailbonds.com/service-area/${city.countyId}` },
-    { name: `${city.name} Bail Bonds`, url: canonicalUrl }
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Missouri Service Areas", url: `${SITE_URL}/#service-areas` },
+    { name: city.countyName, url: `${SITE_URL}/service-area/${city.countyId}` },
+    { name: city.name, url: canonicalUrl }
   ];
 
   const schemaGraph = [
+    buildPrimaryOrganizationNode(),
+    buildPrimaryLegalServiceNode(false),
+    buildWebSiteNode(),
     {
-      "@type": "Organization",
-      "@id": "https://jstorybailbonds.com/#organization",
-      "name": "Jody Story Bail Bonds LLC",
-      "url": "https://jstorybailbonds.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": LOGO_IMAGE
-      }
-    },
-    {
-      "@type": "LegalService",
-      "@id": `${canonicalUrl}/#localbusiness`,
-      "name": `Jody Story Bail Bonds - ${city.name} Office`,
-      "description": `Professional 24-hour bail bond services specializing in ${city.name} and ${city.countyName}.`,
+      "@type": "Service",
+      "@id": `${canonicalUrl}/#service`,
+      "name": `${city.name} Bail Bond Services`,
+      "serviceType": "Bail Bond Services",
+      "description": `24-hour bail bond services serving ${city.name} and ${city.countyName}, Missouri.`,
       "url": canonicalUrl,
-      "telephone": PHONE_INTL,
-      "priceRange": "$$",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": city.name,
-        "addressRegion": "MO",
-        "addressCountry": "US"
+      "provider": {
+        "@id": BUSINESS.schemaIds.legalService
       },
       "areaServed": {
         "@type": "City",
-        "name": city.name
-      },
-      "parentOrganization": {
-        "@id": "https://jstorybailbonds.com/#organization"
+        "name": `${city.name}, MO`,
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": `${city.countyName}, MO`,
+          "url": `${SITE_URL}/service-area/${city.countyId}`
+        }
       }
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}/#webpage`,
+      "url": canonicalUrl,
+      "name": title,
+      "description": description,
+      "isPartOf": { "@id": BUSINESS.schemaIds.website },
+      "about": { "@id": `${canonicalUrl}/#service` },
+      "breadcrumb": { "@id": `${canonicalUrl}/#breadcrumb` }
     },
     {
       "@type": "FAQPage",
@@ -335,42 +497,73 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
     }
   ];
 
+  const siblingCities = cities.filter(c => c.countyId === city.countyId && c.id !== city.id);
+  const otherCities = cities.filter(c => c.countyId !== city.countyId).slice(0, 8);
+
   const htmlFallback = `
-    <header style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto;">
-      <nav aria-label="Breadcrumbs">
-        <a href="/">Home</a> &gt; <a href="/service-area/${city.countyId}">${city.countyName}</a> &gt; <span>${city.name}</span>
+    <header>
+      <nav aria-label="Breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/#service-areas">Missouri Service Areas</a> &gt; <a href="/service-area/${escapeHtml(city.countyId)}">${escapeHtml(city.countyName)}</a> &gt; <span>${escapeHtml(city.name)}</span>
       </nav>
-      <h1>${city.name} MO Bail Bonds - 24/7 Fast Jail Release</h1>
-      <p><strong>24/7 Dispatch Phone:</strong> <a href="tel:5738549264">${PHONE_NUMBER}</a></p>
-      <p>${city.description}</p>
+      <h1>${escapeHtml(city.name)} MO Bail Bonds — 24/7 Fast Jail Release</h1>
+      <p><strong>24/7 Dispatch Phone:</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
+      <p>${escapeHtml(city.description)}</p>
+      <p><a href="/service-area/${escapeHtml(city.countyId)}">View full ${escapeHtml(city.countyName)} bail bond guide</a></p>
     </header>
-    <main style="padding: 1rem; max-width: 1200px; margin: 0 auto;">
+    <main>
       <section>
-        <h2>Fast Jail Release & Legal Overview for ${city.name}</h2>
-        <p>${cityExtended?.overview || `Arrests in ${city.name} require immediate, professional bail bond intervention. Jody Story Bail Bonds provides 24/7 coverage across ${city.countyName}.`}</p>
+        <h2>Fast Jail Release &amp; Legal Overview for ${escapeHtml(city.name)}</h2>
+        ${cityExtended?.overview
+          ? formatParagraphs(cityExtended.overview)
+          : `<p>${escapeHtml(`Arrests in ${city.name} require immediate, professional bail bond intervention. Jody Story Bail Bonds provides 24/7 coverage across ${city.countyName} (${city.circuit}).`)}</p>`}
       </section>
+      ${countyDetails ? `
+      <section>
+        <h2>Detention Facility &amp; Local Jurisdiction</h2>
+        <ul>
+          <li><strong>Detention Center:</strong> ${escapeHtml(countyDetails.jailName)}</li>
+          <li><strong>Address:</strong> ${escapeHtml(countyDetails.jailAddress)}</li>
+          <li><strong>Supervising Agency:</strong> ${escapeHtml(countyDetails.sheriffOffice)}</li>
+          <li><strong>Courts Served:</strong> ${escapeHtml(countyDetails.localCourts.join(', '))}</li>
+          <li><strong>Judicial Circuit:</strong> ${escapeHtml(city.circuit)}</li>
+        </ul>
+      </section>` : ''}
       ${cityExtended?.policeInfo ? `
       <section>
-        <h2>Police Department & Detention Center for ${city.name}</h2>
-        <p>${cityExtended.policeInfo}</p>
-      </section>
-      ` : ''}
+        <h2>Police Department &amp; Detention Center for ${escapeHtml(city.name)}</h2>
+        ${formatParagraphs(cityExtended.policeInfo)}
+      </section>` : ''}
       ${cityExtended?.courtInfo ? `
       <section>
-        <h2>Court & Judicial Circuit Information</h2>
-        <p>${cityExtended.courtInfo}</p>
-      </section>
-      ` : ''}
+        <h2>Court &amp; Judicial Circuit Information</h2>
+        ${formatParagraphs(cityExtended.courtInfo)}
+      </section>` : ''}
       <section>
-        <h2>Bail Process in ${city.name}, Missouri</h2>
-        <p>${cityExtended?.localBondProcess || `Contact Jody Story Bail Bonds at (573) 854-9264. We verify the bond schedule, structure affordable payments, and post surety directly at the detention center for immediate release.`}</p>
+        <h2>Bail Process in ${escapeHtml(city.name)}, Missouri</h2>
+        ${cityExtended?.localBondProcess
+          ? formatParagraphs(cityExtended.localBondProcess)
+          : `<p>Contact Jody Story Bail Bonds at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>. We verify the bond schedule, structure affordable payments, and post surety directly at the detention center for immediate release.</p>`}
       </section>
       <section>
-        <h2>Frequently Asked Questions (${city.name})</h2>
-        ${faqs.map(f => `<article><h3>${f.question}</h3><p>${f.answer}</p></article>`).join('\n')}
+        <h2>Frequently Asked Questions — ${escapeHtml(city.name)}</h2>
+        ${faqs.map(f => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('\n        ')}
       </section>
-    </main>
-  `;
+      ${siblingCities.length > 0 ? `
+      <section>
+        <h2>Other Cities Served in ${escapeHtml(city.countyName)}</h2>
+        <ul>
+          ${renderCityLinks(siblingCities)}
+        </ul>
+      </section>` : ''}
+      <section>
+        <h2>Other Missouri Service Areas &amp; Cities</h2>
+        <ul>
+          ${renderCityLinks(otherCities)}
+        </ul>
+        <p><a href="/service-area/${escapeHtml(city.countyId)}">${escapeHtml(city.countyName)} Bail Bonds</a> | <a href="/">All ${BUSINESS.primaryCountiesCount} Primary Missouri Counties</a></p>
+      </section>
+      ${renderContactSection()}
+    </main>`;
 
   return {
     title,
@@ -392,139 +585,33 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
 }
 
 export function getSeoForHome(): SeoMetadata {
-  const canonicalUrl = "https://jstorybailbonds.com/";
-  const title = "Missouri Bail Bonds | 24/7 Jody Story Service | Fast Jail Release";
-  const description = "Missouri bail bonds available 24/7. Jody Story Bail Bonds offers fast, professional jail release across 11+ Missouri counties. Call (573) 854-9264.";
-  const keywords = "Missouri Bail Bonds, 24/7 Bail Bondsman MO, Bail bonds near me, Washington County Bail Bonds, St. Francois Bail Bonds MO, Farmington MO Bail Bonds, Potosi Bail Bondsman, Ste Genevieve Bail Bonds, Iron County Bail Bonds, Franklin County Bail Bonds, 24 Hour Jail Release";
-
-  const faqs = [
-    {
-      question: "How does the bail bond process work in Missouri?",
-      answer: "When someone is arrested in Missouri, a judge or bail schedule sets a bond amount. Instead of paying 100% of the cash bond to the court, you pay a licensed bail bondsman a standard non-refundable 10% premium. Jody Story Bail Bonds posts the full surety guarantee at the detention center, allowing immediate release from jail."
-    },
-    {
-      question: "How much does a bail bond cost in Missouri?",
-      answer: "In Missouri, bail bond fees are set at a standard 10% statutory rate of the total bail amount (for example, a $5,000 bond requires a $500 premium). Jody Story Bail Bonds offers flexible payment plans, low down payments, and 0% interest financing for qualifying families."
-    },
-    {
-      question: "What counties does Jody Story Bail Bonds cover?",
-      answer: "We provide 24/7 bail bonds across 11 primary Missouri counties: Washington County (Potosi), St. Francois County (Farmington, Park Hills, Bonne Terre), Ste. Genevieve County, Madison County (Fredericktown), Franklin County (Union, Washington), Iron County (Ironton), Dent County (Salem), Wayne County (Greenville), Reynolds County (Ellington), Stoddard County (Bloomfield, Dexter), and Dunklin County (Kennett, Malden), plus statewide jail coverage on demand."
-    },
-    {
-      question: "How fast can an inmate be released after posting bail?",
-      answer: "Most Missouri county detention centers process and discharge inmates within 1 to 3 hours after our licensed agent submits the official surety documents. Release time varies depending on jail intake volume and shift changes."
-    },
-    {
-      question: "Does Jody Story offer payment plans or financing?",
-      answer: "Yes. We offer customized payment plans with flexible installment schedules tailored to your financial circumstances, with 0% interest for qualifying co-signers and low down payments."
-    },
-    {
-      question: "What types of bail bonds do you write?",
-      answer: "We handle all types of state and municipal bonds including Felony charges, Misdemeanors, DWI / DUI, Traffic Warrants, Failure to Appear (FTA), Domestic incidents, Probation Violations, and Drug offenses."
-    },
-    {
-      question: "How do I contact Jody Story Bail Bonds for 24/7 emergency dispatch?",
-      answer: "Call our direct emergency dispatch line at (573) 854-9264 anytime day or night, 365 days a year. A licensed Missouri bail agent will answer immediately."
-    }
-  ];
+  const canonicalUrl = `${SITE_URL}/`;
+  const title = "Missouri Bail Bonds | Fast 24/7 Jail Release | Jody Story";
+  const description = `Need a bail bondsman in Missouri? Jody Story Bail Bonds provides fast 24/7 jail release across ${BUSINESS.primaryCountiesCount} primary Missouri counties. Call ${PHONE_NUMBER}.`;
+  const keywords = "Missouri Bail Bonds, 24/7 Bail Bondsman MO, Washington County Bail Bonds, St. Francois County Bail Bonds, Ste. Genevieve Bail Bonds, Madison County Bail Bonds, Franklin County Bail Bonds, Iron County Bail Bonds, Potosi Bail Bonds, Farmington MO Bail Bonds";
 
   const breadcrumbs = [
-    { name: "Home", url: "https://jstorybailbonds.com/" }
+    { name: "Home", url: canonicalUrl }
   ];
 
   const schemaGraph = [
+    buildPrimaryOrganizationNode(),
+    buildPrimaryLegalServiceNode(true),
+    buildWebSiteNode(),
     {
-      "@type": "Organization",
-      "@id": "https://jstorybailbonds.com/#organization",
-      "name": "Jody Story Bail Bonds LLC",
-      "url": "https://jstorybailbonds.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": LOGO_IMAGE,
-        "width": 600,
-        "height": 600
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": PHONE_INTL,
-        "contactType": "customer service",
-        "areaServed": "US-MO",
-        "availableLanguage": "en"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://jstorybailbonds.com/#website",
-      "url": "https://jstorybailbonds.com/",
-      "name": "Jody Story Bail Bonds",
-      "description": "Fast 24/7 Missouri Bail Bond Services across 11+ counties.",
-      "publisher": {
-        "@id": "https://jstorybailbonds.com/#organization"
-      }
-    },
-    {
-      "@type": "LegalService",
-      "@id": "https://jstorybailbonds.com/#bailservice",
-      "name": "Jody Story Bail Bonds LLC",
-      "description": "Professional 24-hour licensed Missouri bail bond company providing rapid jail release across 11+ counties including Washington, St. Francois, Ste. Genevieve, Franklin, and surrounding areas.",
-      "url": "https://jstorybailbonds.com/",
-      "telephone": PHONE_INTL,
-      "priceRange": "$$",
-      "currenciesAccepted": "USD",
-      "paymentAccepted": "Cash, Credit Card, Debit Card, Wire Transfer, Payment Plans",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "100 N Breton St",
-        "addressLocality": "Potosi",
-        "addressRegion": "MO",
-        "postalCode": "63664",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 37.9364,
-        "longitude": -90.7740
-      },
-      "areaServed": [
-        ...counties.map(c => ({
-          "@type": "AdministrativeArea",
-          "name": c.name,
-          "url": `https://jstorybailbonds.com/service-area/${c.id}`
-        })),
-        ...cities.map(ct => ({
-          "@type": "City",
-          "name": ct.name,
-          "url": `https://jstorybailbonds.com${getCityUrl(ct.id)}`
-        }))
-      ],
-      "knowsAbout": [
-        "Bail Bonds",
-        "Missouri Criminal Law",
-        "Surety Bonds",
-        "Jail Release",
-        "Warrant Checks",
-        "Payment Plans for Bail"
-      ],
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": ["h1", "h2", ".speakable", "article"]
-      },
-      "parentOrganization": {
-        "@id": "https://jstorybailbonds.com/#organization"
-      }
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      "url": canonicalUrl,
+      "name": title,
+      "description": description,
+      "isPartOf": { "@id": BUSINESS.schemaIds.website },
+      "about": { "@id": BUSINESS.schemaIds.legalService },
+      "breadcrumb": { "@id": `${SITE_URL}/#breadcrumb` }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://jstorybailbonds.com/#faq",
-      "mainEntity": faqs.map(f => ({
+      "@id": `${SITE_URL}/#faq`,
+      "mainEntity": HOME_FAQS.map(f => ({
         "@type": "Question",
         "name": f.question,
         "acceptedAnswer": {
@@ -535,7 +622,7 @@ export function getSeoForHome(): SeoMetadata {
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://jstorybailbonds.com/#breadcrumb",
+      "@id": `${SITE_URL}/#breadcrumb`,
       "itemListElement": breadcrumbs.map((b, idx) => ({
         "@type": "ListItem",
         "position": idx + 1,
@@ -548,52 +635,48 @@ export function getSeoForHome(): SeoMetadata {
   ];
 
   const htmlFallback = `
-    <header style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto;">
-      <h1>Missouri Bail Bonds - 24/7 Fast Jail Release | Jody Story Bail Bonds</h1>
-      <p><strong>24/7 Emergency Dispatch Line:</strong> <a href="tel:5738549264">${PHONE_NUMBER}</a></p>
-      <p>Immediate 24-hour bail bonds across 11+ Missouri counties. 10% statutory rate, flexible financing, 0% interest payment plans, and compassionate local support.</p>
+    <header>
+      <nav aria-label="Primary Navigation">
+        <a href="/">Home</a> |
+        <a href="/#how-it-works">Process</a> |
+        <a href="/#service-areas">Areas</a> |
+        <a href="/#calculator">Calculator</a> |
+        <a href="/#faq">FAQ</a> |
+        <a href="/#contact">Contact</a>
+      </nav>
+      <h1>Jody Story Bail Bonds — 24/7 Missouri Bail Bonds</h1>
+      <p><strong>Instant 24-Hour Dispatch:</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
+      <p>One Call Away From Setting You Free! Serving ${BUSINESS.primaryCountiesCount} primary counties in Missouri with professional, discreet, and rapid bail bond assistance.</p>
     </header>
-    <main style="padding: 1rem; max-width: 1200px; margin: 0 auto;">
-      <section>
-        <h2>How to Get Released from Jail Fast in Missouri (4-Step Process)</h2>
+    <main>
+      <section id="how-it-works">
+        <h2>How the Bail Process Works</h2>
+        <p>Reliable assistance around the clock, 365 days a year, with flexible payment plans to help bring your loved ones home.</p>
         <ol>
-          <li><strong>Call 24/7 Dispatch:</strong> Contact Jody Story at <a href="tel:5738549264">${PHONE_NUMBER}</a>.</li>
-          <li><strong>Inmate Verification:</strong> We immediately locate the inmate, verify charges, and confirm the set bail amount with the detention center.</li>
-          <li><strong>Affordable Payment Arrangement:</strong> Pay the standard 10% fee or set up an easy installment payment plan with low down payment.</li>
-          <li><strong>Immediate Jail Release:</strong> Our licensed bondsman posts the surety bond at the detention facility for prompt release (typically 1–3 hours).</li>
+          <li><strong>Call 24/7 Dispatch:</strong> Contact Jody Story at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</li>
+          <li><strong>Verify Charges &amp; Bond:</strong> Have the defendant's full legal name, date of birth, jail facility, and charges or bail amount if known.</li>
+          <li><strong>Payment Arrangements:</strong> Standard 10% non-refundable bail bond premium, with flexible payment plans available.</li>
+          <li><strong>Post Bond &amp; Release:</strong> Once paperwork is complete and the bond is posted, release typically takes 2 to 6 hours depending on jail staffing and processing speed.</li>
         </ol>
       </section>
-      <section>
-        <h2>Missouri Counties Served (24/7 Coverage)</h2>
+      <section id="service-areas">
+        <h2>Service Areas — ${BUSINESS.primaryCountiesCount} Primary Missouri Counties</h2>
         <ul>
-          ${counties.map(c => `<li><a href="/service-area/${c.id}">${c.name} Bail Bonds</a> (${c.circuit}) - 24/7 Service</li>`).join('\n          ')}
+          ${renderCountyLinks()}
         </ul>
       </section>
       <section>
-        <h2>Featured Cities & Municipalities</h2>
+        <h2>Popular Cities Served</h2>
         <ul>
-          <li><a href="/bonne-terre-mo-bail-bonds--24/7-jail-release-services">Bonne Terre MO Bail Bonds</a></li>
-          <li><a href="/ironton-bail-bonds-247-jail-release">Ironton MO Bail Bonds</a></li>
-          ${cities.filter(ct => ct.id !== 'bonne-terre' && ct.id !== 'ironton').map(ct => `<li><a href="/service-area/city/${ct.id}">${ct.name} MO Bail Bonds</a> (${ct.countyName})</li>`).join('\n          ')}
+          ${renderCityLinks()}
         </ul>
       </section>
-      <section>
-        <h2>Types of Bail Bonds We Handle</h2>
-        <ul>
-          <li>Felony Bail Bonds</li>
-          <li>Misdemeanor Bail Bonds</li>
-          <li>DWI & DUI Arrests</li>
-          <li>Failure to Appear (FTA) & Bench Warrants</li>
-          <li>Traffic & Municipal Violations</li>
-          <li>Domestic & Probation Violations</li>
-        </ul>
+      <section id="faq">
+        <h2>Common Inquiries</h2>
+        ${HOME_FAQS.map(f => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('\n        ')}
       </section>
-      <section>
-        <h2>Frequently Asked Questions</h2>
-        ${faqs.map(f => `<article><h3>${f.question}</h3><p>${f.answer}</p></article>`).join('\n        ')}
-      </section>
-    </main>
-  `;
+      ${renderContactSection()}
+    </main>`;
 
   return {
     title,
@@ -608,10 +691,41 @@ export function getSeoForHome(): SeoMetadata {
     twitterDescription: description,
     twitterImage: DEFAULT_IMAGE,
     breadcrumbs,
-    faqs,
+    faqs: HOME_FAQS,
     schemaGraph,
     htmlFallback
   };
+}
+
+export function getHtmlFallbackFor404(): string {
+  return `
+    <header>
+      <nav aria-label="Primary Navigation">
+        <a href="/">Home</a> |
+        <a href="/#service-areas">Service Areas</a> |
+        <a href="/#calculator">Calculator</a> |
+        <a href="/#contact">Contact</a>
+      </nav>
+      <h1>404 — Page Not Found | Jody Story Bail Bonds</h1>
+      <p>The page you requested does not exist or has been moved.</p>
+      <p><strong>Need immediate 24/7 bail assistance in Missouri?</strong> Call <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</p>
+      <p><a href="/">Return to the Jody Story Bail Bonds Homepage</a></p>
+    </header>
+    <main>
+      <section>
+        <h2>Explore Active Missouri Service Counties</h2>
+        <ul>
+          ${renderCountyLinks()}
+        </ul>
+      </section>
+      <section>
+        <h2>Explore Cities Served</h2>
+        <ul>
+          ${renderCityLinks()}
+        </ul>
+      </section>
+      ${renderContactSection()}
+    </main>`;
 }
 
 export function getSeoForPath(rawPath: string): SeoMetadata | null {
@@ -631,7 +745,7 @@ export function getSeoForPath(rawPath: string): SeoMetadata | null {
     return getSeoForCity(cityId);
   }
   if (cleanPath.startsWith("/service-area/")) {
-    const countyId = cleanPath.substring("/service-area/".length);
+    const countyId = normalizeCountyId(cleanPath.substring("/service-area/".length));
     return getSeoForCounty(countyId);
   }
 

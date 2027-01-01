@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Phone, Clock, ShieldCheck, MapPin, Share2, Check } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import Logo from './Logo';
 
 export default function Navbar() {
@@ -10,7 +10,8 @@ export default function Navbar() {
   const isHome = location.pathname === '/';
   const [showCopyToast, setShowCopyToast] = useState(false);
 
-  const scrollToSection = (id: string) => {
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
     if (isHome) {
       const el = document.getElementById(id);
       if (el) {
@@ -65,11 +66,11 @@ export default function Navbar() {
             </div>
             
             <div className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-medium" role="navigation" aria-label="Main Navigation Menu">
-              <button onClick={() => scrollToSection('how-it-works')} className="text-brand-accent hover:text-white transition-colors cursor-pointer" aria-label="View our step-by-step bail process">Process</button>
-              <button onClick={() => scrollToSection('service-areas')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="View our service areas in Missouri">Areas</button>
-              <button onClick={() => scrollToSection('calculator')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Use bail fee calculator">Calculator</button>
-              <button onClick={() => scrollToSection('faq')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Read frequently asked legal questions">FAQ</button>
-              <button onClick={() => scrollToSection('contact')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Contact bail bond agent">Contact</button>
+              <a href="/#how-it-works" onClick={(e) => handleNavClick(e, 'how-it-works')} className="text-brand-accent hover:text-white transition-colors cursor-pointer" aria-label="View our step-by-step bail process">Process</a>
+              <a href="/#service-areas" onClick={(e) => handleNavClick(e, 'service-areas')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="View our service areas in Missouri">Areas</a>
+              <a href="/#calculator" onClick={(e) => handleNavClick(e, 'calculator')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Use bail fee calculator">Calculator</a>
+              <a href="/#faq" onClick={(e) => handleNavClick(e, 'faq')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Read frequently asked legal questions">FAQ</a>
+              <a href="/#contact" onClick={(e) => handleNavClick(e, 'contact')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Contact bail bond agent">Contact</a>
             </div>
 
             <div className="flex items-center gap-6">

@@ -79,6 +79,10 @@ export default function App() {
               <Route path="/process" element={<HomePage />} />
               <Route path="/service-areas" element={<HomePage />} />
               <Route path="/locations" element={<HomePage />} />
+              <Route path="/counties" element={<Navigate to="/service-areas" replace />} />
+              <Route path="/county" element={<Navigate to="/service-areas" replace />} />
+              <Route path="/service-area" element={<Navigate to="/service-areas" replace />} />
+              <Route path="/service-areas/:countyId" element={<CountyPage />} />
               <Route path="/about" element={<HomePage />} />
               <Route path="/reviews" element={<HomePage />} />
               <Route path="/warrants" element={<HomePage />} />
@@ -115,17 +119,39 @@ export default function App() {
               <Route path="/dexter" element={<Navigate to="/service-area/city/dexter" replace />} />
               <Route path="/kennett" element={<Navigate to="/service-area/city/kennett" replace />} />
               <Route path="/malden" element={<Navigate to="/service-area/city/malden" replace />} />
-              <Route path="/ste-genevieve" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+
+              {/* County Direct Shortcuts */}
               <Route path="/washington" element={<Navigate to="/service-area/washington" replace />} />
-              
-              <Route path="/franklin" element={<Navigate to="/service-area/franklin" replace />} />
+              <Route path="/washington-county" element={<Navigate to="/service-area/washington" replace />} />
+              <Route path="/st-francois" element={<Navigate to="/service-area/st-francois" replace />} />
+              <Route path="/st-francois-county" element={<Navigate to="/service-area/st-francois" replace />} />
+              <Route path="/saint-francois" element={<Navigate to="/service-area/st-francois" replace />} />
+              <Route path="/saint-francois-county" element={<Navigate to="/service-area/st-francois" replace />} />
+              <Route path="/stfrancois" element={<Navigate to="/service-area/st-francois" replace />} />
+              <Route path="/stfrancois-county" element={<Navigate to="/service-area/st-francois" replace />} />
               <Route path="/iron" element={<Navigate to="/service-area/iron" replace />} />
-              <Route path="/dent" element={<Navigate to="/service-area/dent" replace />} />
-              <Route path="/wayne" element={<Navigate to="/service-area/wayne" replace />} />
-              <Route path="/reynolds" element={<Navigate to="/service-area/reynolds" replace />} />
-              <Route path="/stoddard" element={<Navigate to="/service-area/stoddard" replace />} />
-              <Route path="/dunklin" element={<Navigate to="/service-area/dunklin" replace />} />
+              <Route path="/iron-county" element={<Navigate to="/service-area/iron" replace />} />
+              <Route path="/ste-genevieve" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/ste-genevieve-county" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/st-genevieve" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/st-genevieve-county" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/saint-genevieve" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/saint-genevieve-county" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/stegenevieve" element={<Navigate to="/service-area/ste-genevieve" replace />} />
+              <Route path="/franklin" element={<Navigate to="/service-area/franklin" replace />} />
+              <Route path="/franklin-county" element={<Navigate to="/service-area/franklin" replace />} />
               <Route path="/madison" element={<Navigate to="/service-area/madison" replace />} />
+              <Route path="/madison-county" element={<Navigate to="/service-area/madison" replace />} />
+              <Route path="/dent" element={<Navigate to="/service-area/dent" replace />} />
+              <Route path="/dent-county" element={<Navigate to="/service-area/dent" replace />} />
+              <Route path="/wayne" element={<Navigate to="/service-area/wayne" replace />} />
+              <Route path="/wayne-county" element={<Navigate to="/service-area/wayne" replace />} />
+              <Route path="/reynolds" element={<Navigate to="/service-area/reynolds" replace />} />
+              <Route path="/reynolds-county" element={<Navigate to="/service-area/reynolds" replace />} />
+              <Route path="/stoddard" element={<Navigate to="/service-area/stoddard" replace />} />
+              <Route path="/stoddard-county" element={<Navigate to="/service-area/stoddard" replace />} />
+              <Route path="/dunklin" element={<Navigate to="/service-area/dunklin" replace />} />
+              <Route path="/dunklin-county" element={<Navigate to="/service-area/dunklin" replace />} />
 
               {/* 404 Catch-All */}
               <Route path="*" element={<NotFoundPage />} />

@@ -51,7 +51,7 @@ After you sign the paperwork and pay the fee, our agent takes the documents stra
 When a sudden arrest happens, the emotional shock is overwhelming. Your first thought is just getting your loved one out of jail and back home. Jody Story Bail Bonds is here to help. We know exactly how the 24th Judicial Circuit Court and the St. Francois County Detention Center work. Our local agents are standing by 24/7, ready to help whether an arrest happens late at night or on a holiday weekend.
 
 We know that good people can find themselves in tough situations. Our goal isn't to judge, but to get your family member released quickly and quietly. We handle the confusing paperwork and deal with the jail staff so you don't have to. With our affordable 10% payment plans, you won't have to drain your savings to bring your loved one home.`,
-    jailInfo: `If someone is arrested in St. Francois County, they will likely be taken to the St. Francois County Detention Center, located at 1550 Doubet Rd, Farmington, MO 64040. This large facility processes arrests from the Sheriff's deputies as well as local police departments in Farmington, Desloge, and Park Hills. Because it's so busy, the booking process—which includes fingerprinting and taking mugshots—can take some time.
+    jailInfo: `If someone is arrested in St. Francois County, they will likely be taken to the St. Francois County Detention Center, located at 1550 Doubet Rd, Farmington, MO 63640. This large facility processes arrests from the Sheriff's deputies as well as local police departments in Farmington, Desloge, and Park Hills. Because it's so busy, the booking process—which includes fingerprinting and taking mugshots—can take some time.
 
 Jody Story Bail Bonds has years of experience at this specific jail. We know the shift changes, how the records department works, and the fastest way to submit the required paperwork. While families trying to handle it themselves can spend hours waiting in the lobby, our licensed bondsmen know how to speed things up.
 
@@ -71,7 +71,7 @@ After the paperwork is signed, our agent takes it straight to the jail in Farmin
     faqs: [
       {
         question: "Where do I go to pick up someone arrested in St. Francois County?",
-        answer: "Releases are processed at the St. Francois County Detention Center, located at 1550 Doubet Rd, Farmington, MO 64040. We will coordinate with you so you know exactly when your loved one will be walking out the door."
+        answer: "Releases are processed at the St. Francois County Detention Center, located at 1550 Doubet Rd, Farmington, MO 63640. We will coordinate with you so you know exactly when your loved one will be walking out the door."
       },
       {
         question: "Can Jody Story post a bond in the middle of the night in Farmington?",
