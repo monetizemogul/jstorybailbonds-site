@@ -692,6 +692,13 @@ export function getSeoForHome(): SeoMetadata {
           ${renderCityLinks()}
         </ul>
       </section>
+      <section id="calculator">
+        <h2>Bail Bond Estimator</h2>
+        <p>${escapeHtml(BUSINESS.pricingPolicy.typicalRateNote)}</p>
+        <p>${escapeHtml(BUSINESS.pricingPolicy.smallBondStatuteNote)}</p>
+        <p>${escapeHtml(BUSINESS.pricingPolicy.depositBondDistinction)}</p>
+        <p>Example 10% estimate: $1,000 bond = $100 | $5,000 bond = $500 | $10,000 bond = $1,000. Call <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a> for a written quote before signing.</p>
+      </section>
       <section id="faq">
         <h2>Common Inquiries</h2>
         ${HOME_FAQS.map(f => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('\n        ')}

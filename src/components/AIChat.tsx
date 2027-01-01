@@ -11,8 +11,10 @@ export default function AIChat() {
     <>
       {/* Floating Button */}
       <button 
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 bg-brand-accent text-black p-4 rounded-full shadow-2xl hover:scale-105 transition-all active:scale-95 group"
+        aria-label="Open AI bail bond assistant"
+        className="fixed bottom-20 right-4 sm:right-6 z-[70] bg-brand-accent text-black p-4 rounded-full shadow-2xl hover:scale-105 transition-all active:scale-95 group"
       >
         <div className="absolute -top-1 -left-1 bg-brand-bg text-brand-accent text-[8px] font-bold px-2 py-0.5 border border-brand-accent/20 uppercase tracking-widest">
           Secure

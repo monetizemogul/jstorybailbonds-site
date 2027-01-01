@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -166,6 +167,7 @@ export default function Contact() {
               ) : (
                 <motion.form 
                   key="form"
+                  noValidate
                   exit={{ opacity: 0, y: -20 }}
                   onSubmit={handleSubmit(onSubmit)} 
                   className="space-y-8 relative z-10"
@@ -216,7 +218,7 @@ export default function Contact() {
                           className={`w-full bg-brand-muted/10 border-b ${errors.county ? 'border-red-500' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all appearance-none`}
                         >
                           <option value="" className="bg-brand-bg">Select County...</option>
-                          {counties.sort((a, b) => a.name.localeCompare(b.name)).map(c => (
+                          {[...counties].sort((a, b) => a.name.localeCompare(b.name)).map(c => (
                             <option key={c.id} value={c.name} className="bg-brand-bg">{c.name}</option>
                           ))}
                           <option value="Other" className="bg-brand-bg">Other</option>
@@ -275,7 +277,7 @@ export default function Contact() {
                     </button>
                   </div>
                   <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-4">
-                    By submitting this form, you agree to our <a href="#privacy" className="underline hover:text-brand-accent">Privacy Policy</a>.
+                    By submitting this form, you agree to our <Link to="/#privacy" className="underline hover:text-brand-accent">Privacy Policy</Link>.
                   </p>
                   <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-2">
                     <span className="text-brand-accent">Disclaimer:</span> {BUSINESS.legalDisclaimer}

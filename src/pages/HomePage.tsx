@@ -1,15 +1,12 @@
-import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Hero from '../components/Hero';
-import LazyRender from '../components/LazyRender';
+import Process from '../components/Process';
+import WorkRecord from '../components/WorkRecord';
+import ServiceAreas from '../components/ServiceAreas';
+import Calculator from '../components/Calculator';
+import FAQ from '../components/FAQ';
+import Contact from '../components/Contact';
 import { getSeoForHome } from '../utils/seoData';
-
-const Calculator = lazy(() => import('../components/Calculator'));
-const Process = lazy(() => import('../components/Process'));
-const Contact = lazy(() => import('../components/Contact'));
-const FAQ = lazy(() => import('../components/FAQ'));
-const WorkRecord = lazy(() => import('../components/WorkRecord'));
-const ServiceAreas = lazy(() => import('../components/ServiceAreas'));
 
 export default function HomePage() {
   const seo = getSeoForHome();
@@ -44,36 +41,12 @@ export default function HomePage() {
         </script>
       </Helmet>
       <Hero />
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <Process />
-        </Suspense>
-      </LazyRender>
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <WorkRecord />
-        </Suspense>
-      </LazyRender>
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <ServiceAreas />
-        </Suspense>
-      </LazyRender>
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <Calculator />
-        </Suspense>
-      </LazyRender>
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <FAQ />
-        </Suspense>
-      </LazyRender>
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <Contact />
-        </Suspense>
-      </LazyRender>
+      <Process />
+      <WorkRecord />
+      <ServiceAreas />
+      <Calculator />
+      <FAQ />
+      <Contact />
     </main>
   );
 }

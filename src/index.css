@@ -94,8 +94,14 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-brand-bg text-brand-text antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 6rem;
   }
 }
 

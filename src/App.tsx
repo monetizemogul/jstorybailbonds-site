@@ -3,49 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Suspense, lazy, useState, useEffect } from 'react';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import StickyCallBanner from './components/StickyCallBanner';
+import HomePage from './pages/HomePage';
+import LegalModals from './components/LegalModals';
+import AIChat from './components/AIChat';
+import BailDispatcher from './components/BailDispatcher';
 
-const HomePage = lazy(() => import('./pages/HomePage'));
 const CountyPage = lazy(() => import('./pages/CountyPage'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
-const BailDispatcher = lazy(() => import('./components/BailDispatcher'));
-const LegalModals = lazy(() => import('./components/LegalModals'));
-const AIChat = lazy(() => import('./components/AIChat'));
 
 export default function App() {
-  const [shouldRenderDeferred, setShouldRenderDeferred] = useState(false);
-  const [hasLegalHash, setHasLegalHash] = useState(false);
-
-  useEffect(() => {
-    // Defers the overlays to boost initial FCP/LCP and lower main-thread pressure
-    const timer = setTimeout(() => {
-      setShouldRenderDeferred(true);
-    }, 1500);
-
-    // Only load LegalModals on-demand when one of the matching legal hashes exists
-    const checkHash = () => {
-      const hash = window.location.hash.toLowerCase();
-      const isLegalHash = ['#privacy', '#terms', '#licensing', '#resources', '#disclaimer'].includes(hash);
-      if (isLegalHash) {
-        setHasLegalHash(true);
-      }
-    };
-    
-    checkHash();
-    window.addEventListener('hashchange', checkHash);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('hashchange', checkHash);
-    };
-  }, []);
 
   return (
     <HelmetProvider>
@@ -159,22 +133,9 @@ export default function App() {
           </Suspense>
           <Footer />
           <StickyCallBanner />
-          
-          {shouldRenderDeferred && (
-            <>
-              {hasLegalHash && (
-                <Suspense fallback={null}>
-                  <LegalModals />
-                </Suspense>
-              )}
-              <Suspense fallback={null}>
-                <AIChat />
-              </Suspense>
-              <Suspense fallback={null}>
-                <BailDispatcher />
-              </Suspense>
-            </>
-          )}
+          <LegalModals />
+          <AIChat />
+          <BailDispatcher />
         </div>
       </BrowserRouter>
     </HelmetProvider>

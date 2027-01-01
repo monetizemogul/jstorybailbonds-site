@@ -10,11 +10,7 @@ export default function ServiceAreas() {
     <section className="py-24 bg-brand-surface border-y border-brand-border" id="service-areas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div>
             <h2 className="text-4xl md:text-6xl font-serif text-white italic font-black mb-6 uppercase tracking-tight">
               Service <span className="text-gradient-gold">Areas</span>
             </h2>
@@ -22,7 +18,7 @@ export default function ServiceAreas() {
               Providing expert bail bond services across Missouri judicial circuits. 
               Available 24/7 across our 11 primary service counties and major cities.
             </p>
-          </motion.div>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16">

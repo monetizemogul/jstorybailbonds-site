@@ -1,24 +1,37 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Phone, Clock, ShieldCheck, MapPin, Share2, Check } from 'lucide-react';
+import { Menu, X, Share2, Check } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { useState, type MouseEvent } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import Logo from './Logo';
 import { BUSINESS } from '../config/business';
+
+const NAV_ITEMS = [
+  { id: 'how-it-works', label: 'Process', ariaLabel: 'View our step-by-step bail process', accent: true },
+  { id: 'service-areas', label: 'Areas', ariaLabel: 'View our service areas in Missouri', accent: false },
+  { id: 'calculator', label: 'Calculator', ariaLabel: 'Use bail fee calculator', accent: false },
+  { id: 'faq', label: 'FAQ', ariaLabel: 'Read frequently asked bail bond questions', accent: false },
+  { id: 'contact', label: 'Contact', ariaLabel: 'Contact bail bond agent', accent: false },
+];
 
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [showCopyToast, setShowCopyToast] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname, location.hash]);
 
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
+    setMobileOpen(false);
     if (isHome) {
+      window.history.replaceState(null, '', '/#' + id);
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } else {
       navigate('/#' + id);
@@ -36,20 +49,19 @@ export default function Navbar() {
         console.error('Error sharing:', err);
       }
     } else {
-       // Fallback: Copy to clipboard safely under iFrame limits
-       try {
-         await navigator.clipboard.writeText(window.location.href);
-         setShowCopyToast(true);
-         setTimeout(() => setShowCopyToast(false), 2500);
-       } catch (err) {
-         console.warn('Could not copy link automatically:', err);
-       }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        setShowCopyToast(true);
+        setTimeout(() => setShowCopyToast(false), 2500);
+      } catch (err) {
+        console.warn('Could not copy link automatically:', err);
+      }
     }
   };
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-surface/90 backdrop-blur-md border-b border-brand-border">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-surface/95 backdrop-blur-md border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center gap-3">
@@ -65,46 +77,96 @@ export default function Navbar() {
                 <span className="text-[8px] uppercase tracking-[0.2em] text-white font-bold opacity-80">{BUSINESS.tagline}</span>
               </div>
             </div>
-            
+
             <div className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-medium" role="navigation" aria-label="Main Navigation Menu">
-              <a href="/#how-it-works" onClick={(e) => handleNavClick(e, 'how-it-works')} className="text-brand-accent hover:text-white transition-colors cursor-pointer" aria-label="View our step-by-step bail process">Process</a>
-              <a href="/#service-areas" onClick={(e) => handleNavClick(e, 'service-areas')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="View our service areas in Missouri">Areas</a>
-              <a href="/#calculator" onClick={(e) => handleNavClick(e, 'calculator')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Use bail fee calculator">Calculator</a>
-              <a href="/#faq" onClick={(e) => handleNavClick(e, 'faq')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Read frequently asked bail bond questions">FAQ</a>
-              <a href="/#contact" onClick={(e) => handleNavClick(e, 'contact')} className="text-brand-text-dim hover:text-white transition-colors cursor-pointer" aria-label="Contact bail bond agent">Contact</a>
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={cn(
+                    'transition-colors cursor-pointer',
+                    item.accent ? 'text-brand-accent hover:text-white' : 'text-brand-text-dim hover:text-white'
+                  )}
+                  aria-label={item.ariaLabel}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
 
-            <div className="flex items-center gap-6">
-              <button 
-                  onClick={handleShare}
-                  className="p-2 text-brand-text-dim hover:text-white transition-colors relative"
-                  aria-label="Share this website link"
+            <div className="flex items-center gap-3 sm:gap-6">
+              <button
+                onClick={handleShare}
+                className="p-2 text-brand-text-dim hover:text-white transition-colors relative"
+                aria-label="Share this website link"
               >
-                  <Share2 className="w-5 h-5" />
+                <Share2 className="w-5 h-5" />
               </button>
               <div className="hidden sm:flex flex-col items-end">
                 <span className="text-[10px] uppercase text-brand-muted tracking-wider">24/7 Response</span>
                 <p className="text-xl font-mono text-brand-accent font-bold leading-none blue-glow">{BUSINESS.phone.compact}</p>
               </div>
-              <a 
-                href={BUSINESS.phone.href} 
-                className="bg-brand-accent text-black px-6 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-brand-accent/80 transition-all active:scale-95 animate-pulse"
+              <a
+                href={BUSINESS.phone.href}
+                className="hidden sm:inline-block bg-brand-accent text-black px-6 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-brand-accent/80 transition-all active:scale-95 animate-pulse"
                 aria-label="Call Jody Story Bail Bonds immediately"
               >
                 Call Now
               </a>
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                className="md:hidden p-2 border border-brand-border text-white hover:text-brand-accent transition-colors rounded-sm"
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation-drawer"
+              >
+                {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
             </div>
           </div>
         </div>
+
+        {mobileOpen && (
+          <div
+            id="mobile-navigation-drawer"
+            role="navigation"
+            aria-label="Mobile Navigation Menu"
+            className="md:hidden border-t border-brand-border bg-brand-surface px-6 py-6 space-y-4 shadow-2xl"
+          >
+            <div className="flex flex-col space-y-3">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={cn(
+                    'py-2 text-sm uppercase tracking-[0.2em] font-bold border-b border-brand-border/40 transition-colors',
+                    item.accent ? 'text-brand-accent hover:text-white' : 'text-brand-text-dim hover:text-white'
+                  )}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <a
+              href={BUSINESS.phone.href}
+              className="block w-full text-center bg-brand-accent text-black px-6 py-3 rounded-sm text-xs font-black uppercase tracking-widest"
+            >
+              Call 24/7: {BUSINESS.phone.display}
+            </a>
+          </div>
+        )}
       </nav>
 
-      {/* Modern, non-intrusive notification feedback */}
+      {/* Non-intrusive copy notification feedback */}
       <div
         className={cn(
-          "fixed top-24 left-1/2 -translate-x-1/2 z-[100] bg-brand-surface border border-brand-accent/50 text-white px-6 py-3 shadow-[0_0_30px_rgba(255,184,0,0.15)] flex items-center gap-3 transition-all duration-300 ease-out transform pointer-events-none",
-          showCopyToast 
-            ? "opacity-100 translate-y-0 scale-100" 
-            : "opacity-0 -translate-y-4 scale-95"
+          'fixed top-24 left-1/2 -translate-x-1/2 z-[100] bg-brand-surface border border-brand-accent/50 text-white px-6 py-3 shadow-[0_0_30px_rgba(255,184,0,0.15)] flex items-center gap-3 transition-all duration-300 ease-out transform pointer-events-none',
+          showCopyToast
+            ? 'opacity-100 translate-y-0 scale-100'
+            : 'opacity-0 -translate-y-4 scale-95'
         )}
         role="status"
       >

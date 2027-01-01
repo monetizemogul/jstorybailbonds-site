@@ -158,7 +158,7 @@ export default function BailDispatcherOverlay({ onClose }: BailDispatcherOverlay
       initial={{ opacity: 0, scale: 0.95, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, y: 20 }}
-      className="fixed bottom-6 right-6 w-[380px] h-[600px] bg-brand-bg rounded-none shadow-[0_0_80px_rgba(0,0,0,0.8)] z-[60] flex flex-col border border-brand-border overflow-hidden"
+      className="fixed bottom-36 left-4 sm:left-6 w-[min(380px,calc(100vw-2rem))] h-[min(600px,calc(100vh-11rem))] bg-brand-bg rounded-none shadow-[0_0_80px_rgba(0,0,0,0.8)] z-[80] flex flex-col border border-brand-border overflow-hidden"
     >
       {/* Header */}
       <div className="p-6 bg-brand-surface text-white flex justify-between items-center border-b border-brand-border">

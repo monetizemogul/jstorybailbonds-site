@@ -58,11 +58,8 @@ export default function WorkRecord() {
 
         <div className="grid md:grid-cols-3 gap-6">
           {filteredCounties.map((county) => (
-            <motion.div
+            <div
               key={county.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               className="group relative border border-brand-border p-8 bg-brand-muted/30 hover:bg-brand-muted/50 hover:border-brand-primary/40 transition-all overflow-hidden shadow-sm h-full flex flex-col justify-between"
             >
               <div>
@@ -90,7 +87,7 @@ export default function WorkRecord() {
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

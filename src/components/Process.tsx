@@ -65,12 +65,7 @@ export default function Process() {
           ))}
         </div>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-20 grid md:grid-cols-2 gap-12 items-center"
-        >
+        <div className="mt-20 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative border border-brand-border p-2 bg-brand-surface group/doc rounded-lg overflow-hidden shadow-2xl">
             {/* Elegant, interactive mock-up of a premium, state-approved judicial release decree */}
             <div className="relative w-full aspect-[1.58] max-w-[550px] mx-auto bg-[#070D28] border border-brand-accent/20 rounded p-6 flex flex-col justify-between overflow-hidden select-none transition-all duration-500 hover:border-brand-accent/50 hover:shadow-[0_0_30px_rgba(255,184,0,0.15)]">
@@ -229,7 +224,7 @@ export default function Process() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

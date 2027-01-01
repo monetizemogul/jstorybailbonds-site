@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Helmet } from 'react-helmet-async';
@@ -16,14 +16,12 @@ import {
   ChevronUp, 
   CheckCircle,
   Map,
-  Home,
-  CheckCircle2
+  Home
 } from 'lucide-react';
 import { counties, normalizeCountyId } from './counties';
 import { countyDetailsMap } from './countyDetails';
 import { cities } from './cities';
 import Logo from '../components/Logo';
-import LazyRender from '../components/LazyRender';
 import { getCityUrl } from '../utils/urls';
 import { getSeoForCounty } from '../utils/seoData';
 import NotFoundPage from './NotFoundPage';
@@ -31,8 +29,7 @@ import LocalBailCalculator from '../components/LocalBailCalculator';
 import BailProcessSteps from '../components/BailProcessSteps';
 import BailBondTypes from '../components/BailBondTypes';
 import FloatingCallBar from '../components/FloatingCallBar';
-
-const Contact = lazy(() => import('../components/Contact'));
+import Contact from '../components/Contact';
 
 export default function CountyPage() {
   const { countyId: rawCountyId } = useParams<{ countyId: string }>();
@@ -602,12 +599,8 @@ export default function CountyPage() {
         </div>
       </section>
 
-      {/* Lazy contact component */}
-      <LazyRender>
-        <Suspense fallback={<div className="h-40 bg-brand-bg animate-pulse" />}>
-          <Contact />
-        </Suspense>
-      </LazyRender>
+      {/* Contact section mounted directly so #contact CTAs always work */}
+      <Contact />
 
       {/* Mobile Sticky Action Bar */}
       <FloatingCallBar locationName={county.name} />

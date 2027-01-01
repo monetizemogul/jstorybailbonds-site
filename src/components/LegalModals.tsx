@@ -1,14 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Shield, Scale, FileText, Landmark } from 'lucide-react';
 
 import { BUSINESS } from '../config/business';
 
-interface LegalModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  type: 'privacy' | 'terms' | 'licensing' | 'resources' | null;
-}
+type LegalModalKey = 'privacy' | 'terms' | 'licensing' | 'resources' | 'disclaimer';
+const VALID_MODAL_KEYS: LegalModalKey[] = ['privacy', 'terms', 'licensing', 'resources', 'disclaimer'];
 
 const LEGAL_CONTENT = {
   privacy: {
@@ -88,26 +86,30 @@ const LEGAL_CONTENT = {
 };
 
 export default function LegalModals() {
-  const [modalType, setModalType] = useState<'privacy' | 'terms' | 'licensing' | 'resources' | 'disclaimer' | null>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (['privacy', 'terms', 'licensing', 'resources', 'disclaimer'].includes(hash)) {
-        setModalType(hash as any);
-      }
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    handleHashChange(); // Check initial hash
-
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  const hashKey = location.hash.replace('#', '').toLowerCase();
+  const pathKey = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const modalType: LegalModalKey | null = VALID_MODAL_KEYS.includes(hashKey as LegalModalKey)
+    ? (hashKey as LegalModalKey)
+    : VALID_MODAL_KEYS.includes(pathKey as LegalModalKey)
+      ? (pathKey as LegalModalKey)
+      : null;
 
   const closeModal = () => {
-    setModalType(null);
-    window.history.pushState("", document.title, window.location.pathname + window.location.search);
+    const nextPath = VALID_MODAL_KEYS.includes(pathKey as LegalModalKey) ? '/' : location.pathname;
+    navigate({ pathname: nextPath, search: location.search, hash: '' }, { replace: true });
   };
+
+  useEffect(() => {
+    if (!modalType) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeModal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalType]);
 
   return (
     <AnimatePresence>
