@@ -1,0 +1,153 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build:static",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "jstorybailbonds.com"
+        }
+      ],
+      "destination": "https://www.jstorybailbonds.com/:path*",
+      "permanent": true
+    },
+    { "source": "/bonne-terre", "destination": "/bonne-terre-mo-bail-bonds--24/7-jail-release-services", "permanent": true },
+    { "source": "/service-area/city/bonne-terre", "destination": "/bonne-terre-mo-bail-bonds--24/7-jail-release-services", "permanent": true },
+    { "source": "/ironton", "destination": "/ironton-bail-bonds-247-jail-release", "permanent": true },
+    { "source": "/service-area/city/ironton", "destination": "/ironton-bail-bonds-247-jail-release", "permanent": true },
+    { "source": "/potosi", "destination": "/service-area/city/potosi", "permanent": true },
+    { "source": "/farmington", "destination": "/service-area/city/farmington", "permanent": true },
+    { "source": "/park-hills", "destination": "/service-area/city/park-hills", "permanent": true },
+    { "source": "/union", "destination": "/service-area/city/union", "permanent": true },
+    { "source": "/salem", "destination": "/service-area/city/salem", "permanent": true },
+    { "source": "/fredericktown", "destination": "/service-area/city/fredericktown", "permanent": true },
+    { "source": "/greenville", "destination": "/service-area/city/greenville", "permanent": true },
+    { "source": "/ellington", "destination": "/service-area/city/ellington", "permanent": true },
+    { "source": "/bloomfield", "destination": "/service-area/city/bloomfield", "permanent": true },
+    { "source": "/dexter", "destination": "/service-area/city/dexter", "permanent": true },
+    { "source": "/kennett", "destination": "/service-area/city/kennett", "permanent": true },
+    { "source": "/malden", "destination": "/service-area/city/malden", "permanent": true },
+    { "source": "/felony-bail-bonds", "destination": "/", "permanent": true },
+    { "source": "/misdemeanor-bail-bonds", "destination": "/", "permanent": true },
+    { "source": "/dui-bail-bonds", "destination": "/", "permanent": true },
+    { "source": "/24-hour-bail-bonds", "destination": "/", "permanent": true },
+    { "source": "/bail-bonds", "destination": "/", "permanent": true },
+    { "source": "/bondsman", "destination": "/", "permanent": true },
+    { "source": "/counties", "destination": "/service-areas", "permanent": true },
+    { "source": "/county", "destination": "/service-areas", "permanent": true },
+    { "source": "/service-area", "destination": "/service-areas", "permanent": true },
+    { "source": "/service-areas/:countyId", "destination": "/service-area/:countyId", "permanent": true },
+    { "source": "/washington", "destination": "/service-area/washington", "permanent": true },
+    { "source": "/washington-county", "destination": "/service-area/washington", "permanent": true },
+    { "source": "/service-area/washington-county", "destination": "/service-area/washington", "permanent": true },
+    { "source": "/st-francois", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/st-francois-county", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/saint-francois", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/saint-francois-county", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/stfrancois", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/stfrancois-county", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/st-francis", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/st-francis-county", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/saint-francis", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/saint-francis-county", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/stfrancis", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/service-area/st-francois-county", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/service-area/saint-francois", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/service-area/st-francis", "destination": "/service-area/st-francois", "permanent": true },
+    { "source": "/ste-genevieve", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/ste-genevieve-county", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/st-genevieve", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/st-genevieve-county", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/saint-genevieve", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/saint-genevieve-county", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/stegenevieve", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/stegenevieve-county", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/service-area/ste-genevieve-county", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/service-area/st-genevieve", "destination": "/service-area/ste-genevieve", "permanent": true },
+    { "source": "/madison", "destination": "/service-area/madison", "permanent": true },
+    { "source": "/madison-county", "destination": "/service-area/madison", "permanent": true },
+    { "source": "/service-area/madison-county", "destination": "/service-area/madison", "permanent": true },
+    { "source": "/franklin", "destination": "/service-area/franklin", "permanent": true },
+    { "source": "/franklin-county", "destination": "/service-area/franklin", "permanent": true },
+    { "source": "/service-area/franklin-county", "destination": "/service-area/franklin", "permanent": true },
+    { "source": "/iron", "destination": "/service-area/iron", "permanent": true },
+    { "source": "/iron-county", "destination": "/service-area/iron", "permanent": true },
+    { "source": "/service-area/iron-county", "destination": "/service-area/iron", "permanent": true },
+    { "source": "/dent", "destination": "/service-area/dent", "permanent": true },
+    { "source": "/dent-county", "destination": "/service-area/dent", "permanent": true },
+    { "source": "/service-area/dent-county", "destination": "/service-area/dent", "permanent": true },
+    { "source": "/wayne", "destination": "/service-area/wayne", "permanent": true },
+    { "source": "/wayne-county", "destination": "/service-area/wayne", "permanent": true },
+    { "source": "/service-area/wayne-county", "destination": "/service-area/wayne", "permanent": true },
+    { "source": "/reynolds", "destination": "/service-area/reynolds", "permanent": true },
+    { "source": "/reynolds-county", "destination": "/service-area/reynolds", "permanent": true },
+    { "source": "/service-area/reynolds-county", "destination": "/service-area/reynolds", "permanent": true },
+    { "source": "/stoddard", "destination": "/service-area/stoddard", "permanent": true },
+    { "source": "/stoddard-county", "destination": "/service-area/stoddard", "permanent": true },
+    { "source": "/service-area/stoddard-county", "destination": "/service-area/stoddard", "permanent": true },
+    { "source": "/dunklin", "destination": "/service-area/dunklin", "permanent": true },
+    { "source": "/dunklin-county", "destination": "/service-area/dunklin", "permanent": true },
+    { "source": "/service-area/dunklin-county", "destination": "/service-area/dunklin", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/build-info.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/404",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ]
+}

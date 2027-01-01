@@ -6,19 +6,19 @@ import { Resend } from 'resend';
 import compression from "compression";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from 'dotenv';
+import { escapeHtml } from "./src/utils/seoData";
 import {
-  SITE_URL,
-  escapeHtml,
-  getHtmlFallbackFor404,
-  getSeoForHome,
-  getSeoForPath,
-} from "./src/utils/seoData";
+  BARE_HOST,
+  CANONICAL_HOST,
+  CANONICAL_ORIGIN,
+  RouteMatch,
+  resolveRoute,
+} from "./src/utils/routeRegistry";
+import { injectSeoIntoHtml, resolveBuildId } from "./src/utils/htmlInjector";
 
 dotenv.config();
 
-const CANONICAL_HOST = "www.jstorybailbonds.com";
-const BARE_HOST = "jstorybailbonds.com";
-const CANONICAL_ORIGIN = SITE_URL; // https://www.jstorybailbonds.com
+const BUILD_ID = resolveBuildId();
 
 const resendApiKey = process.env.RESEND_API_KEY?.trim();
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
@@ -43,7 +43,7 @@ Company Info:
 - Service: 24/7 Missouri Bail Bond assistance & fast jail release
 - Primary Phone: 573-854-9264 (Call or Text anytime 24/7)
 - Email: jodystory95@yahoo.com
-- Main Address: 102 North Mine St, Potosi, MO 63664
+- Service Base: Potosi, MO
 - Coverage: 11 Primary Missouri counties (Washington County, St. Francois County, Ste. Genevieve County, Madison County, Franklin County, Iron County, Dent County, Wayne County, Reynolds County, Stoddard County, and Dunklin County)
 - Values: Fast, Confidential, 24/7 Availability, Respectful Service
 
@@ -58,13 +58,6 @@ Key Guidelines & Rules:
 5. Emphasize that Jody Story Bail Bonds is available 24 hours a day, 7 days a week, 365 days a year at 573-854-9264.
 6. Reassure users who share contact details that Jody Story receives an instant notification of their request.
 `;
-
-function safeJsonLd(graph: any[]): string {
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
-    .replace(/</g, '\\u003c')
-    .replace(/>/g, '\\u003e')
-    .replace(/&/g, '\\u0026');
-}
 
 function getStaticFilePath(filename: string): string | null {
   const candidates = process.env.NODE_ENV === "production"
@@ -88,23 +81,20 @@ function parseTrustProxySetting(): boolean | number | string {
   }
   const lower = raw.toLowerCase();
   if (lower === "false" || lower === "0") return false;
-  if (lower === "true") return 1; // avoid trusting arbitrary spoofed hop chains
+  if (lower === "true") return 1;
   if (/^\d+$/.test(raw)) return Number(raw);
-  return raw; // e.g. "loopback", "10.0.0.0/8", specific IP list
+  return raw;
 }
 
-const ALLOWED_PRODUCTION_HOSTS = new Set([BARE_HOST, CANONICAL_HOST]);
+const ALLOWED_PRODUCTION_HOSTS = new Set<string>([BARE_HOST, CANONICAL_HOST]);
 
 function normalizeHostHeader(raw: string): string {
   const first = raw.split(",")[0].trim().toLowerCase();
-  // Strip optional explicit HTTP/HTTPS ports only; reject malformed host strings
   const match = first.match(/^([a-z0-9.-]+)(?::(80|443|3000))?$/);
   return match ? match[1] : "";
 }
 
 function getEffectiveHost(req: express.Request): string {
-  // Rely on Express's trust-proxy-aware req.hostname first; only inspect
-  // X-Forwarded-Host when trust proxy is enabled and validate strictly.
   const candidate = req.app.get("trust proxy")
     ? (req.headers["x-forwarded-host"] || req.headers.host || "")
     : (req.headers.host || "");
@@ -114,13 +104,10 @@ function getEffectiveHost(req: express.Request): string {
 }
 
 function getEffectiveProto(req: express.Request): "https" | "http" {
-  // Express req.protocol respects trust proxy strictly; do not read raw
-  // X-Forwarded-Proto directly when trust proxy is disabled.
   return req.protocol === "https" ? "https" : "http";
 }
 
 function sanitizeRedirectPath(targetPath: string): string {
-  // Reject protocol-relative redirects (//evil.com), backslashes, or CRLF control characters
   if (
     !targetPath ||
     !targetPath.startsWith("/") ||
@@ -142,14 +129,11 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  // Configurable reverse-proxy trust (defaults to 1 hop in production, false in dev)
   app.set("trust proxy", parseTrustProxySetting());
-
-  // Compress all text assets (JS, CSS, HTML, API responses)
   app.use(compression());
 
-  // Enable global CORS headers so search and AI crawlers can fetch fonts/assets during rendering
   app.use((req, res, next) => {
+    res.setHeader("X-Build-Id", BUILD_ID);
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, PATCH, DELETE");
     res.setHeader("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
@@ -160,163 +144,7 @@ async function startServer() {
     next();
   });
 
-  // Recognized active Missouri service areas (11 primary counties)
-  const VALID_COUNTIES = new Set([
-    'washington', 'st-francois', 'ste-genevieve', 'madison', 'franklin', 'iron', 'dent', 'wayne', 'reynolds', 'stoddard', 'dunklin'
-  ]);
-
-  const COUNTY_ALIASES: Record<string, string> = {
-    'washington': 'washington',
-    'washington-county': 'washington',
-    'st-francois': 'st-francois',
-    'st-francois-county': 'st-francois',
-    'saint-francois': 'st-francois',
-    'saint-francois-county': 'st-francois',
-    'stfrancois': 'st-francois',
-    'stfrancois-county': 'st-francois',
-    'st.-francois': 'st-francois',
-    'st.-francois-county': 'st-francois',
-    'st-francis': 'st-francois',
-    'st-francis-county': 'st-francois',
-    'saint-francis': 'st-francois',
-    'saint-francis-county': 'st-francois',
-    'stfrancis': 'st-francois',
-    'iron': 'iron',
-    'iron-county': 'iron',
-    'ste-genevieve': 'ste-genevieve',
-    'ste-genevieve-county': 'ste-genevieve',
-    'st-genevieve': 'ste-genevieve',
-    'st-genevieve-county': 'ste-genevieve',
-    'saint-genevieve': 'ste-genevieve',
-    'saint-genevieve-county': 'ste-genevieve',
-    'stegenevieve': 'ste-genevieve',
-    'stegenevieve-county': 'ste-genevieve',
-    'ste.-genevieve': 'ste-genevieve',
-    'ste.-genevieve-county': 'ste-genevieve',
-    'madison': 'madison',
-    'madison-county': 'madison',
-    'franklin': 'franklin',
-    'franklin-county': 'franklin',
-    'dent': 'dent',
-    'dent-county': 'dent',
-    'wayne': 'wayne',
-    'wayne-county': 'wayne',
-    'reynolds': 'reynolds',
-    'reynolds-county': 'reynolds',
-    'stoddard': 'stoddard',
-    'stoddard-county': 'stoddard',
-    'dunklin': 'dunklin',
-    'dunklin-county': 'dunklin',
-  };
-
-  function normalizeCountySlug(slug: string): string {
-    const clean = slug.toLowerCase().trim().replace(/-county$/, '');
-    if (COUNTY_ALIASES[clean]) return COUNTY_ALIASES[clean];
-    if (COUNTY_ALIASES[slug.toLowerCase().trim()]) return COUNTY_ALIASES[slug.toLowerCase().trim()];
-    return clean;
-  }
-
-  const VALID_CITIES = new Set([
-    'potosi', 'farmington', 'park-hills', 'bonne-terre', 'ste-genevieve-city', 'fredericktown', 'union', 'washington-city', 'ironton', 'salem', 'greenville', 'ellington', 'bloomfield', 'dexter', 'kennett', 'malden'
-  ]);
-
-  const STANDARD_SITE_ROUTES = new Set([
-    'services', 'contact', 'calculator', 'bail-calculator', 'faq', 'how-it-works', 'process', 'service-areas', 'locations', 'about', 'reviews', 'warrants', 'jail-release', 'privacy', 'terms', 'licensing', 'resources', 'disclaimer'
-  ]);
-
-  const CITY_SHORTCUTS: Record<string, string> = {
-    '/bonne-terre': '/bonne-terre-mo-bail-bonds--24/7-jail-release-services',
-    '/service-area/city/bonne-terre': '/bonne-terre-mo-bail-bonds--24/7-jail-release-services',
-    '/ironton': '/ironton-bail-bonds-247-jail-release',
-    '/service-area/city/ironton': '/ironton-bail-bonds-247-jail-release',
-    '/potosi': '/service-area/city/potosi',
-    '/farmington': '/service-area/city/farmington',
-    '/park-hills': '/service-area/city/park-hills',
-    '/union': '/service-area/city/union',
-    '/salem': '/service-area/city/salem',
-    '/fredericktown': '/service-area/city/fredericktown',
-    '/greenville': '/service-area/city/greenville',
-    '/ellington': '/service-area/city/ellington',
-    '/bloomfield': '/service-area/city/bloomfield',
-    '/dexter': '/service-area/city/dexter',
-    '/kennett': '/service-area/city/kennett',
-    '/malden': '/service-area/city/malden',
-    '/felony-bail-bonds': '/',
-    '/misdemeanor-bail-bonds': '/',
-    '/dui-bail-bonds': '/',
-    '/24-hour-bail-bonds': '/',
-    '/bail-bonds': '/',
-    '/bondsman': '/',
-    '/counties': '/service-areas',
-    '/county': '/service-areas',
-    '/service-area': '/service-areas',
-  };
-
-  Object.entries(COUNTY_ALIASES).forEach(([alias, canonicalId]) => {
-    CITY_SHORTCUTS[`/${alias}`] = `/service-area/${canonicalId}`;
-  });
-
-  interface RouteMatch {
-    status: 200 | 301 | 404;
-    redirectUrl?: string;
-    canonicalUrl?: string;
-    isHomeAlias?: boolean;
-  }
-
-  function resolveRoute(rawPath: string): RouteMatch {
-    const cleanPath = rawPath.toLowerCase().replace(/\/+$/, "") || "/";
-
-    // 301 Permanent Redirects for shortcuts and aliases
-    if (CITY_SHORTCUTS[cleanPath]) {
-      return { status: 301, redirectUrl: CITY_SHORTCUTS[cleanPath] };
-    }
-
-    // 200 OK Valid Routes
-    if (cleanPath === "/" || cleanPath === "/index.html") {
-      return { status: 200, canonicalUrl: `${CANONICAL_ORIGIN}/` };
-    }
-    if (cleanPath === "/bonne-terre-mo-bail-bonds--24/7-jail-release-services") {
-      return { status: 200, canonicalUrl: `${CANONICAL_ORIGIN}/bonne-terre-mo-bail-bonds--24/7-jail-release-services` };
-    }
-    if (cleanPath === "/ironton-bail-bonds-247-jail-release") {
-      return { status: 200, canonicalUrl: `${CANONICAL_ORIGIN}/ironton-bail-bonds-247-jail-release` };
-    }
-
-    const trimmedPath = cleanPath.startsWith("/") ? cleanPath.slice(1) : cleanPath;
-    if (STANDARD_SITE_ROUTES.has(trimmedPath)) {
-      // These section routes render <HomePage />, so canonicalize to root to avoid duplicate-content conflicts
-      return { status: 200, canonicalUrl: `${CANONICAL_ORIGIN}/`, isHomeAlias: true };
-    }
-
-    if (cleanPath.startsWith("/service-area/city/")) {
-      const cityId = cleanPath.substring("/service-area/city/".length);
-      if (VALID_CITIES.has(cityId) && cityId !== 'bonne-terre' && cityId !== 'ironton') {
-        return { status: 200, canonicalUrl: `${CANONICAL_ORIGIN}/service-area/city/${cityId}` };
-      }
-    } else if (cleanPath.startsWith("/service-areas/")) {
-      const rawCounty = cleanPath.substring("/service-areas/".length);
-      const normalized = normalizeCountySlug(rawCounty);
-      if (VALID_COUNTIES.has(normalized)) {
-        return { status: 301, redirectUrl: `/service-area/${normalized}` };
-      }
-    } else if (cleanPath.startsWith("/service-area/")) {
-      const rawCountyId = cleanPath.substring("/service-area/".length);
-      const normalized = normalizeCountySlug(rawCountyId);
-      if (VALID_COUNTIES.has(normalized)) {
-        if (rawCountyId !== normalized) {
-          return { status: 301, redirectUrl: `/service-area/${normalized}` };
-        }
-        return { status: 200, canonicalUrl: `${CANONICAL_ORIGIN}/service-area/${normalized}` };
-      }
-    }
-
-    // Any other URL is a genuine 404 (Not Found)
-    return { status: 404 };
-  }
-
-  // Unified single-hop 301 redirect middleware:
-  // Combines HTTPS + www canonical host enforcement, trailing-slash removal, and route alias redirects
-  // while preserving query parameters and avoiding redirect chains.
+  // Unified single-hop 301 redirect middleware
   app.use((req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") {
       return next();
@@ -339,6 +167,7 @@ async function startServer() {
       cleanPath === "/favicon.ico" ||
       cleanPath === "/robots.txt" ||
       cleanPath === "/sitemap.xml" ||
+      cleanPath === "/build-info.json" ||
       cleanPath.endsWith(".txt") ||
       /\.[a-zA-Z0-9]{2,5}$/.test(cleanPath);
 
@@ -414,6 +243,19 @@ async function startServer() {
     return res.status(404).send("# Jody Story Bail Bonds\n> 24/7 Missouri Bail Bond Services Full Documentation\n");
   });
 
+  app.get("/build-info.json", (_req, res) => {
+    const filePath = getStaticFilePath("build-info.json");
+    if (filePath) {
+      res.setHeader("Cache-Control", "no-store");
+      return res.sendFile(filePath);
+    }
+    return res.json({
+      buildId: BUILD_ID,
+      canonicalOrigin: CANONICAL_ORIGIN,
+      renderingMode: process.env.NODE_ENV === "production" ? "express-ssr" : "vite-dev-ssr",
+    });
+  });
+
   // Dedicated case-insensitive handler for official brand logos & photos
   const LOGO_FILENAMES = [
     "Jody_Story_Bailbonds_Logo.jpg",
@@ -466,9 +308,7 @@ async function startServer() {
       const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br />");
 
       if (!resend) {
-        console.log("No RESEND_API_KEY found. Logging message instead:");
-        console.log({ name, phone, email, county, message, inmateName });
-        return res.json({ success: true, demo: true, message: "Demo mode: Lead logged to server console." });
+        return res.json({ success: true, demo: true, message: "Demo mode: email delivery not configured." });
       }
 
       let adminSendError: any = null;
@@ -502,15 +342,10 @@ async function startServer() {
           `,
         });
 
-        if (error) {
-          adminSendError = error;
-          console.error("Failed to send lead alert to company email:", error);
-        } else {
-          adminSendData = data;
-        }
+        if (error) adminSendError = error;
+        else adminSendData = data;
       } catch (err: any) {
         adminSendError = err;
-        console.error("Exception during sending lead alert to company email:", err);
       }
 
       let clientSendError: any = null;
@@ -526,48 +361,31 @@ async function startServer() {
               <h2 style="color: #0b132b; font-style: italic; margin-bottom: 20px;">We Have Received Your Inquiry</h2>
               <p style="font-size: 15px; line-height: 1.6; color: #333;">Dear ${safeName},</p>
               <p style="font-size: 15px; line-height: 1.6; color: #333;">
-                Thank you for contacting Jody Story Bail Bonds LLC. An agent has been dispatched to review your request for custody release in <strong>${safeCounty}</strong>. We are standing by to guide you through every step of this process.
+                Thank you for contacting Jody Story Bail Bonds LLC. An agent has been dispatched to review your request for custody release in <strong>${safeCounty}</strong>.
               </p>
-              
               <div style="background-color: #f0fafc; padding: 20px; border: 1px solid #d0f0f5; border-radius: 4px; margin: 25px 0;">
-                <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 16px; color: #0b132b;">Need Immediate Jail Information or Direct Update?</p>
+                <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 16px; color: #0b132b;">Need Immediate Help?</p>
                 <p style="margin: 0; font-size: 15px; line-height: 1.6;">
-                  For general updates and rapid processing, call us directly at any time: 
-                  <br />
-                  <a href="tel:5738549264" style="font-size: 18px; color: #00D2FF; font-weight: bold; text-decoration: none; display: inline-block; margin-top: 5px;">573-854-9264</a>
+                  Call us directly 24/7: <a href="tel:5738549264" style="font-size: 18px; color: #00D2FF; font-weight: bold; text-decoration: none;">573-854-9264</a>
                 </p>
               </div>
-
-              <h3 style="color: #0b132b; margin-top: 25px; margin-bottom: 10px; font-size: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Summary of Details Transmitted:</h3>
               <table style="width: 100%; font-size: 13px; color: #555;">
                 <tr><td style="padding: 4px 0; font-weight: bold; width: 150px;">Inmate Name:</td><td>${safeInmate}</td></tr>
                 <tr><td style="padding: 4px 0; font-weight: bold;">Arrest Jurisdiction:</td><td>${safeCounty}</td></tr>
                 <tr><td style="padding: 4px 0; font-weight: bold;">Your Contact Phone:</td><td>${safePhone}</td></tr>
               </table>
-
-              <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;" />
-              <p style="font-size: 12px; color: #777; line-height: 1.5; margin: 0;">
-                <em>Disclaimer: This confirmation has been sent automatically to confirm your registration. Jody Story Bail Bonds LLC operates 24/7/365 to render discreet and professional bail surety throughout Missouri.</em>
-              </p>
             </div>
           `,
         });
 
-        if (error) {
-          clientSendError = error;
-          console.error("Failed to send receipt to client email:", error);
-        } else {
-          clientSendData = data;
-        }
+        if (error) clientSendError = error;
+        else clientSendData = data;
       } catch (err: any) {
         clientSendError = err;
-        console.error("Exception during sending receipt to client email:", err);
       }
 
       if (adminSendError && clientSendError) {
-        const errMsg = `Admin Notify Error: ${adminSendError.message || JSON.stringify(adminSendError)}. Client Receipt Error: ${clientSendError.message || JSON.stringify(clientSendError)}`;
-        console.error("Both email sending attempts failed:", errMsg);
-        return res.status(400).json({ error: errMsg });
+        return res.status(502).json({ error: "Unable to deliver inquiry email. Please call (573) 854-9264 directly." });
       }
 
       res.status(200).json({
@@ -624,26 +442,16 @@ async function startServer() {
             html: `
               <div style="font-family: serif; padding: 25px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
                 <h2 style="color: #0b132b; margin-bottom: 15px; font-style: italic;">AI Chat Lead Notification</h2>
-                <p style="font-size: 14px; color: #333;">A visitor sent a request via the AI Chatbot on www.jstorybailbonds.com:</p>
-                
                 <div style="background: #f0fafc; padding: 15px; border-left: 4px solid #00D2FF; margin: 15px 0;">
-                  <p style="margin: 0 0 6px 0; font-weight: bold; font-size: 13px; color: #0b132b;">Latest Visitor Message:</p>
                   <p style="margin: 0; font-size: 15px; color: #111; font-style: italic;">"${safeLatestMessage}"</p>
                 </div>
-
-                ${hasPhone ? `<p style="font-size: 16px; font-weight: bold; color: #00D2FF; margin: 15px 0;">Direct Phone Number: <a href="tel:${safeDetectedPhoneHref}" style="color: #00D2FF; text-decoration: underline;">${safeDetectedPhone}</a></p>` : ''}
-
-                <h3 style="color: #0b132b; margin-top: 20px; font-size: 14px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Recent Conversation Context:</h3>
-                <div style="background: #f7f9fa; padding: 12px; border-radius: 4px; font-size: 12px; color: #444; max-height: 220px; overflow-y: auto; font-family: monospace;">
+                ${hasPhone ? `<p style="font-size: 16px; font-weight: bold; color: #00D2FF; margin: 15px 0;">Direct Phone Number: <a href="tel:${safeDetectedPhoneHref}">${safeDetectedPhone}</a></p>` : ''}
+                <div style="background: #f7f9fa; padding: 12px; border-radius: 4px; font-size: 12px; color: #444; font-family: monospace;">
                   ${safeTranscript}
-                </div>
-
-                <div style="margin-top: 25px; font-size: 11px; color: #888; text-align: center;">
-                  Jody Story Bail Bonds LLC • Automated AI Chat Notification • Available 24/7/365
                 </div>
               </div>
             `
-          }).catch(e => console.error("Error sending AI chat notification to Jody:", e));
+          }).catch(e => console.error("Error sending AI chat notification:", e));
         }
       }
 
@@ -668,7 +476,7 @@ async function startServer() {
         errorMessage.toLowerCase().includes("limit")
       ) {
         return res.json({
-          text: "Please accept our apologies: our automated chat assistant is currently experiencing heavy request volume. For fast, confidential 24/7 assistance with any bail bond, please call Jody Story Bail Bonds directly at 573-854-9264—we are standing by to help you immediately."
+          text: "Please accept our apologies: our automated chat assistant is currently experiencing heavy request volume. For fast, confidential 24/7 assistance with any bail bond, please call Jody Story Bail Bonds directly at 573-854-9264."
         });
       }
 
@@ -691,7 +499,6 @@ async function startServer() {
     return urls;
   }
 
-  // IndexNow API: Get information regarding current IndexNow configuration
   app.get("/api/indexnow/info", async (_req, res) => {
     try {
       const defaultKey = "j6d7dnc3kqjx9eqpf5j58ceve38dwbj1";
@@ -708,7 +515,6 @@ async function startServer() {
 
       res.json({
         success: true,
-        key,
         host,
         keyLocation,
         totalUrls: urls.length,
@@ -719,7 +525,6 @@ async function startServer() {
     }
   });
 
-  // IndexNow API: Submit URLs to IndexNow search engines
   app.post("/api/indexnow/submit", async (req, res) => {
     try {
       const defaultKey = "j6d7dnc3kqjx9eqpf5j58ceve38dwbj1";
@@ -742,13 +547,7 @@ async function startServer() {
         return res.status(400).json({ error: "No valid canonical URLs found to submit" });
       }
 
-      const payload = {
-        host,
-        key,
-        keyLocation,
-        urlList: urlsToSubmit,
-      };
-
+      const payload = { host, key, keyLocation, urlList: urlsToSubmit };
       const searchEngines = [
         "https://api.indexnow.org/indexnow",
         "https://www.bing.com/indexnow",
@@ -760,12 +559,9 @@ async function startServer() {
         try {
           const response = await fetch(engine, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json; charset=utf-8",
-            },
+            headers: { "Content-Type": "application/json; charset=utf-8" },
             body: JSON.stringify(payload),
           });
-
           results.push({
             engine,
             status: response.status,
@@ -791,100 +587,6 @@ async function startServer() {
       res.status(500).json({ error: err.message || "Internal server error during IndexNow submission" });
     }
   });
-
-  function replaceRootContent(html: string, innerHtml: string): string {
-    const startMarker = "<!--app-html-start-->";
-    const endMarker = "<!--app-html-end-->";
-    const startIdx = html.indexOf(startMarker);
-    const endIdx = html.indexOf(endMarker);
-
-    if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
-      return `${html.slice(0, startIdx + startMarker.length)}\n${innerHtml}\n      ${html.slice(endIdx)}`;
-    }
-
-    if (html.includes('<div id="root"></div>')) {
-      return html.replace('<div id="root"></div>', `<div id="root">${innerHtml}</div>`);
-    }
-
-    return html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script)/i, `<div id="root">${innerHtml}</div>$1`);
-  }
-
-  function injectSeoIntoHtml(html: string, rawPath: string, routeMatch: RouteMatch): string {
-    // Strip any pre-existing route-specific head tags to guarantee zero duplicates or stale homepage metadata
-    html = html.replace(/<meta\s+[^>]*property=["']og:[^"']*["'][^>]*>\s*/gi, '');
-    html = html.replace(/<meta\s+[^>]*name=["']twitter:[^"']*["'][^>]*>\s*/gi, '');
-    html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>\s*/gi, '');
-    html = html.replace(/<script\s+[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
-
-    if (routeMatch.status === 404) {
-      html = html.replace(/<meta\s+[^>]*name=["'](robots|googlebot|bingbot)["'][^>]*>\s*/gi, '');
-      html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '<title data-static="true">Page Not Found (404) | Jody Story Bail Bonds</title>');
-      if (/<meta\s+[^>]*name=["']description["'][^>]*>/i.test(html)) {
-        html = html.replace(
-          /<meta\s+[^>]*name=["']description["'][^>]*>/i,
-          '<meta data-static="true" name="description" content="The page you requested could not be found. Call Jody Story Bail Bonds 24/7 at (573) 854-9264." />'
-        );
-      } else {
-        html = html.replace('</head>', '  <meta data-static="true" name="description" content="The page you requested could not be found. Call Jody Story Bail Bonds 24/7 at (573) 854-9264." />\n  </head>');
-      }
-      const noindexTags = [
-        `<meta data-static="true" name="robots" content="noindex, nofollow" />`,
-        `<meta data-static="true" name="googlebot" content="noindex, nofollow" />`,
-        `<meta data-static="true" name="bingbot" content="noindex, nofollow" />`,
-      ].join('\n  ');
-      html = html.replace('</head>', `  ${noindexTags}\n  </head>`);
-      html = replaceRootContent(html, getHtmlFallbackFor404());
-      return html;
-    }
-
-    const seo = routeMatch.isHomeAlias ? getSeoForHome() : getSeoForPath(rawPath);
-    if (seo) {
-      const canonical = routeMatch.canonicalUrl || seo.canonicalUrl;
-
-      html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title data-static="true">${escapeHtml(seo.title)}</title>`);
-
-      if (/<meta\s+[^>]*name=["']description["'][^>]*>/i.test(html)) {
-        html = html.replace(
-          /<meta\s+[^>]*name=["']description["'][^>]*>/i,
-          `<meta data-static="true" name="description" content="${escapeHtml(seo.description)}" />`
-        );
-      } else {
-        html = html.replace('</head>', `  <meta data-static="true" name="description" content="${escapeHtml(seo.description)}" />\n  </head>`);
-      }
-
-      if (/<meta\s+[^>]*name=["']keywords["'][^>]*>/i.test(html)) {
-        html = html.replace(
-          /<meta\s+[^>]*name=["']keywords["'][^>]*>/i,
-          `<meta data-static="true" name="keywords" content="${escapeHtml(seo.keywords)}" />`
-        );
-      }
-
-      const seoTags = [
-        `<link data-static="true" rel="canonical" href="${escapeHtml(canonical)}" />`,
-        `<meta data-static="true" property="og:title" content="${escapeHtml(seo.ogTitle)}" />`,
-        `<meta data-static="true" property="og:description" content="${escapeHtml(seo.ogDescription)}" />`,
-        `<meta data-static="true" property="og:url" content="${escapeHtml(canonical)}" />`,
-        `<meta data-static="true" property="og:type" content="website" />`,
-        `<meta data-static="true" property="og:site_name" content="Jody Story Bail Bonds" />`,
-        `<meta data-static="true" property="og:image" content="${escapeHtml(seo.ogImage)}" />`,
-        `<meta data-static="true" property="og:image:secure_url" content="${escapeHtml(seo.ogImage)}" />`,
-        `<meta data-static="true" name="twitter:card" content="summary_large_image" />`,
-        `<meta data-static="true" name="twitter:url" content="${escapeHtml(canonical)}" />`,
-        `<meta data-static="true" name="twitter:title" content="${escapeHtml(seo.twitterTitle)}" />`,
-        `<meta data-static="true" name="twitter:description" content="${escapeHtml(seo.twitterDescription)}" />`,
-        `<meta data-static="true" name="twitter:image" content="${escapeHtml(seo.twitterImage)}" />`,
-        `<script data-static="true" type="application/ld+json">${safeJsonLd(seo.schemaGraph)}</script>`
-      ].join('\n  ');
-
-      html = html.replace('</head>', `  ${seoTags}\n  </head>`);
-
-      if (seo.htmlFallback) {
-        html = replaceRootContent(html, seo.htmlFallback);
-      }
-    }
-
-    return html;
-  }
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
@@ -926,7 +628,7 @@ async function startServer() {
           res.setHeader("X-Robots-Tag", "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1");
         }
 
-        template = injectSeoIntoHtml(template, req.path, routeMatch);
+        template = injectSeoIntoHtml(template, req.path, routeMatch, BUILD_ID);
 
         res.setHeader("Content-Type", "text/html; charset=utf-8");
         res.setHeader("Cache-Control", "no-store");
@@ -938,14 +640,12 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), 'dist');
 
-    // Long-term browser caching for hashed compiled assets
     app.use('/assets', express.static(path.join(distPath, 'assets'), {
       maxAge: '1y',
       immutable: true,
       index: false
     }));
 
-    // Other static files
     app.use(express.static(distPath, {
       maxAge: '1d',
       index: false
@@ -954,7 +654,6 @@ async function startServer() {
     app.get('*', (req, res) => {
       const cleanPath = req.path.toLowerCase().replace(/\/+$/, "") || "/";
 
-      // Never return HTML fallback for missing static assets or API paths
       if (
         cleanPath.startsWith("/api/") ||
         cleanPath.startsWith("/assets/") ||
@@ -979,7 +678,7 @@ async function startServer() {
 
       try {
         let html = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
-        html = injectSeoIntoHtml(html, req.path, routeMatch);
+        html = injectSeoIntoHtml(html, req.path, routeMatch, BUILD_ID);
         return res.send(html);
       } catch (_e) {
         return res.status(500).type("text/plain").send("Internal Server Error");
@@ -988,7 +687,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT} [buildId=${BUILD_ID}]`);
   });
 }
 
