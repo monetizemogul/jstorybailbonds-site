@@ -121,6 +121,8 @@ export default function Contact() {
               {isSubmitted ? (
                 <motion.div 
                   key="success"
+                  role="status"
+                  aria-live="polite"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="h-full flex flex-col items-center justify-center text-center py-12"
@@ -180,10 +182,13 @@ export default function Contact() {
                           {...register('name')}
                           id="contact-name"
                           type="text" 
-                          className={`w-full bg-brand-muted/10 border-b ${errors.name ? 'border-red-500' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted`} 
+                          autoComplete="name"
+                          aria-invalid={!!errors.name}
+                          aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                          className={`w-full bg-brand-surface/50 border-b ${errors.name ? 'border-red-400' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted`} 
                           placeholder="Full name..." 
                         />
-                        {errors.name && <span className="text-[9px] text-red-500 font-bold uppercase tracking-tighter">{errors.name.message}</span>}
+                        {errors.name && <span id="contact-name-error" role="alert" className="text-[10px] text-red-400 font-bold uppercase tracking-tight">{errors.name.message}</span>}
                       </div>
                       <div className="space-y-2">
                         <label htmlFor="contact-phone" className="block text-[10px] font-bold text-brand-muted uppercase tracking-widest">Phone Number</label>
@@ -191,10 +196,13 @@ export default function Contact() {
                           {...register('phone')}
                           id="contact-phone"
                           type="tel" 
-                          className={`w-full bg-brand-muted/10 border-b ${errors.phone ? 'border-red-500' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted`} 
+                          autoComplete="tel"
+                          aria-invalid={!!errors.phone}
+                          aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                          className={`w-full bg-brand-surface/50 border-b ${errors.phone ? 'border-red-400' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted`} 
                           placeholder="(555) 000-0000" 
                         />
-                        {errors.phone && <span className="text-[9px] text-red-500 font-bold uppercase tracking-tighter">{errors.phone.message}</span>}
+                        {errors.phone && <span id="contact-phone-error" role="alert" className="text-[10px] text-red-400 font-bold uppercase tracking-tight">{errors.phone.message}</span>}
                       </div>
                     </div>
                     
@@ -205,17 +213,22 @@ export default function Contact() {
                           {...register('email')}
                           id="contact-email"
                           type="email" 
-                          className={`w-full bg-brand-muted/10 border-b ${errors.email ? 'border-red-500' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted`} 
+                          autoComplete="email"
+                          aria-invalid={!!errors.email}
+                          aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                          className={`w-full bg-brand-surface/50 border-b ${errors.email ? 'border-red-400' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted`} 
                           placeholder="email@example.com" 
                         />
-                        {errors.email && <span className="text-[9px] text-red-500 font-bold uppercase tracking-tighter">{errors.email.message}</span>}
+                        {errors.email && <span id="contact-email-error" role="alert" className="text-[10px] text-red-400 font-bold uppercase tracking-tight">{errors.email.message}</span>}
                       </div>
                       <div className="space-y-2">
                         <label htmlFor="contact-county" className="block text-[10px] font-bold text-brand-muted uppercase tracking-widest">County of Arrest</label>
                         <select 
                           {...register('county')}
                           id="contact-county"
-                          className={`w-full bg-brand-muted/10 border-b ${errors.county ? 'border-red-500' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all appearance-none`}
+                          aria-invalid={!!errors.county}
+                          aria-describedby={errors.county ? 'contact-county-error' : undefined}
+                          className={`w-full bg-brand-surface/50 border-b ${errors.county ? 'border-red-400' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all appearance-none`}
                         >
                           <option value="" className="bg-brand-bg">Select County...</option>
                           {[...counties].sort((a, b) => a.name.localeCompare(b.name)).map(c => (
@@ -223,7 +236,7 @@ export default function Contact() {
                           ))}
                           <option value="Other" className="bg-brand-bg">Other</option>
                         </select>
-                        {errors.county && <span className="text-[9px] text-red-500 font-bold uppercase tracking-tighter">{errors.county.message}</span>}
+                        {errors.county && <span id="contact-county-error" role="alert" className="text-[10px] text-red-400 font-bold uppercase tracking-tight">{errors.county.message}</span>}
                       </div>
                     </div>
                   </div>
@@ -234,7 +247,7 @@ export default function Contact() {
                       {...register('inmateName')}
                       id="contact-inmate"
                       type="text" 
-                      className="w-full bg-brand-muted/10 border-b border-brand-border py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted" 
+                      className="w-full bg-brand-surface/50 border-b border-brand-border py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted" 
                       placeholder="Full legal name" 
                     />
                   </div>
@@ -245,10 +258,12 @@ export default function Contact() {
                       {...register('message')}
                       id="contact-message"
                       rows={4} 
-                      className={`w-full bg-brand-muted/10 border-b ${errors.message ? 'border-red-500' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted resize-none`} 
+                      aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                      className={`w-full bg-brand-surface/50 border-b ${errors.message ? 'border-red-400' : 'border-brand-border'} py-3 px-0 text-sm font-medium text-white focus:outline-none focus:border-brand-accent transition-all placeholder:text-brand-muted resize-none`} 
                       placeholder="Provide context regarding the bond needed..."
                     ></textarea>
-                    {errors.message && <span className="text-[9px] text-red-500 font-bold uppercase tracking-tighter">{errors.message.message}</span>}
+                    {errors.message && <span id="contact-message-error" role="alert" className="text-[10px] text-red-400 font-bold uppercase tracking-tight">{errors.message.message}</span>}
                   </div>
 
                   <div className="space-y-4">
@@ -276,13 +291,13 @@ export default function Contact() {
                       Clear Form
                     </button>
                   </div>
-                  <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-4">
-                    By submitting this form, you agree to our <Link to="/#privacy" className="underline hover:text-brand-accent">Privacy Policy</Link>.
+                  <p className="text-[10px] text-brand-text-dim uppercase tracking-wider text-center font-medium mt-4">
+                    By submitting this form, you open a draft email in your mail app and agree to our <Link to="/#privacy" className="underline text-brand-accent hover:text-white">Privacy Policy</Link>. Please do not include SSNs or payment card numbers.
                   </p>
-                  <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-2">
+                  <p className="text-[10px] text-brand-muted uppercase tracking-wider text-center font-bold mt-2">
                     <span className="text-brand-accent">Disclaimer:</span> {BUSINESS.legalDisclaimer}
                   </p>
-                  <p className="text-[9px] text-brand-muted uppercase tracking-widest text-center font-bold mt-2">Call 24/7 for fastest assistance; response and jail release times vary by facility and call volume.</p>
+                  <p className="text-[10px] text-brand-muted uppercase tracking-wider text-center font-bold mt-2">Call 24/7 for fastest assistance; response and jail release times vary by facility and call volume.</p>
                 </motion.form>
               )}
             </AnimatePresence>

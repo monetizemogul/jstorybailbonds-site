@@ -6,7 +6,7 @@ interface FloatingCallBarProps {
 
 export default function FloatingCallBar({ locationName }: FloatingCallBarProps) {
   return (
-    <aside aria-label="Emergency contact" className="fixed bottom-0 left-0 right-0 z-40 bg-brand-surface/95 backdrop-blur-md border-t border-brand-primary/40 px-4 py-3 sm:hidden shadow-[0_-10px_25px_rgba(0,0,0,0.5)]">
+    <aside aria-label={`${locationName} emergency contact`} className="fixed bottom-0 left-0 right-0 z-[65] bg-brand-surface/95 backdrop-blur-md border-t border-brand-primary/40 px-4 py-2.5 sm:hidden shadow-[0_-10px_25px_rgba(0,0,0,0.5)]">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 overflow-hidden">
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />

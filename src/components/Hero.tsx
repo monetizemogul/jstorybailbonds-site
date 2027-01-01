@@ -38,7 +38,7 @@ export default function Hero() {
               <Link to="/#contact" className="px-8 md:px-10 py-4 md:py-5 bg-brand-accent text-black font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-[0_0_40px_rgba(255,184,0,0.4)] text-center w-full sm:w-auto">
                 Secure Release Now
               </Link>
-              <Link to="/#how-it-works" className="px-8 md:px-10 py-4 md:py-5 border-2 border-brand-primary text-brand-primary font-black uppercase tracking-widest text-xs hover:bg-brand-primary hover:text-white transition-all text-center w-full sm:w-auto">
+              <Link to="/#how-it-works" className="px-8 md:px-10 py-4 md:py-5 border-2 border-brand-primary text-brand-primary font-black uppercase tracking-widest text-xs hover:bg-brand-primary hover:text-black transition-all text-center w-full sm:w-auto">
                 Payment Plans
               </Link>
             </div>
@@ -60,10 +60,12 @@ export default function Hero() {
               <div className="w-full max-w-md">
                 <img 
                   src={heroImage} 
+                  srcSet="/jody_story_bailbonds-480.jpg 480w, /jody_story_bailbonds.jpg 900w"
+                  sizes="(max-width: 640px) 100vw, 448px"
                   alt="Jody Story Bail Bonds LLC — 24/7 Missouri bail bond services" 
-                  className="w-full h-auto shadow-2xl rounded-sm border border-brand-primary/20"
-                  width={400}
-                  height={267}
+                  className="w-full h-auto shadow-2xl rounded-sm border border-brand-primary/20 aspect-[3/4] object-cover"
+                  width={450}
+                  height={600}
                   fetchPriority="high"
                   loading="eager"
                   decoding="async"

@@ -1,27 +1,22 @@
 import { Phone } from 'lucide-react';
+import { BUSINESS } from '../config/business';
 
 export default function StickyCallBanner() {
   return (
-    <div 
-      style={{
-        backgroundImage: "linear-gradient(90deg, #00D2FF 0%, #0082FF 50%, #00D2FF 100%)",
-      }}
-      className="fixed bottom-0 left-0 right-0 z-[60] text-white p-4 shadow-2xl flex items-center justify-center gap-4 border-t border-brand-accent/40 animate-gradient-slide animate-slide-up-delayed"
+    <aside
+      aria-label="24/7 emergency call bar"
+      className="fixed bottom-0 left-0 right-0 z-[60] bg-brand-surface/95 backdrop-blur-md text-white px-4 py-2.5 shadow-[0_-10px_30px_rgba(0,0,0,0.45)] flex items-center justify-center gap-3 sm:gap-5 border-t border-brand-primary/40 animate-slide-up-delayed"
     >
-      <div className="flex items-center gap-2">
-        <div 
-          className="text-sm uppercase tracking-widest font-black drop-shadow-md text-white animate-pulse"
-        >
-          Need Immediate Help?
-        </div>
-      </div>
-      <a 
-        href="tel:5738549264" 
-        className="flex items-center gap-2 bg-white text-brand-surface px-6 py-2 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-brand-accent hover:text-black hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 shadow-xl group"
+      <span className="hidden sm:inline text-xs uppercase tracking-widest font-black text-white">
+        Need Immediate Help?
+      </span>
+      <a
+        href={BUSINESS.phone.href}
+        className="flex items-center justify-center gap-2 bg-brand-accent text-black px-5 sm:px-6 py-2 min-h-[40px] rounded-full font-black uppercase tracking-wider text-xs sm:text-sm hover:bg-brand-accent-light active:scale-[0.98] transition-all shadow-lg w-full sm:w-auto max-w-xs sm:max-w-none"
       >
-        <Phone className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-        Call Now: 573-854-9264
+        <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span>Call 24/7: {BUSINESS.phone.display}</span>
       </a>
-    </div>
+    </aside>
   );
 }

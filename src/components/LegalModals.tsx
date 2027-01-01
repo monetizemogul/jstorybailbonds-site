@@ -129,14 +129,15 @@ export default function LegalModals() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
-            className="relative w-full max-w-2xl bg-brand-muted border border-brand-border p-8 md:p-12 shadow-2xl"
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-brand-surface border border-brand-primary/30 p-6 sm:p-10 md:p-12 shadow-2xl"
           >
             <button 
+              type="button"
               onClick={closeModal}
               aria-label="Close modal dialogue"
-              className="absolute top-6 right-6 text-gray-500 hover:text-white transition-colors"
+              className="absolute top-5 right-5 p-2 text-brand-text-dim hover:text-white transition-colors"
             >
-              <X className="w-6 h-6" />
+              <X className="w-6 h-6" aria-hidden="true" />
             </button>
 
             <div className="flex flex-col items-center text-center">

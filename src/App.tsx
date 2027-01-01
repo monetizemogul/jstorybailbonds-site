@@ -25,7 +25,10 @@ export default function App() {
     <HelmetProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="relative font-sans text-brand-navy bg-brand-paper">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <div className="relative font-sans text-brand-text bg-brand-bg min-h-screen">
           <Navbar />
           <Suspense fallback={
             <div className="min-h-screen bg-brand-bg flex items-center justify-center">

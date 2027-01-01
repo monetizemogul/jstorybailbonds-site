@@ -126,21 +126,100 @@ function sanitizeQueryString(rawQuery: string): string {
   return rawQuery.startsWith("?") ? rawQuery : "";
 }
 
+const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+function stripHeaderControls(value: string): string {
+  return String(value ?? "").replace(/[\r\n\0]+/g, " ").trim();
+}
+
+function getAllowedCorsOrigin(origin: string | undefined): string | null {
+  if (!origin) return null;
+  if (
+    origin === CANONICAL_ORIGIN ||
+    origin === `https://${BARE_HOST}` ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+    /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(vercel\.app|run\.app)$/.test(origin)
+  ) {
+    return origin;
+  }
+  return null;
+}
+
+function createRateLimiter(windowMs: number, maxRequests: number) {
+  const hits = new Map<string, number[]>();
+  return (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const ip = req.ip || req.socket.remoteAddress || "unknown";
+    const now = Date.now();
+    const recent = (hits.get(ip) || []).filter((ts) => now - ts < windowMs);
+    if (recent.length >= maxRequests) {
+      const retryAfter = Math.max(1, Math.ceil((windowMs - (now - recent[0])) / 1000));
+      res.setHeader("Retry-After", String(retryAfter));
+      return res.status(429).json({ error: "Too many requests. Please call (573) 854-9264 directly." });
+    }
+    recent.push(now);
+    hits.set(ip, recent);
+    if (hits.size > 500) {
+      for (const [k, v] of hits.entries()) {
+        const pruned = v.filter((ts) => now - ts < windowMs);
+        if (pruned.length === 0) hits.delete(k);
+        else hits.set(k, pruned);
+      }
+    }
+    return next();
+  };
+}
+
+function sanitizeChatHistory(raw: unknown): Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .slice(-12)
+    .filter((entry: any) => entry && (entry.role === "user" || entry.role === "model"))
+    .map((entry: any) => {
+      const firstPart = Array.isArray(entry.parts) ? entry.parts[0] : null;
+      const text = String(firstPart?.text ?? "").trim().slice(0, 2000);
+      return { role: entry.role as "user" | "model", parts: [{ text }] };
+    })
+    .filter((entry) => entry.parts[0].text.length > 0);
+}
+
+const contactRateLimit = createRateLimiter(10 * 60 * 1000, 5);
+const chatRateLimit = createRateLimiter(10 * 60 * 1000, 15);
+const indexNowRateLimit = createRateLimiter(10 * 60 * 1000, 2);
+
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
+  app.disable("x-powered-by");
   app.set("trust proxy", parseTrustProxySetting());
   app.use(compression());
 
   app.use((req, res, next) => {
     res.setHeader("X-Build-Id", BUILD_ID);
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, PATCH, DELETE");
-    res.setHeader("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
+    res.setHeader("X-Permitted-Cross-Domain-Policies", "none");
+    if (process.env.NODE_ENV === "production") {
+      res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+    }
 
-    if (req.method === 'OPTIONS') {
-      return res.sendStatus(200);
+    if (req.path.startsWith("/api/")) {
+      res.setHeader("Cache-Control", "no-store");
+      const origin = typeof req.headers.origin === "string" ? req.headers.origin : undefined;
+      const allowedOrigin = getAllowedCorsOrigin(origin);
+      if (allowedOrigin) {
+        res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+        res.setHeader("Vary", "Origin");
+      }
+      if (req.method === "OPTIONS") {
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Origin, Content-Type, Accept, Authorization, X-IndexNow-Token");
+        return res.sendStatus(origin && !allowedOrigin ? 403 : 204);
+      }
+      if (req.method === "POST" && origin && !allowedOrigin) {
+        return res.status(403).json({ error: "Forbidden origin" });
+      }
     }
     next();
   });
@@ -284,26 +363,31 @@ async function startServer() {
     });
   });
 
-  app.use(express.json());
+  app.use(express.json({ limit: "32kb" }));
 
   // Contact form API endpoint
-  app.post("/api/contact", async (req, res) => {
+  app.post("/api/contact", contactRateLimit, async (req, res) => {
     try {
-      const name = String(req.body?.name ?? "").trim().slice(0, 200);
-      const phone = String(req.body?.phone ?? "").trim().slice(0, 60);
-      const email = String(req.body?.email ?? "").trim().slice(0, 200);
-      const county = String(req.body?.county ?? "").trim().slice(0, 120);
+      const isDispatcher = req.body?.source === "express-dispatcher";
+      const name = stripHeaderControls(String(req.body?.name ?? "").slice(0, 200));
+      const phone = stripHeaderControls(String(req.body?.phone ?? "").slice(0, 60));
+      const email = stripHeaderControls(String(req.body?.email ?? "").slice(0, 150));
+      const county = stripHeaderControls(String(req.body?.county ?? "").slice(0, 120));
       const message = String(req.body?.message ?? "").trim().slice(0, 4000);
-      const inmateName = String(req.body?.inmateName ?? "").trim().slice(0, 200);
+      const inmateName = stripHeaderControls(String(req.body?.inmateName ?? "").slice(0, 200));
 
-      if (!name || !phone || !email || !county || !message) {
+      if (!name || !phone || !county || !message || (!isDispatcher && !email)) {
         return res.status(400).json({ error: "Please complete all required fields." });
+      }
+
+      if (email && !EMAIL_REGEX.test(email)) {
+        return res.status(400).json({ error: "Please enter a valid email address." });
       }
 
       const safeName = escapeHtml(name);
       const safePhone = escapeHtml(phone);
       const safePhoneHref = escapeHtml(phone.replace(/[^0-9+]/g, ""));
-      const safeEmail = escapeHtml(email);
+      const safeEmail = escapeHtml(email || "Not provided");
       const safeCounty = escapeHtml(county);
       const safeInmate = escapeHtml(inmateName || "N/A");
       const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br />");
@@ -312,23 +396,23 @@ async function startServer() {
         return res.json({ success: true, demo: true, message: "Demo mode: email delivery not configured." });
       }
 
-      let adminSendError: any = null;
-      let adminSendData: any = null;
-
+      let adminSent = false;
       try {
-        const { data, error } = await resend.emails.send({
+        const { error } = await resend.emails.send({
           from: FROM_EMAIL,
           to: [CONTACT_EMAIL],
-          replyTo: email,
-          subject: `New Bail Bond Lead: ${name} (${county})`,
+          ...(email ? { replyTo: email } : {}),
+          subject: isDispatcher
+            ? `Express Dispatch Lead: ${name} (${county})`
+            : `New Bail Bond Lead: ${name} (${county})`,
           html: `
             <div style="font-family: serif; padding: 30px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
               <h2 style="color: #0b132b; font-style: italic; margin-bottom: 20px;">New Bond Inquiry Alert</h2>
               <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;" />
               <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
                 <tr><td style="padding: 6px 0; font-weight: bold; width: 150px;">Name:</td><td style="padding: 6px 0;">${safeName}</td></tr>
-                <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td style="padding: 6px 0;"><a href="tel:${safePhoneHref}" style="color: #00D2FF; text-decoration: none; font-weight: bold;">${safePhone}</a></td></tr>
-                <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td style="padding: 6px 0;"><a href="mailto:${safeEmail}" style="color: #00D2FF; text-decoration: none;">${safeEmail}</a></td></tr>
+                <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td style="padding: 6px 0;"><a href="tel:${safePhoneHref}" style="color: #00A3E0; text-decoration: none; font-weight: bold;">${safePhone}</a></td></tr>
+                <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td style="padding: 6px 0;">${email ? `<a href="mailto:${safeEmail}" style="color: #00A3E0; text-decoration: none;">${safeEmail}</a>` : "Not provided"}</td></tr>
                 <tr><td style="padding: 6px 0; font-weight: bold;">County of Arrest:</td><td style="padding: 6px 0;">${safeCounty}</td></tr>
                 <tr><td style="padding: 6px 0; font-weight: bold;">Inmate Name:</td><td style="padding: 6px 0;">${safeInmate}</td></tr>
               </table>
@@ -336,64 +420,57 @@ async function startServer() {
               <blockquote style="background: #f7f9fa; padding: 15px; border-left: 4px solid #00D2FF; font-style: italic; margin: 0;">
                 ${safeMessage}
               </blockquote>
-              <div style="margin-top: 30px; font-size: 11px; color: #888; text-align: center;">
-                Generated securely from www.jstorybailbonds.com • Available 24/7/365
+              <div style="margin-top: 30px; font-size: 11px; color: #555; text-align: center;">
+                Generated from www.jstorybailbonds.com • Available 24/7/365
               </div>
             </div>
           `,
         });
-
-        if (error) adminSendError = error;
-        else adminSendData = data;
-      } catch (err: any) {
-        adminSendError = err;
+        adminSent = !error;
+      } catch {
+        adminSent = false;
       }
 
-      let clientSendError: any = null;
-      let clientSendData: any = null;
-
-      try {
-        const { data, error } = await resend.emails.send({
-          from: FROM_EMAIL,
-          to: [email],
-          subject: `Request Received: Jody Story Bail Bonds LLC`,
-          html: `
-            <div style="font-family: serif; padding: 30px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
-              <h2 style="color: #0b132b; font-style: italic; margin-bottom: 20px;">We Have Received Your Inquiry</h2>
-              <p style="font-size: 15px; line-height: 1.6; color: #333;">Dear ${safeName},</p>
-              <p style="font-size: 15px; line-height: 1.6; color: #333;">
-                Thank you for contacting Jody Story Bail Bonds LLC. An agent has been dispatched to review your request for custody release in <strong>${safeCounty}</strong>.
-              </p>
-              <div style="background-color: #f0fafc; padding: 20px; border: 1px solid #d0f0f5; border-radius: 4px; margin: 25px 0;">
-                <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 16px; color: #0b132b;">Need Immediate Help?</p>
-                <p style="margin: 0; font-size: 15px; line-height: 1.6;">
-                  Call us directly 24/7: <a href="tel:5738549264" style="font-size: 18px; color: #00D2FF; font-weight: bold; text-decoration: none;">573-854-9264</a>
+      // Minimal auto-responder without echoing untrusted user text (reduces spam/phishing relay risk).
+      let clientSent = false;
+      if (!isDispatcher && email) {
+        try {
+          const { error } = await resend.emails.send({
+            from: FROM_EMAIL,
+            to: [email],
+            subject: "Inquiry Received: Jody Story Bail Bonds LLC",
+            html: `
+              <div style="font-family: serif; padding: 30px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
+                <h2 style="color: #0b132b; font-style: italic; margin-bottom: 20px;">We Have Received Your Inquiry</h2>
+                <p style="font-size: 15px; line-height: 1.6; color: #333;">
+                  Thank you for contacting Jody Story Bail Bonds LLC. If you did not submit this request, you may safely disregard this email.
+                </p>
+                <div style="background-color: #f0fafc; padding: 20px; border: 1px solid #d0f0f5; border-radius: 4px; margin: 25px 0;">
+                  <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 16px; color: #0b132b;">Need Immediate Help?</p>
+                  <p style="margin: 0; font-size: 15px; line-height: 1.6;">
+                    Call us directly 24/7: <a href="tel:5738549264" style="font-size: 18px; color: #00A3E0; font-weight: bold; text-decoration: none;">(573) 854-9264</a>
+                  </p>
+                </div>
+                <p style="font-size: 12px; color: #555;">
+                  Jody Story Bail Bonds LLC is a bail bond agency, not a law firm.
                 </p>
               </div>
-              <table style="width: 100%; font-size: 13px; color: #555;">
-                <tr><td style="padding: 4px 0; font-weight: bold; width: 150px;">Inmate Name:</td><td>${safeInmate}</td></tr>
-                <tr><td style="padding: 4px 0; font-weight: bold;">Arrest Jurisdiction:</td><td>${safeCounty}</td></tr>
-                <tr><td style="padding: 4px 0; font-weight: bold;">Your Contact Phone:</td><td>${safePhone}</td></tr>
-              </table>
-            </div>
-          `,
-        });
-
-        if (error) clientSendError = error;
-        else clientSendData = data;
-      } catch (err: any) {
-        clientSendError = err;
+            `,
+          });
+          clientSent = !error;
+        } catch {
+          clientSent = false;
+        }
       }
 
-      if (adminSendError && clientSendError) {
+      if (!adminSent) {
         return res.status(502).json({ error: "Unable to deliver inquiry email. Please call (573) 854-9264 directly." });
       }
 
       res.status(200).json({
         success: true,
-        adminSent: !adminSendError,
-        clientSent: !clientSendError,
-        data: adminSendData || clientSendData
+        adminSent,
+        clientSent,
       });
     } catch (err) {
       console.error("Server API error:", err);
@@ -402,51 +479,51 @@ async function startServer() {
   });
 
   // Chat API endpoint
-  app.post("/api/chat", async (req, res) => {
+  app.post("/api/chat", chatRateLimit, async (req, res) => {
     try {
-      const message = String(req.body?.message ?? "").trim().slice(0, 4000);
-      const history = Array.isArray(req.body?.history) ? req.body.history.slice(-20) : [];
+      const message = String(req.body?.message ?? "").trim().slice(0, 2000);
+      const history = sanitizeChatHistory(req.body?.history);
 
       if (!message) {
         return res.status(400).json({ error: "Message is required." });
       }
 
       if (!ai) {
-        return res.status(200).json({ text: "Demo mode: AI features will be available once a GEMINI_API_KEY is configured. Please call us at 573-854-9264 for immediate assistance." });
+        return res.status(200).json({ text: "Demo mode: AI features will be available once a GEMINI_API_KEY is configured. Please call us at (573) 854-9264 for immediate assistance." });
       }
 
-      const contents = [...history, { role: 'user', parts: [{ text: message }] }];
+      const contents = [...history, { role: "user" as const, parts: [{ text: message }] }];
 
       if (resend) {
         const phoneRegex = /\b(?:\+?1[-. ]?)?\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})\b/;
         const emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
         const hasPhone = phoneRegex.test(message);
         const hasEmail = emailRegex.test(message);
-        const isLead = hasPhone || hasEmail || /call\s+me|contact\s+me|my\s+number|reach\s+me|inmate|bail|jail|bond/i.test(message);
+        const isLead = hasPhone || hasEmail;
 
         if (isLead) {
           const phoneMatch = message.match(phoneRegex);
-          const detectedPhone = phoneMatch ? phoneMatch[0] : "See transcript";
+          const detectedPhone = stripHeaderControls(phoneMatch ? phoneMatch[0] : "New Chat Lead");
           const safeDetectedPhone = escapeHtml(detectedPhone);
           const safeDetectedPhoneHref = escapeHtml(detectedPhone.replace(/[^0-9+]/g, ""));
           const safeLatestMessage = escapeHtml(message).replace(/\r?\n/g, "<br />");
-          const safeTranscript = contents.slice(-6).map((c: any) => {
-            const roleLabel = c?.role === 'user' ? 'Visitor' : 'AI Assistant';
-            const partText = escapeHtml(String(c?.parts?.[0]?.text ?? ''));
+          const safeTranscript = contents.slice(-6).map((c) => {
+            const roleLabel = c.role === "user" ? "Visitor" : "AI Assistant";
+            const partText = escapeHtml(c.parts[0].text);
             return `<div style="margin-bottom: 8px;"><strong>${roleLabel}:</strong> ${partText}</div>`;
-          }).join('');
+          }).join("");
 
           resend.emails.send({
             from: FROM_EMAIL,
             to: [CONTACT_EMAIL],
-            subject: `AI Chat Notification: Lead from Website (${detectedPhone !== "See transcript" ? detectedPhone : "New Chat Lead"})`,
+            subject: `AI Chat Lead Notification (${detectedPhone})`,
             html: `
               <div style="font-family: serif; padding: 25px; color: #111; border: 1px solid #ddd; background-color: #fcfcfc; max-width: 600px; margin: 0 auto; border-top: 4px solid #00D2FF;">
                 <h2 style="color: #0b132b; margin-bottom: 15px; font-style: italic;">AI Chat Lead Notification</h2>
                 <div style="background: #f0fafc; padding: 15px; border-left: 4px solid #00D2FF; margin: 15px 0;">
                   <p style="margin: 0; font-size: 15px; color: #111; font-style: italic;">"${safeLatestMessage}"</p>
                 </div>
-                ${hasPhone ? `<p style="font-size: 16px; font-weight: bold; color: #00D2FF; margin: 15px 0;">Direct Phone Number: <a href="tel:${safeDetectedPhoneHref}">${safeDetectedPhone}</a></p>` : ''}
+                ${hasPhone ? `<p style="font-size: 16px; font-weight: bold; color: #00A3E0; margin: 15px 0;">Direct Phone Number: <a href="tel:${safeDetectedPhoneHref}">${safeDetectedPhone}</a></p>` : ""}
                 <div style="background: #f7f9fa; padding: 12px; border-radius: 4px; font-size: 12px; color: #444; font-family: monospace;">
                   ${safeTranscript}
                 </div>
@@ -477,12 +554,12 @@ async function startServer() {
         errorMessage.toLowerCase().includes("limit")
       ) {
         return res.json({
-          text: "Please accept our apologies: our automated chat assistant is currently experiencing heavy request volume. For fast, confidential 24/7 assistance with any bail bond, please call Jody Story Bail Bonds directly at 573-854-9264."
+          text: "Please accept our apologies: our automated chat assistant is currently experiencing heavy request volume. For 24/7 assistance with any bail bond, please call Jody Story Bail Bonds directly at (573) 854-9264."
         });
       }
 
       return res.json({
-        text: "Our AI assistant is temporarily offline. For immediate, direct assistance with fast, confidential Missouri bail bonds, please call us 24/7 at 573-854-9264."
+        text: "Our AI assistant is temporarily offline. For immediate 24/7 assistance with Missouri bail bonds, please call us at (573) 854-9264."
       });
     }
   });
@@ -526,8 +603,18 @@ async function startServer() {
     }
   });
 
-  app.post("/api/indexnow/submit", async (req, res) => {
+  app.post("/api/indexnow/submit", indexNowRateLimit, async (req, res) => {
     try {
+      const adminToken = process.env.INDEXNOW_ADMIN_TOKEN?.trim();
+      if (adminToken) {
+        const authHeader = typeof req.headers.authorization === "string" ? req.headers.authorization : "";
+        const xToken = typeof req.headers["x-indexnow-token"] === "string" ? req.headers["x-indexnow-token"] : "";
+        const provided = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : xToken.trim();
+        if (provided !== adminToken) {
+          return res.status(401).json({ error: "Unauthorized" });
+        }
+      }
+
       const defaultKey = "j6d7dnc3kqjx9eqpf5j58ceve38dwbj1";
       const key = (process.env.INDEXNOW_KEY || defaultKey).trim();
       const host = CANONICAL_HOST;
@@ -538,6 +625,7 @@ async function startServer() {
 
       if (customUrls && Array.isArray(customUrls) && customUrls.length > 0) {
         urlsToSubmit = customUrls
+          .slice(0, 100)
           .map((u: unknown) => String(u).trim())
           .filter((u: string) => u.startsWith(`${CANONICAL_ORIGIN}/`));
       } else {
@@ -587,6 +675,16 @@ async function startServer() {
       console.error("Error submitting to IndexNow:", err);
       res.status(500).json({ error: err.message || "Internal server error during IndexNow submission" });
     }
+  });
+
+  app.all(["/api/contact", "/api/chat", "/api/indexnow/submit"], (_req, res) => {
+    res.status(405).json({ error: "Method not allowed" });
+  });
+  app.all("/api/indexnow/info", (_req, res) => {
+    res.status(405).json({ error: "Method not allowed" });
+  });
+  app.all("/api/*", (_req, res) => {
+    res.status(404).json({ error: "API route not found" });
   });
 
   // Vite middleware for development

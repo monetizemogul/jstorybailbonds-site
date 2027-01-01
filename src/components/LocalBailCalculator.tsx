@@ -79,8 +79,9 @@ export default function LocalBailCalculator({ locationName }: LocalBailCalculato
               <button
                 key={amt}
                 type="button"
+                aria-pressed={bailAmount === amt}
                 onClick={() => setBailAmount(amt)}
-                className={`text-[10px] font-mono px-2.5 py-1 rounded-sm border transition-all ${
+                className={`text-xs font-mono px-3 py-2 min-h-[38px] rounded-sm border transition-all ${
                   bailAmount === amt
                     ? 'bg-brand-accent text-black border-brand-accent font-bold shadow-sm'
                     : 'bg-brand-surface/60 border-brand-border text-brand-text-dim hover:text-white hover:border-brand-primary/50'

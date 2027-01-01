@@ -12,7 +12,7 @@ export default function HomePage() {
   const seo = getSeoForHome();
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1} className="focus:outline-none">
       <Helmet>
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />

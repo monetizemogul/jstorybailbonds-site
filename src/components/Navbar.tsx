@@ -24,6 +24,15 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [location.pathname, location.hash]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -61,7 +70,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-surface/95 backdrop-blur-md border-b border-brand-border">
+      <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-brand-surface/95 backdrop-blur-md border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center gap-3">
@@ -78,7 +87,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-medium" role="navigation" aria-label="Main Navigation Menu">
+            <div className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-medium">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
@@ -109,8 +118,8 @@ export default function Navbar() {
               </div>
               <a
                 href={BUSINESS.phone.href}
-                className="hidden sm:inline-block bg-brand-accent text-black px-6 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-brand-accent/80 transition-all active:scale-95 animate-pulse"
-                aria-label="Call Jody Story Bail Bonds immediately"
+                className="hidden sm:inline-block bg-brand-accent text-black px-6 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-brand-accent-light transition-all active:scale-95"
+                aria-label={`Call Jody Story Bail Bonds at ${BUSINESS.phone.display}`}
               >
                 Call Now
               </a>
@@ -131,18 +140,17 @@ export default function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-navigation-drawer"
-            role="navigation"
-            aria-label="Mobile Navigation Menu"
+            aria-label="Mobile navigation links"
             className="md:hidden border-t border-brand-border bg-brand-surface px-6 py-6 space-y-4 shadow-2xl"
           >
-            <div className="flex flex-col space-y-3">
+            <div className="flex flex-col space-y-1">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={`/#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={cn(
-                    'py-2 text-sm uppercase tracking-[0.2em] font-bold border-b border-brand-border/40 transition-colors',
+                    'py-3 min-h-[44px] flex items-center text-sm uppercase tracking-[0.2em] font-bold border-b border-brand-border/40 transition-colors',
                     item.accent ? 'text-brand-accent hover:text-white' : 'text-brand-text-dim hover:text-white'
                   )}
                 >

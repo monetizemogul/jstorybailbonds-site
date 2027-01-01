@@ -14,7 +14,7 @@ export default function Calculator() {
   }, [bondAmount]);
 
   return (
-    <section id="calculator" className="py-32 bg-brand-muted">
+    <section id="calculator" className="py-32 bg-brand-bg border-t border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-24 items-center">
           <div>
@@ -72,15 +72,19 @@ export default function Calculator() {
                   />
                 </div>
                 <div className="mt-8">
+                  <label htmlFor="bond-amount-slider" className="sr-only">
+                    Adjust full bail amount using slider
+                  </label>
                   <input 
+                    id="bond-amount-slider"
                     type="range" 
                     min="500" 
                     max="50000" 
                     step="500"
                     value={bondAmount}
                     onChange={(e) => setBondAmount(Number(e.target.value))}
-                    className="w-full h-1 bg-brand-border rounded-lg appearance-none cursor-pointer accent-brand-accent"
-                    aria-label="Drag to adjust overall bail sum"
+                    className="w-full h-2 bg-brand-border rounded-lg appearance-none cursor-pointer accent-brand-accent"
+                    aria-valuetext={`$${bondAmount.toLocaleString()} full bail, $${fee.toLocaleString()} sample 10 percent fee`}
                   />
                 </div>
               </div>

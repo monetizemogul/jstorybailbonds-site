@@ -15,6 +15,16 @@ export default defineConfig(() => {
       cssCodeSplit: true,
       minify: 'esbuild' as const,
       chunkSizeWarningLimit: 1200,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
+            'motion-vendor': ['motion'],
+            'forms-vendor': ['react-hook-form', '@hookform/resolvers', 'zod'],
+            'icons-vendor': ['lucide-react'],
+          },
+        },
+      },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

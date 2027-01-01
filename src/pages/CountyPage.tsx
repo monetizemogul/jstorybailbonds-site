@@ -133,6 +133,7 @@ export default function CountyPage() {
         </Helmet>
       )}
       
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       {/* Dynamic Responsive Hero Section */}
       <section className="relative pt-36 pb-20 galaxy-bg overflow-hidden border-b border-brand-border/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -268,7 +269,7 @@ export default function CountyPage() {
                   <Phone className="w-4 h-4 fill-current" />
                   Call 24/7: (573) 854-9264
                 </a>
-                <a href="#contact" className="px-8 py-4 border-2 border-brand-primary text-brand-primary font-black uppercase tracking-widest text-xs hover:bg-brand-primary hover:text-white transition-all text-center rounded-sm">
+                <a href="#contact" className="px-8 py-4 border-2 border-brand-primary text-brand-primary font-black uppercase tracking-widest text-xs hover:bg-brand-primary hover:text-black transition-all text-center rounded-sm">
                   Flexible Payment Plans
                 </a>
               </div>
@@ -601,6 +602,7 @@ export default function CountyPage() {
 
       {/* Contact section mounted directly so #contact CTAs always work */}
       <Contact />
+      </main>
 
       {/* Mobile Sticky Action Bar */}
       <FloatingCallBar locationName={county.name} />

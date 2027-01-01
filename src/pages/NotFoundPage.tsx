@@ -8,7 +8,7 @@ import { getCityUrl } from '../utils/urls';
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-brand-bg text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-brand-bg text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8 focus:outline-none">
       <Helmet>
         <title>404 - Page Not Found | Jody Story Bail Bonds</title>
         <meta name="robots" content="noindex, nofollow" />
@@ -26,7 +26,7 @@ export default function NotFoundPage() {
         </h1>
 
         <p className="text-lg sm:text-xl text-brand-text-dim max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-          The page or document you are looking for does not exist or has been moved. If you or a loved one needs immediate bail assistance, our licensed Missouri bondsmen are on call 24 hours a day.
+          The page or document you are looking for does not exist or has been moved. If you or a loved one needs immediate bail assistance, our Missouri bail bond team is available 24 hours a day.
         </p>
 
         {/* Immediate 24/7 Call to Action */}
@@ -105,6 +105,6 @@ export default function NotFoundPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

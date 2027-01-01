@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Send, Bot, User, X, Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
@@ -36,6 +36,14 @@ export default function AIChatOverlay({ onClose }: AIChatOverlayProps) {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   const handleSend = async () => {
     const sanitizedInput = input.trim().substring(0, 1000);
@@ -89,33 +97,38 @@ export default function AIChatOverlay({ onClose }: AIChatOverlayProps) {
       initial={{ opacity: 0, scale: 0.95, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, y: 20 }}
+      role="dialog"
+      aria-label="Jody Story Bail Bonds automated assistant"
       className="fixed bottom-36 right-4 sm:right-6 w-[min(380px,calc(100vw-2rem))] h-[min(550px,calc(100vh-11rem))] bg-brand-bg rounded-sm shadow-[0_0_50px_rgba(0,0,0,0.5)] z-[80] flex flex-col border border-brand-border overflow-hidden"
     >
       {/* Header */}
-      <div className="p-6 bg-brand-surface text-white flex justify-between items-center border-b border-brand-border">
+      <div className="p-5 bg-brand-surface text-white flex justify-between items-center border-b border-brand-border">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-brand-accent flex items-center justify-center rounded">
-            <Bot className="w-5 h-5 text-black" />
+            <Bot className="w-5 h-5 text-black" aria-hidden="true" />
           </div>
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em]">Bureau Assistant</div>
-            <div className="text-[8px] text-brand-accent uppercase font-bold tracking-[0.3em]">Encrypted Session</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.2em]">Bail Assistant</div>
+            <div className="text-[9px] text-brand-accent uppercase font-bold tracking-[0.2em]">24/7 Automated Info</div>
           </div>
         </div>
-        <button onClick={onClose} aria-label="Close Assistant dialogue" className="text-gray-500 hover:text-white transition-colors">
-          <X className="w-5 h-5" />
+        <button type="button" onClick={onClose} aria-label="Close Assistant dialogue" className="p-1.5 text-brand-text-dim hover:text-white transition-colors">
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-[#0B0B0D]">
+      <div className="flex-1 overflow-y-auto p-5 space-y-5 bg-[#0B0B0D]" role="log" aria-live="polite">
+        <p className="text-[10px] text-brand-muted leading-relaxed border-b border-brand-border/50 pb-3">
+          Automated information only—not legal advice. Please avoid sharing SSNs or financial account numbers here. Call {BUSINESS.phone.display} for urgent help.
+        </p>
         {messages.map((msg, idx) => (
-          <div key={idx} className={cn("flex gap-4 max-w-[90%]", msg.role === 'user' ? "ml-auto flex-row-reverse text-right" : "")}>
+          <div key={idx} className={cn("flex gap-3 max-w-[90%]", msg.role === 'user' ? "ml-auto flex-row-reverse text-right" : "")}>
             <div className={cn(
               "w-8 h-8 rounded-none border flex-shrink-0 flex items-center justify-center",
-              msg.role === 'assistant' ? "bg-brand-muted border-brand-border" : "bg-brand-accent border-brand-accent"
+              msg.role === 'assistant' ? "bg-brand-surface border-brand-primary/30" : "bg-brand-accent border-brand-accent"
             )}>
-              {msg.role === 'assistant' ? <Bot className="w-4 h-4 text-brand-accent" /> : <User className="w-4 h-4 text-black" />}
+              {msg.role === 'assistant' ? <Bot className="w-4 h-4 text-brand-accent" aria-hidden="true" /> : <User className="w-4 h-4 text-black" aria-hidden="true" />}
             </div>
             <div className={cn(
               "text-xs leading-relaxed font-light tracking-wide",
@@ -126,36 +139,37 @@ export default function AIChatOverlay({ onClose }: AIChatOverlayProps) {
           </div>
         ))}
         {isLoading && (
-          <div className="flex gap-4">
-            <div className="w-8 h-8 bg-brand-muted border border-brand-border flex items-center justify-center">
-              <Bot className="w-4 h-4 text-brand-accent" />
+          <div className="flex gap-3">
+            <div className="w-8 h-8 bg-brand-surface border border-brand-primary/30 flex items-center justify-center">
+              <Bot className="w-4 h-4 text-brand-accent" aria-hidden="true" />
             </div>
-            <div className="flex items-center gap-2 text-[10px] text-gray-600 uppercase tracking-widest italic font-bold">
-              <Loader2 className="w-3 h-3 animate-spin" /> Fetching Insight...
+            <div className="flex items-center gap-2 text-[10px] text-brand-text-dim uppercase tracking-widest italic font-bold">
+              <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" /> Responding...
             </div>
           </div>
         )}
       </div>
 
       {/* Input */}
-      <div className="p-6 bg-brand-surface border-t border-brand-border flex gap-4">
+      <div className="p-4 sm:p-5 bg-brand-surface border-t border-brand-border flex gap-3">
         <input 
           type="text" 
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-          placeholder="Submit inquiry..."
+          placeholder="Ask about the bail process..."
           maxLength={1000}
-          aria-label="Submit automated chatbot prompt"
-          className="flex-1 bg-brand-bg border border-brand-border px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-accent transition-all uppercase tracking-widest placeholder:text-gray-700"
+          aria-label="Ask the bail bond assistant"
+          className="flex-1 bg-brand-bg border border-brand-border px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-accent transition-all tracking-wide placeholder:text-brand-muted"
         />
         <button 
+          type="button"
           onClick={handleSend}
           disabled={isLoading}
           aria-label="Send chatbot message"
-          className="bg-brand-accent text-black p-3 hover:bg-brand-accent/80 transition-colors disabled:opacity-50"
+          className="bg-brand-accent text-black p-3 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-brand-accent-light transition-colors disabled:opacity-50"
         >
-          <Send className="w-4 h-4" />
+          <Send className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </motion.div>

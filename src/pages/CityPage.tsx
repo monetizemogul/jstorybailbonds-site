@@ -86,6 +86,7 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
         </Helmet>
       )}
       
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       {/* Hero Section */}
       <section className="relative pt-36 pb-20 galaxy-bg overflow-hidden border-b border-brand-border/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -137,7 +138,7 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
                   <Phone className="w-4 h-4 fill-current" />
                   Call 24/7: (573) 854-9264
                 </a>
-                <a href="#contact" className="px-8 py-4 border-2 border-brand-primary text-brand-primary font-black uppercase tracking-widest text-xs hover:bg-brand-primary hover:text-white transition-all text-center rounded-sm">
+                <a href="#contact" className="px-8 py-4 border-2 border-brand-primary text-brand-primary font-black uppercase tracking-widest text-xs hover:bg-brand-primary hover:text-black transition-all text-center rounded-sm">
                   Flexible Payment Plans
                 </a>
               </div>
@@ -452,7 +453,7 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
                 </p>
                 <Link
                   to={`/service-area/${city.countyId}`}
-                  className="block w-full py-2.5 px-4 bg-brand-primary/10 border border-brand-primary/40 hover:bg-brand-primary hover:text-white text-brand-primary text-xs font-bold text-center uppercase tracking-wider rounded-sm transition-all"
+                  className="block w-full py-2.5 px-4 bg-brand-primary/10 border border-brand-primary/40 hover:bg-brand-primary hover:text-black text-brand-primary text-xs font-bold text-center uppercase tracking-wider rounded-sm transition-all"
                 >
                   View {city.countyName} Full Coverage &rarr;
                 </Link>
@@ -500,6 +501,7 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
 
       {/* Contact section mounted directly so #contact CTAs always work */}
       <Contact />
+      </main>
 
       {/* Mobile Sticky Action Bar */}
       <FloatingCallBar locationName={city.name} />

@@ -15,7 +15,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-brand-bg text-brand-text pt-24 pb-12 border-t border-brand-border">
+    <footer className="bg-brand-bg text-brand-text pt-24 pb-28 border-t border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 lg:grid-cols-5 gap-16 mb-20">
           <div className="col-span-1 md:col-span-2 lg:col-span-2">
@@ -31,7 +31,7 @@ export default function Footer() {
             <p className="text-brand-text-dim max-w-sm leading-relaxed mb-8 text-sm font-light">
               Providing professional, discreet, and fast bail services in Missouri. We are one call away from setting you free.
             </p>
-            <div className="space-y-4 text-[10px] uppercase tracking-widest font-bold text-gray-500">
+            <div className="space-y-4 text-[10px] uppercase tracking-widest font-bold text-brand-text-dim">
               <div>
                 <p className="text-brand-accent mb-1 uppercase tracking-widest">Service Base</p>
                 <p className="text-white/80">{BUSINESS.location.displayLabel}</p>
@@ -91,18 +91,18 @@ export default function Footer() {
               <div className="w-8 h-8 rounded-full border border-brand-border flex items-center justify-center text-brand-primary bg-brand-muted/30">
                 {badge.icon}
               </div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-gray-500">{badge.label}</span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-brand-text-dim">{badge.label}</span>
             </div>
           ))}
         </div>
         
-        <div className="bg-brand-muted/50 border-l-4 border-brand-accent p-6 mb-12">
+        <div className="bg-brand-surface border border-brand-border border-l-4 border-l-brand-accent p-6 mb-12">
           <p className="text-[11px] md:text-xs text-brand-text-dim leading-relaxed font-medium uppercase tracking-wider">
             <span className="text-brand-accent font-black">Legal Disclaimer:</span> {BUSINESS.legalName} is a Missouri bail bond agency. We assist with bail bonds only. <span className="text-white decoration-brand-accent underline underline-offset-4 decoration-2">We do not provide legal advice, legal representation, or any form of attorney counsel.</span> Information provided on this website is for general informational purposes only. Consult a licensed Missouri attorney for legal matters and case-specific advice.
           </p>
         </div>
 
-        <div className="pt-4 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] uppercase tracking-[0.2em] text-gray-600 font-bold">
+        <div className="pt-4 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] uppercase tracking-[0.2em] text-brand-muted font-bold">
           <p>© {new Date().getFullYear()} {BUSINESS.legalName}. All Rights Reserved.</p>
           <div className="flex gap-10">
             <span>24/7 Dispatch</span>
