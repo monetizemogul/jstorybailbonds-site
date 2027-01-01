@@ -53,6 +53,27 @@ export const BUSINESS = {
   releaseTimelineNote:
     'Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.',
 
+  // Distinguished clearly from legal mandates based on Missouri Revised Statutes
+  // RSMo § 324.2166 (recodified from § 374.775) & Supreme Court Rule 33 / § 544.455:
+  // Missouri statute does NOT mandate a 10% commercial bail bond premium or legal max.
+  pricingPolicy: {
+    typicalRateNote:
+      'A 10% rate is commonly used in Missouri commercial bail bond practice, though Missouri statute does not mandate a fixed 10% commercial premium or maximum cap. Actual fees, payment plans, and any collateral requirements are agreed in writing before signing.',
+    smallBondStatuteNote:
+      'Under Missouri law (RSMo § 324.2166, formerly § 374.775), for bonds of $1,000 or less a licensed bail bond agent may charge a $50 minimum premium and may not charge additional fees for investigations or services connected with executing the bond.',
+    depositBondDistinction:
+      'A commercial bail bond premium (a generally non-refundable fee paid to a bail bond agent) is different from a court-administered 10% cash deposit bond (RSMo § 544.455 / Rule 33), where cash paid directly to the court may be returned minus court costs if the defendant appears.',
+    paymentPlanNote:
+      'Payment plan options and down-payment terms may be available for qualifying co-signers on a case-by-case basis and are not guaranteed; interest terms and balances are disclosed in writing prior to signing.',
+  },
+
+  authoritativeLinks: [
+    { name: 'Missouri Courts & Case.net', url: 'https://www.courts.mo.gov/' },
+    { name: 'Missouri Department of Commerce and Insurance (DCI)', url: 'https://insurance.mo.gov/' },
+    { name: 'Missouri Revised Statutes (Revisor of Statutes)', url: 'https://revisor.mo.gov/main/Home.aspx' },
+    { name: 'RSMo § 324.2166 (Bonds of $1,000 or Less)', url: 'https://revisor.mo.gov/main/OneSection.aspx?section=324.2166' },
+  ],
+
   // Represented as a service-area business based in Potosi, MO until the owner
   // confirms whether a private client-facing street address should be published.
   // Audit notes (Jan 2027):
@@ -123,36 +144,47 @@ export interface FaqItem {
 /**
  * Single source of truth for homepage FAQs, shared between the visible React
  * FAQ component, server-side HTML fallback, and homepage FAQPage JSON-LD.
+ * Structured with concise direct answers followed by supporting context (AEO).
  */
 export const HOME_FAQS: FaqItem[] = [
   {
-    question: 'What exactly is a Bail Bond?',
+    question: 'How do Missouri bail bonds work?',
     answer:
-      'A bail bond is a financial surety commitment posted to the court to help secure a defendant’s release from custody while their case is pending, subject to appearing at all scheduled court proceedings.',
+      'A bail bond is a financial surety commitment posted to the court so a defendant can be released from jail while their case is pending, subject to attending all scheduled court dates and following court conditions. A co-signer signs a written indemnity agreement with the bail bond agency, which then submits the required bond paperwork to the detention facility.',
   },
   {
-    question: 'How long does the release process take?',
+    question: 'How much does a bail bond cost in Missouri?',
     answer:
-      `Once paperwork is complete and the bond is posted, ${BUSINESS.releaseTimelineNote}`,
+      'A 10% rate is commonly used in Missouri commercial bail bond practice, though Missouri statute does not mandate a fixed 10% commercial fee or maximum cap. Under RSMo § 324.2166, bonds of $1,000 or less may carry a $50 minimum premium with no added service or investigation fees. A commercial bond premium (generally non-refundable) is separate from a court-administered 10% cash deposit bond under Rule 33 / RSMo § 544.455.',
   },
   {
-    question: 'Is the 10% premium refundable?',
+    question: 'What information does a bail bondsman need when I call?',
     answer:
-      'No. In Missouri, the standard bail bond premium (typically 10% of the bail amount) is the fee for the bondsman’s service and financial risk. It is generally non-refundable once the bond is posted and the defendant is released, regardless of the outcome of the case.',
+      "Have the defendant's full legal name, date of birth, the county or jail facility holding them, and the charge or bail amount if known. If you do not have the exact bail amount yet, we can help you confirm booking status directly with the jail.",
   },
   {
-    question: 'What information do I need when I call you?',
+    question: 'Are payment plans available for bail bonds?',
     answer:
-      "To help you quickly, please have the defendant's full legal name, date of birth, the jail they are being held in, and the specific charges or the bail amount if you already know it.",
+      'Payment plan options may be available for qualifying co-signers on a case-by-case basis, though approval and financing terms are not guaranteed. Any down payment, installment schedule, collateral requirement, and fee is explained in writing before you sign.',
   },
   {
-    question: 'What happens if the defendant misses court?',
+    question: 'How can I contact a bail bond agent after business hours?',
     answer:
-      'If a court date is missed, the bond can be forfeited and a bench warrant may be issued. Contact us immediately so we can discuss next steps with you. For legal advice or court representation, consult a licensed Missouri attorney.',
+      'Call or text Jody Story Bail Bonds LLC 24 hours a day, 7 days a week—including nights, weekends, and holidays—at (573) 854-9264. You can also send non-urgent inquiries to jodystory95@yahoo.com.',
   },
   {
-    question: 'What types of collateral do I need?',
+    question: 'How long does the jail release process take?',
     answer:
-      "While many smaller bonds only require a co-signer's signature, larger bonds may require collateral such as vehicle titles, property deeds, or other items of value. Requirements are assessed on a case-by-case basis.",
+      `Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.`,
+  },
+  {
+    question: 'What happens after someone is released on bail?',
+    answer:
+      'The defendant must attend every scheduled court appearance, follow all court-ordered release conditions (such as staying law-abiding and avoiding contact with protected witnesses or victims), and keep contact information current with the co-signer. Missing a court date can result in a bench warrant and bond forfeiture. For legal advice or defense strategy, consult a licensed Missouri attorney.',
+  },
+  {
+    question: 'What types of collateral might be required?',
+    answer:
+      "Smaller bonds may only require a qualified co-signer's signature, while larger bonds may require collateral such as vehicle titles, property deeds, or cash security. Collateral requirements are evaluated case by case before you commit.",
   },
 ];

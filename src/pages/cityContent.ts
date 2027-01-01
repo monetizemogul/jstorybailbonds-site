@@ -6,355 +6,397 @@ export interface CityExtendedContent {
   faqs: { question: string; answer: string }[];
 }
 
+const RATE_FAQ_SHORT =
+  'A 10% rate is commonly used in Missouri commercial bail bond practice, though Missouri statute does not mandate a fixed 10% commercial fee or legal maximum. Under RSMo § 324.2166, bonds of $1,000 or less may carry a $50 minimum premium with no added service or investigation fees. A commercial bond premium (generally non-refundable) differs from a court-administered 10% cash deposit bond under Rule 33 / RSMo § 544.455. Payment plan options are reviewed case by case and are not guaranteed.';
+
+const RELEASE_FAQ_GENERIC =
+  'Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.';
+
 export const cityContentMap: Record<string, CityExtendedContent> = {
   potosi: {
-    overview: `Potosi is the county seat of Washington County, Missouri, and serves as the home base for Jody Story Bail Bonds LLC (a service-area bail bond agency). Positioned at the intersection of Missouri Route 21, Missouri Route 8, and Route 185, Potosi sees regular local police and county sheriff patrol activity. When an arrest occurs within Potosi or the surrounding Washington County area, you can call us 24/7 for bail bond assistance.
+    overview: `Potosi is the county seat of Washington County, Missouri, and serves as the home base for Jody Story Bail Bonds LLC (a service-area bail bond agency). Positioned at the intersection of Missouri Route 21, Missouri Route 8, and Route 185, Potosi sees regular local police and county sheriff activity. When an arrest occurs in Potosi or surrounding Washington County communities, call (573) 854-9264 any time, day or night.
 
-We help families navigate bail paperwork and coordinate with the Washington County Jail intake desk to keep the process clear, discreet, and respectful.`,
-    policeInfo: `Individuals arrested by the Potosi Police Department (121 E High St, Potosi, MO 63664) are processed locally before being transferred to the Washington County Jail located at 116 W High St, Potosi, MO 63664. 
+We help families review bail bond paperwork, understand co-signer responsibilities, and coordinate bond submission with the Washington County Jail intake desk.`,
+    policeInfo: `Individuals arrested by the Potosi Police Department (121 E High St, Potosi, MO 63664) are typically transferred to the Washington County Jail at 116 W High St, Potosi, MO 63664 (Jail phone: (573) 438-5478; fax: (573) 438-8461).
 
-The detention center operates 24/7 under Sheriff's Office supervision. Booking involves identity verification, mugshots, fingerprinting, and warrant checks.`,
-    courtInfo: `Court appearances for offenses originating in Potosi are held at the Washington County Courthouse (102 N Missouri St, Potosi, MO 63664), under the authority of the 24th Judicial Circuit Court of Missouri. Potosi Municipal Court handles local traffic and ordinance violations.
+The jail operates 24/7 under Washington County Sheriff's Department supervision. Booking involves identity verification, mugshots, fingerprinting, and warrant checks before bail eligibility is confirmed.`,
+    courtInfo: `State court appearances for offenses originating in Potosi are held at the Washington County Courthouse (102 N Missouri St, Potosi, MO 63664) under the 24th Judicial Circuit Court of Missouri. Potosi Municipal Court handles local traffic and ordinance violations.
 
-Defendants and co-signers can also check scheduled hearing dates publicly on Missouri Case.net.`,
-    localBondProcess: `Posting a bail bond in Potosi, MO with Jody Story Bail Bonds:
+Defendants and co-signers can check publicly listed hearing dates on Missouri Case.net (https://www.courts.mo.gov/). Jody Story Bail Bonds LLC is not a law firm and cannot provide legal advice.`,
+    localBondProcess: `Posting a bail bond in Potosi, MO with Jody Story Bail Bonds LLC:
 
 1. Call (573) 854-9264 following an arrest in Potosi.
-2. We contact the Washington County Jail booking desk to verify bail terms.
-3. We review the standard 10% bail bond premium and any qualifying payment plan options.
-4. Once the agreement is completed, bond documents are submitted at the jail on High Street. Release timing varies by facility staffing and processing.`,
+2. We check booking status and bail amount with the Washington County Jail desk.
+3. We confirm the written commercial fee, collateral requirements (if any), and whether a case-by-case payment plan applies before you sign.
+4. Once paperwork is complete, bond documents are submitted at 116 W High St. Release timing depends on facility staffing and processing.`,
     faqs: [
       {
-        question: "Where is someone held if arrested in Potosi, MO?",
-        answer: "Individuals arrested in Potosi are typically held at the Washington County Jail, located at 116 W High St, Potosi, MO 63664."
+        question: 'Who provides 24-hour bail bond services in Potosi, Missouri?',
+        answer: 'Jody Story Bail Bonds LLC provides 24/7 bail bond assistance in Potosi and throughout Washington County as a service-area agency based in Potosi. Call or text (573) 854-9264 anytime.'
       },
       {
-        question: "How long does the bail release process take in Potosi?",
-        answer: "Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
+        question: 'Where is someone held if arrested in Potosi, MO?',
+        answer: 'Individuals arrested in Potosi are typically held at the Washington County Jail, 116 W High St, Potosi, MO 63664 (phone: (573) 438-5478).'
       },
       {
-        question: "How much does a bail bond cost in Potosi, Missouri?",
-        answer: "In Missouri, standard bail bond premiums are typically 10% of the total bail amount (generally non-refundable once posted). Payment plan options are available for qualifying co-signers."
+        question: 'How long does the bail release process take in Potosi?',
+        answer: RELEASE_FAQ_GENERIC
       },
       {
-        question: "What courts handle Potosi cases?",
-        answer: "Potosi cases are processed at the Washington County Courthouse (24th Judicial Circuit) located at 102 N Missouri St, Potosi, MO 63664."
+        question: 'How much does a bail bond cost in Potosi, Missouri?',
+        answer: RATE_FAQ_SHORT
       },
       {
-        question: "Is Jody Story Bail Bonds open 24/7 in Potosi?",
-        answer: "Yes, our phone line (573) 854-9264 is answered 24 hours a day, 7 days a week, including weekends and holidays."
+        question: 'What courts handle Potosi cases?',
+        answer: 'State cases are handled at the Washington County Courthouse (24th Judicial Circuit), 102 N Missouri St, Potosi, MO 63664. Local ordinance citations are heard in Potosi Municipal Court.'
       }
     ]
   },
 
   farmington: {
-    overview: `Farmington is the largest city and county seat of St. Francois County, Missouri, situated along U.S. Route 67 and Missouri Route 32. As a major regional commercial and judicial hub, Farmington sees high traffic and active law enforcement presence from the Farmington Police Department, St. Francois County Sheriff's Department, and Missouri State Highway Patrol (Troop C).
+    overview: `Farmington is the largest city and county seat of St. Francois County, Missouri, situated along U.S. Route 67 and Missouri Route 32. As a regional commercial and judicial hub, Farmington sees activity from the Farmington Police Department, St. Francois County Sheriff's Department, and Missouri State Highway Patrol.
 
-Jody Story Bail Bonds provides immediate 24/7 bail bond assistance throughout Farmington. Whether an arrest occurs on Karsch Boulevard, Doubet Road, or downtown Farmington, our agents act instantly to verify bail amounts, explain payment options, and secure swift release from custody.`,
-    policeInfo: `Arrestees detained by the Farmington Police Department (310 Ste. Genevieve Ave, Farmington, MO 63640) are transferred directly to the St. Francois County Detention Center at 1550 Doubet Rd, Farmington, MO 63640 (Phone: 573-756-3252).
+Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for Farmington arrests. Whether an arrest occurs along Karsch Boulevard, Doubet Road, or downtown Farmington, call (573) 854-9264 to verify bail terms and review paperwork options.`,
+    policeInfo: `Arrestees detained by the Farmington Police Department (310 Ste. Genevieve Ave, Farmington, MO 63640) are transferred to the St. Francois County Detention Center at 1550 Doubet Rd, Farmington, MO 63640 (Jail phone: (573) 756-3252).
 
-Booking at the Doubet Road facility includes fingerprinting, criminal history checks, and mugshot recording. Jody Story Bail Bonds maintains continuous dispatch to the Detention Center, filing approved surety bonds around the clock.`,
-    courtInfo: `Court proceedings for Farmington arrests occur at the St. Francois County Courthouse (1 N Washington St, Farmington, MO 63640) under the 24th Judicial Circuit Court of Missouri. City ordinance matters are heard at the Farmington Municipal Court.
+Booking at the Doubet Road facility includes fingerprinting, warrant and background checks, and mugshot recording. Bail bond paperwork is submitted following confirmation of the court-set bond amount.`,
+    courtInfo: `State court proceedings for Farmington arrests occur at the St. Francois County Courthouse (1 N Washington St, Farmington, MO 63640) under the 24th Judicial Circuit Court of Missouri. Local city ordinance matters are heard at Farmington Municipal Court.
 
-We provide full docket monitoring and court date notification services so defendants remain compliant with the 24th Circuit Court.`,
-    localBondProcess: `Fast 4-step bail process for Farmington arrests:
+Defendants and co-signers should track court dates directly through Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Four-step bail bond process for Farmington arrests:
 
-1. Call Jody Story Bail Bonds 24/7 at (573) 854-9264.
-2. We verify inmate status and bail figures with the Doubet Road Detention Center.
-3. We arrange an affordable 10% state premium payment plan.
-4. Bond paperwork is submitted to the jail; release timing varies by detention facility staffing, booking volume, and court processing.`,
+1. Call Jody Story Bail Bonds LLC 24/7 at (573) 854-9264.
+2. We check inmate status and bond terms with the St. Francois County Detention Center.
+3. We confirm the written fee, any collateral requirements, and whether a payment plan is available for qualifying co-signers.
+4. Once executed, bond paperwork is submitted to the Doubet Road facility. Release timing varies by staffing, booking volume, and court processing.`,
     faqs: [
       {
-        question: "Where is the jail located in Farmington, MO?",
-        answer: "Individuals arrested in Farmington are held at the St. Francois County Detention Center, located at 1550 Doubet Rd, Farmington, MO 63640."
+        question: 'Who provides 24-hour bail bond services in Farmington, Missouri?',
+        answer: 'Jody Story Bail Bonds LLC offers 24/7 bail bond assistance for arrests in Farmington and all of St. Francois County. Call or text (573) 854-9264 anytime, day or night.'
       },
       {
-        question: "How long does inmate release take in Farmington?",
-        answer: "Release times at the St. Francois County Detention Center vary by staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
+        question: 'Where is the jail located in Farmington, MO?',
+        answer: 'Individuals arrested in Farmington are held at the St. Francois County Detention Center, 1550 Doubet Rd, Farmington, MO 63640 (phone: (573) 756-3252).'
       },
       {
-        question: "Are payment plans available for Farmington bail bonds?",
-        answer: "Yes, Jody Story Bail Bonds offers low down payment financing options on the standard 10% premium required by state law."
+        question: 'How long does inmate release take in Farmington?',
+        answer: `At the St. Francois County Detention Center, ${RELEASE_FAQ_GENERIC.charAt(0).toLowerCase()}${RELEASE_FAQ_GENERIC.slice(1)}`
       },
       {
-        question: "What court handles Farmington misdemeanor and felony cases?",
-        answer: "Cases are heard at the 24th Judicial Circuit Court located at 1 N Washington St, Farmington, MO 63640."
+        question: 'How much does a bail bond cost in Farmington, and are payment plans offered?',
+        answer: RATE_FAQ_SHORT
+      },
+      {
+        question: 'What court handles Farmington misdemeanor and felony cases?',
+        answer: 'State cases are heard at the 24th Judicial Circuit Court at the St. Francois County Courthouse, 1 N Washington St, Farmington, MO 63640.'
       }
     ]
   },
 
   'park-hills': {
-    overview: `Park Hills is a major city in St. Francois County, Missouri, formed by the merger of Flat River, Elvins, Esther, and Rivermines. Located along U.S. Route 67 and Missouri Route 8, Park Hills relies on the Park Hills Police Department and St. Francois County Sheriff's deputies for public safety.
+    overview: `Park Hills is a major city in St. Francois County, Missouri, formed by the merger of Flat River, Elvins, Esther, and Rivermines along U.S. Route 67 and Missouri Route 8. Law enforcement services are provided by the Park Hills Police Department and the St. Francois County Sheriff's Department.
 
-When an arrest happens in Park Hills, Jody Story Bail Bonds delivers fast, professional 24-hour bail services. We coordinate directly with the Park Hills PD and the St. Francois County Detention Center in nearby Farmington to ensure rapid inmate discharge.`,
-    policeInfo: `The Park Hills Police Department is located at 10 Municipal Dr, Park Hills, MO 63601. Following initial booking, detainees are transported to the primary county jail at 1550 Doubet Rd, Farmington, MO 63640.
+When an arrest happens in Park Hills, Jody Story Bail Bonds LLC provides 24/7 bail bond assistance and coordinates paperwork for transfers to the St. Francois County Detention Center in nearby Farmington.`,
+    policeInfo: `The Park Hills Police Department is located at 12 Municipal Dr, Park Hills, MO 63601 (Non-Emergency: (573) 431-3122). Following initial booking, detainees requiring county detention are transported to the St. Francois County Detention Center at 1550 Doubet Rd, Farmington, MO 63640 (phone: (573) 756-3252).`,
+    courtInfo: `Municipal ordinance violations are handled through Park Hills Municipal Court, while state misdemeanor and felony charges proceed to the 24th Judicial Circuit Court in Farmington.
 
-Our bondsmen work closely with Park Hills officers and county jail intake staff to post certified surety bonds without delay.`,
-    courtInfo: `Municipal ordinance violations are processed through the Park Hills Municipal Court (10 Municipal Dr, Park Hills, MO), while state misdemeanor and felony charges proceed to the 24th Judicial Circuit Court in Farmington.
+Defendants and co-signers should verify upcoming appearances publicly on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Posting a bail bond for a Park Hills, MO arrest:
 
-We assist co-signers with court date reminders and compliance tracking via Missouri Case.net.`,
-    localBondProcess: `Posting bail in Park Hills, MO:
-
-1. Contact our 24/7 dispatch line at (573) 854-9264.
-2. We verify bail settings with Park Hills PD or the St. Francois County Detention Center.
-3. Complete the flexible 10% premium financing agreement.
-4. Our agent posts the surety bond for immediate release.`,
+1. Call (573) 854-9264 anytime, 24/7.
+2. We verify booking status and bail amount with Park Hills PD or the St. Francois County Detention Center.
+3. We confirm exact written commercial fee terms and any case-by-case payment plan options prior to signing.
+4. Bond paperwork is submitted to the appropriate facility; release timing depends on jail processing.`,
     faqs: [
       {
-        question: "Where are people arrested in Park Hills taken?",
-        answer: "Arrestees in Park Hills are processed at the Park Hills Police Department and transferred to the St. Francois County Detention Center on Doubet Road in Farmington."
+        question: 'Who handles 24-hour bail bonds in Park Hills, Missouri?',
+        answer: 'Jody Story Bail Bonds LLC provides 24/7 bail bond assistance in Park Hills and across St. Francois County. Call or text (573) 854-9264.'
       },
       {
-        question: "Can I get a payment plan for a bail bond in Park Hills?",
-        answer: "Yes, Jody Story Bail Bonds offers affordable payment plans with low down payments for Park Hills residents."
+        question: 'Where are people arrested in Park Hills taken?',
+        answer: 'Arrestees are processed through the Park Hills Police Department (12 Municipal Dr, Park Hills, MO 63601; (573) 431-3122) and typically held at the St. Francois County Detention Center (1550 Doubet Rd, Farmington, MO 63640; (573) 756-3252).'
       },
       {
-        question: "How do I contact a Park Hills bail bondsman?",
-        answer: "Call Jody Story Bail Bonds anytime 24/7 at (573) 854-9264 for immediate assistance."
+        question: 'How much is a bail bond in Park Hills, and are payment plans available?',
+        answer: RATE_FAQ_SHORT
+      },
+      {
+        question: 'How long does jail release take after a Park Hills arrest?',
+        answer: RELEASE_FAQ_GENERIC
       }
     ]
   },
 
   'bonne-terre': {
-    overview: `Bonne Terre is a prominent historic mining city in northern St. Francois County, Missouri, located along U.S. Highway 67 and Missouri Route 47. Known for the historic Bonne Terre Mine and active local police presence, arrests here require quick local coordination.
+    overview: `Bonne Terre is a historic city in northern St. Francois County, Missouri, located along U.S. Highway 67 and Missouri Route 47. Whether an arrest occurs through the Bonne Terre Police Department, county deputies, or highway patrol, Jody Story Bail Bonds LLC offers 24/7 bail bond assistance by phone at (573) 854-9264.
 
-Jody Story Bail Bonds offers 24/7 rapid bail bond dispatch to Bonne Terre. We handle all bail paperwork for arrests made by the Bonne Terre Police Department and St. Francois County Sheriff's Office, securing fast release from custody.`,
-    policeInfo: `Individuals arrested by the Bonne Terre Police Department (118 N Washington St, Bonne Terre, MO 63628) are booked and transferred to the St. Francois County Detention Center at 1550 Doubet Rd, Farmington, MO 63640.
+We guide co-signers clearly through paperwork, written fee terms, and detention center submission procedures.`,
+    policeInfo: `Individuals arrested by the Bonne Terre Police Department are processed locally and typically transferred to the St. Francois County Detention Center at 1550 Doubet Rd, Farmington, MO 63640 (phone: (573) 756-3252).`,
+    courtInfo: `Local municipal ordinance charges are heard at the Bonne Terre Municipal Court, located at 118 North Allen Street, Bonne Terre, MO 63628 (phone: (573) 358-2254). State misdemeanor and felony charges proceed to the 24th Judicial Circuit Court in Farmington.
 
-Jody Story maintains direct contact with booking officers to ensure certified bond documents are submitted immediately upon bail authorization.`,
-    courtInfo: `Local municipal ordinance charges are heard at the Bonne Terre Municipal Court (118 N Washington St), while state law violations go to the 24th Judicial Circuit Court in Farmington.
-
-Our agency tracks all docket listings to ensure defendants never miss a mandatory court date.`,
+Public court dockets can be checked online through Missouri Case.net (https://www.courts.mo.gov/).`,
     localBondProcess: `How to post bail for a Bonne Terre arrest:
 
-1. Call (573) 854-9264 for 24/7 emergency bail service.
-2. We confirm inmate location and bail details at the county jail.
-3. We set up an affordable payment arrangement for the 10% fee.
-4. Our agent posts bond at the Doubet Road facility for fast release.`,
+1. Call (573) 854-9264 for 24/7 bail bond assistance.
+2. We confirm inmate location and bail terms at the St. Francois County Detention Center or local facility.
+3. We review written commercial pricing and any qualifying case-by-case payment plan terms before signing.
+4. Once completed, bond paperwork is submitted to the holding facility; release timing depends on jail staffing and processing.`,
     faqs: [
       {
-        question: "Where is someone held after an arrest in Bonne Terre, MO?",
-        answer: "Inmates arrested in Bonne Terre are booked at Bonne Terre PD and held at the St. Francois County Detention Center in Farmington."
+        question: 'Where is someone held after an arrest in Bonne Terre, MO?',
+        answer: 'Individuals arrested in Bonne Terre are typically booked and transferred to the St. Francois County Detention Center at 1550 Doubet Rd, Farmington, MO 63640 (phone: (573) 756-3252).'
       },
       {
-        question: "What is the cost of a bail bond in Bonne Terre?",
-        answer: "The cost is 10% of the total bail set by the court. Flexible payment plans and low down payments are available."
+        question: 'Where is the Bonne Terre Municipal Court located?',
+        answer: 'Bonne Terre Municipal Court is located at 118 North Allen Street, Bonne Terre, MO 63628 (phone: (573) 358-2254). State charges are heard in the 24th Judicial Circuit Court in Farmington.'
       },
       {
-        question: "Who do I call for 24/7 bail bonds in Bonne Terre?",
-        answer: "Call Jody Story Bail Bonds 24/7 at (573) 854-9264."
+        question: 'What is the cost of a bail bond in Bonne Terre?',
+        answer: RATE_FAQ_SHORT
+      },
+      {
+        question: 'Who do I call for 24/7 bail bonds in Bonne Terre?',
+        answer: 'Call or text Jody Story Bail Bonds LLC 24/7 at (573) 854-9264.'
       }
     ]
   },
 
   'ste-genevieve-city': {
-    overview: `Ste. Genevieve is Missouri's oldest European settlement and the county seat of Ste. Genevieve County, situated along the Mississippi River near Interstate 55 and Missouri Route 32. With tourists, river trade, and active law enforcement, arrests here are handled promptly by local authorities.
+    overview: `Ste. Genevieve is Missouri's oldest European settlement and the county seat of Ste. Genevieve County, located near Interstate 55 and Missouri Route 32. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for arrests handled by local police, sheriff's deputies, or state troopers.`,
+    policeInfo: `Arrestees in Ste. Genevieve are processed and held at the Ste. Genevieve County Detention Center, 119 N 3rd St, Ste. Genevieve, MO 63670 (phone: (573) 883-5820). Booking includes fingerprinting, warrant checks, and confirmation of bail eligibility.`,
+    courtInfo: `State court cases are heard at the Ste. Genevieve County Courthouse (55 S Third St, Ste. Genevieve, MO 63670) under the 24th Judicial Circuit Court. Municipal violations are handled by Ste. Genevieve Municipal Court. Check public case schedules at Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Bail bond process in Ste. Genevieve:
 
-Jody Story Bail Bonds provides fast 24/7 bail bond assistance in Ste. Genevieve, MO. We coordinate directly with the Ste. Genevieve County Sheriff's Office and Police Department to post bonds and bring your loved one home quickly.`,
-    policeInfo: `Arrestees in Ste. Genevieve are processed and detained at the Ste. Genevieve County Detention Center, located at 119 N 3rd St, Ste. Genevieve, MO 63670 (Phone: 573-883-5820).
-
-Booking includes fingerprinting, warrant checks, and bail confirmation. Our licensed agents file approved surety bonds on-site 24/7.`,
-    courtInfo: `Court cases are conducted at the Ste. Genevieve County Courthouse (55 S Third St, Ste. Genevieve, MO 63670) under the 24th Judicial Circuit Court. Municipal violations are handled at the Ste. Genevieve Municipal Court.
-
-We encourage defendants and co-signers to track upcoming court dates to protect their bond and avoid failure-to-appear warrants.`,
-    localBondProcess: `Bail bond release in Ste. Genevieve:
-
-1. Call Jody Story Bail Bonds at (573) 854-9264.
-2. We verify bail settings with the 3rd Street Detention Center.
-3. Execute the 10% premium payment agreement.
-4. Our agent delivers certified paperwork directly to jail officers.`,
+1. Call Jody Story Bail Bonds LLC at (573) 854-9264.
+2. We confirm bail terms with the Ste. Genevieve County Detention Center.
+3. We review the written bond agreement, commercial fee, and any case-by-case payment plan terms before signing.
+4. Once complete, paperwork is submitted to the detention center. Release timing varies by facility staffing and processing.`,
     faqs: [
       {
-        question: "Where is the jail in Ste. Genevieve, MO?",
-        answer: "The Ste. Genevieve County Detention Center is located at 119 N 3rd St, Ste. Genevieve, MO 63670."
+        question: 'Where is the jail in Ste. Genevieve, MO?',
+        answer: 'The Ste. Genevieve County Detention Center is located at 119 N 3rd St, Ste. Genevieve, MO 63670 (phone: (573) 883-5820).'
       },
       {
-        question: "Do you offer 24-hour bail bonds in Ste. Genevieve?",
-        answer: "Yes, Jody Story Bail Bonds operates 24/7/365 across Ste. Genevieve and surrounding areas."
+        question: 'How much does a bail bond cost in Ste. Genevieve?',
+        answer: RATE_FAQ_SHORT
+      },
+      {
+        question: 'Do you offer 24-hour bail bonds in Ste. Genevieve?',
+        answer: 'Yes, call or text (573) 854-9264 anytime, 24/7, including weekends and holidays.'
       }
     ]
   },
 
   fredericktown: {
-    overview: `Fredericktown is the county seat of Madison County, Missouri, situated at the junction of U.S. Route 67 and Missouri Route 72 near the St. Francois Mountains. Law enforcement is conducted by the Fredericktown Police Department and Madison County Sheriff's Office.
-
-Jody Story Bail Bonds delivers fast, reliable 24/7 bail bond services in Fredericktown. We work closely with local law enforcement and court officers to ensure immediate jail release.`,
-    policeInfo: `Individuals arrested in Fredericktown are booked into the Madison County Jail, located at 124 S Market St, Fredericktown, MO 63645 (Phone: 573-783-2288).
-
-Our agents file official surety bonds directly at the Market Street facility 24 hours a day.`,
-    courtInfo: `Court proceedings take place at the Madison County Courthouse (1 N Main St, Fredericktown, MO 63645) in the 24th Judicial Circuit Court.
-
-We assist co-signers with case tracking on Missouri Case.net.`,
+    overview: `Fredericktown is the county seat of Madison County, Missouri, situated at the junction of U.S. Route 67 and Missouri Route 72. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for Fredericktown and Madison County arrests.`,
+    policeInfo: `Individuals arrested in Fredericktown are booked into the Madison County Jail, 124 S Market St, Fredericktown, MO 63645 (phone: (573) 783-2288).`,
+    courtInfo: `State court proceedings take place at the Madison County Courthouse (1 N Main St, Fredericktown, MO 63645) in the 24th Judicial Circuit Court. Verify public court dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
     localBondProcess: `Posting bail in Fredericktown:
 
-1. Call (573) 854-9264 immediately.
-2. We confirm bail amount with the Madison County Jail.
-3. We set up flexible payment terms for the 10% premium.
-4. Our agent lodges bond papers for prompt release.`,
+1. Call (573) 854-9264 anytime 24/7.
+2. We verify booking details and bail amount with the Madison County Jail.
+3. We confirm the written commercial fee and any qualifying payment plan terms prior to signing.
+4. Paperwork is submitted to the facility; release timing depends on jail staffing and processing.`,
     faqs: [
       {
-        question: "Where is the Madison County Jail in Fredericktown?",
-        answer: "The jail is located at 124 S Market St, Fredericktown, MO 63645."
+        question: 'Where is the Madison County Jail in Fredericktown?',
+        answer: 'The Madison County Jail is located at 124 S Market St, Fredericktown, MO 63645 (phone: (573) 783-2288).'
       },
       {
-        question: "How fast can I get someone out of jail in Fredericktown?",
-        answer: "Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed."
+        question: 'How long does jail release take in Fredericktown?',
+        answer: RELEASE_FAQ_GENERIC
+      },
+      {
+        question: 'How much does a bail bond cost in Fredericktown?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   union: {
-    overview: `Union is the county seat of Franklin County, Missouri, located along U.S. Route 50 and Missouri Route 47. As the seat of the busy 20th Judicial Circuit, Union sees substantial judicial activity and law enforcement operations.
-
-Jody Story Bail Bonds provides 24/7 bail bond assistance in Union, MO. We dispatch agents directly to the Franklin County Adult Detention Center to post bonds immediately.`,
-    policeInfo: `Arrestees in Union are taken to the Franklin County Adult Detention Center, located at 1 Bruns Ln, Union, MO 63084 (Phone: 636-583-2560).
-
-Booking procedures run 24/7. Our licensed agents file surety bonds directly with detention staff for fast release.`,
-    courtInfo: `Court cases are held at the Franklin County Judicial Center (401 E Main St, Union, MO 63084) under the 20th Judicial Circuit Court.
-
-We monitor court schedules to ensure defendants fulfill all appearance requirements.`,
+    overview: `Union is the county seat of Franklin County, Missouri, located along U.S. Route 50 and Missouri Route 47 in the 20th Judicial Circuit. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for arrests held at the Franklin County Adult Detention Center.`,
+    policeInfo: `Arrestees in Union are taken to the Franklin County Adult Detention Center, 1 Bruns Ln, Union, MO 63084 (phone: (636) 583-2560).`,
+    courtInfo: `State court cases are held at the Franklin County Judicial Center (401 E Main St, Union, MO 63084) under the 20th Judicial Circuit Court. Check public case schedules at Missouri Case.net (https://www.courts.mo.gov/).`,
     localBondProcess: `Union bail bond steps:
 
-1. Call Jody Story Bail Bonds at (573) 854-9264.
-2. We verify details at the Bruns Lane Detention Center.
-3. Complete the 10% premium payment agreement.
-4. Our agent posts bond at the jail for rapid inmate discharge.`,
+1. Call Jody Story Bail Bonds LLC at (573) 854-9264.
+2. We verify booking and bond terms at the Franklin County Adult Detention Center.
+3. We confirm the written fee, collateral requirements (if any), and any case-by-case payment plan terms prior to signing.
+4. Completed paperwork is submitted to the jail; release timing depends on facility staffing and intake volume.`,
     faqs: [
       {
-        question: "Where is the Franklin County Jail in Union, MO?",
-        answer: "The Franklin County Adult Detention Center is located at 1 Bruns Ln, Union, MO 63084."
+        question: 'Where is the Franklin County Jail in Union, MO?',
+        answer: 'The Franklin County Adult Detention Center is located at 1 Bruns Ln, Union, MO 63084 (phone: (636) 583-2560).'
       },
       {
-        question: "Are payment plans available in Union, MO?",
-        answer: "Yes, we offer low down payments and flexible financing on all Franklin County bail bonds."
+        question: 'How much does a bail bond cost in Union, MO?',
+        answer: RATE_FAQ_SHORT
+      },
+      {
+        question: 'How long does jail release take in Union, MO?',
+        answer: RELEASE_FAQ_GENERIC
       }
     ]
   },
 
   'washington-city': {
-    overview: `Washington is the largest city in Franklin County, Missouri, located along the Missouri River and Missouri Route 100. Served by the Washington Police Department, city arrests are coordinated with Franklin County detention.
-
-Jody Story Bail Bonds offers fast 24/7 bail services in Washington, MO, securing release from local holding and the county jail in Union.`,
-    policeInfo: `Arrestees detained by Washington PD (301 Jefferson St, Washington, MO 63090) are processed and transferred to the Franklin County Adult Detention Center at 1 Bruns Ln, Union, MO 63084.
-
-Our agents lodge certified bond paperwork directly at the Union facility around the clock.`,
-    courtInfo: `Washington Municipal Court handles local city violations, while state charges proceed to the 20th Judicial Circuit Court in Union.`,
+    overview: `Washington is the largest city in Franklin County, Missouri, located along the Missouri River and Missouri Route 100. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for arrests involving the Washington Police Department and Franklin County detention.`,
+    policeInfo: `Arrestees detained by Washington PD (301 Jefferson St, Washington, MO 63090) are processed and typically transferred to the Franklin County Adult Detention Center at 1 Bruns Ln, Union, MO 63084 (phone: (636) 583-2560).`,
+    courtInfo: `Washington Municipal Court handles local city violations, while state charges proceed to the 20th Judicial Circuit Court in Union. Check public court dates on Missouri Case.net (https://www.courts.mo.gov/).`,
     localBondProcess: `Bail process for Washington, MO arrests:
 
 1. Call (573) 854-9264 anytime 24/7.
-2. We confirm charges and bail settings.
-3. Execute simple 10% payment financing.
-4. Bond is posted at the Union jail for fast release.`,
+2. We confirm charges and bail settings with the holding facility.
+3. We confirm written commercial pricing and any case-by-case payment plan terms prior to signing.
+4. Completed bond paperwork is submitted to the Union facility; release timing varies by jail processing.`,
     faqs: [
       {
-        question: "Where are people arrested in Washington, MO taken?",
-        answer: "They are processed by Washington PD and held at the Franklin County Adult Detention Center in Union, MO."
+        question: 'Where are people arrested in Washington, MO taken?',
+        answer: 'They are typically processed by Washington PD and held at the Franklin County Adult Detention Center, 1 Bruns Ln, Union, MO 63084 (phone: (636) 583-2560).'
+      },
+      {
+        question: 'How much does a bail bond cost in Washington, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   ironton: {
-    overview: `Ironton is the county seat of Iron County, Missouri, located in the beautiful Arcadia Valley along Missouri Route 21 and Missouri Route 72. 
-
-Jody Story Bail Bonds provides 24/7 bail bond support in Ironton, posting bonds at the Iron County Jail for fast inmate discharge.`,
-    policeInfo: `Inmates are held at the Iron County Jail, located at 220 S Main St, Ironton, MO 63650 (Phone: 573-546-7051). Our agents lodge bonds on-site 24 hours a day.`,
-    courtInfo: `Cases are heard at the Iron County Courthouse (250 S Main St, Ironton, MO) in the 42nd Judicial Circuit Court.`,
-    localBondProcess: `Call (573) 854-9264 for instant 24/7 bail posting at the Iron County Jail in Ironton.`,
+    overview: `Ironton is the county seat of Iron County, Missouri, located in the Arcadia Valley along Missouri Route 21 and Missouri Route 72. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for arrests held at the Iron County Jail.`,
+    policeInfo: `Individuals detained by county or local law enforcement are held at the Iron County Sheriff's Office & Jail, located at 220 South Shepherd St, Ironton, MO 63650 (Jail/Detention: (573) 546-7321; Sheriff Admin: (573) 546-7051; Non-Emergency Dispatch: (573) 546-4000).`,
+    courtInfo: `State cases are heard at the Iron County Courthouse (250 S Main St, Ironton, MO 63650) in the 42nd Judicial Circuit Court. Check public case schedules at Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 to begin bail bond paperwork for the Iron County Jail at 220 South Shepherd St. Release timing depends on facility staffing and court processing.`,
     faqs: [
       {
-        question: "Where is the Iron County Jail located?",
-        answer: "The Iron County Jail is located at 220 S Main St, Ironton, MO 63650."
+        question: 'Where is the Iron County Jail located in Ironton, MO?',
+        answer: "The Iron County Sheriff's Office & Jail is located at 220 South Shepherd St, Ironton, MO 63650. Jail/Detention: (573) 546-7321; Sheriff Admin: (573) 546-7051; Non-Emergency Dispatch: (573) 546-4000."
+      },
+      {
+        question: 'Who provides 24-hour bail bonds in Ironton, Missouri?',
+        answer: 'Jody Story Bail Bonds LLC provides 24/7 bail bond assistance in Ironton and across Iron County. Call or text (573) 854-9264.'
+      },
+      {
+        question: 'How much does a bail bond cost in Ironton, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   salem: {
-    overview: `Salem is the county seat of Dent County, Missouri, located along Missouri Route 19 and Route 32. Jody Story Bail Bonds offers 24/7 bail bond assistance throughout Salem and Dent County.`,
-    policeInfo: `Arrestees are held at the Dent County Jail, 112 E 5th St, Salem, MO 65560 (Phone: 573-729-3241). Our agents post surety bonds directly at the Salem jail.`,
-    courtInfo: `Hearings are held at the Dent County Courthouse in Salem under the 42nd Judicial Circuit Court.`,
-    localBondProcess: `Call (573) 854-9264 for fast 24/7 bail bond release in Salem, MO.`,
+    overview: `Salem is the county seat of Dent County, Missouri, located along Missouri Route 19 and Route 32. Jody Story Bail Bonds LLC offers 24/7 bail bond assistance throughout Salem and Dent County.`,
+    policeInfo: `Arrestees are held at the Dent County Jail, 112 E 5th St, Salem, MO 65560 (phone: (573) 729-3241).`,
+    courtInfo: `State hearings are held at the Dent County Courthouse in Salem under the 42nd Judicial Circuit Court. Verify public dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 to review bail bond options and submit paperwork for the Dent County Jail in Salem. Release timing depends on jail processing.`,
     faqs: [
       {
-        question: "Where is the Dent County Jail in Salem?",
-        answer: "The Dent County Jail is located at 112 E 5th St, Salem, MO 65560."
+        question: 'Where is the Dent County Jail in Salem?',
+        answer: 'The Dent County Jail is located at 112 E 5th St, Salem, MO 65560 (phone: (573) 729-3241).'
+      },
+      {
+        question: 'How much does a bail bond cost in Salem, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   greenville: {
-    overview: `Greenville is the county seat of Wayne County, Missouri, located near Wappapello Lake on U.S. Route 67. Jody Story Bail Bonds provides 24/7 bail bond service in Greenville.`,
-    policeInfo: `Inmates are held at the Wayne County Jail, 109 Piedmont Rd, Greenville, MO 63944 (Phone: 573-224-3219).`,
-    courtInfo: `Court is held at the Wayne County Courthouse in Greenville (42nd Judicial Circuit).`,
-    localBondProcess: `Call (573) 854-9264 to post bail in Greenville, MO anytime 24/7.`,
+    overview: `Greenville is the county seat of Wayne County, Missouri, located near Wappapello Lake on U.S. Route 67. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance in Greenville and Wayne County.`,
+    policeInfo: `Inmates are held at the Wayne County Sheriff's Office & Jail, 125 Maple St, Greenville, MO 63944 (phone: (573) 224-3219).`,
+    courtInfo: `State court proceedings are held at the Wayne County Courthouse in Greenville (42nd Judicial Circuit). Check public dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 for bail bond assistance in Greenville, MO. Release timing varies by detention facility staffing and processing.`,
     faqs: [
       {
-        question: "Where is the Wayne County Jail located?",
-        answer: "The Wayne County Jail is located at 109 Piedmont Rd, Greenville, MO 63944."
+        question: 'Where is the Wayne County Jail located?',
+        answer: "The Wayne County Sheriff's Office & Jail is located at 125 Maple St, Greenville, MO 63944 (phone: (573) 224-3219)."
+      },
+      {
+        question: 'How much does a bail bond cost in Greenville, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   ellington: {
-    overview: `Ellington is a key city in Reynolds County, Missouri, situated along Missouri Route 21 and Route 106. Jody Story Bail Bonds provides prompt 24/7 bail services in Ellington and Centerville.`,
-    policeInfo: `Detainees are held at the Reynolds County Jail, 2311 Green St, Centerville, MO 63633 (Phone: 573-648-2491).`,
-    courtInfo: `Proceedings occur at the Reynolds County Courthouse in Centerville (42nd Judicial Circuit).`,
-    localBondProcess: `Call (573) 854-9264 for immediate bail posting in Reynolds County.`,
+    overview: `Ellington is a key community in Reynolds County, Missouri, situated along Missouri Route 21 and Route 106. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for Ellington and Centerville arrests.`,
+    policeInfo: `Detainees are held at the Reynolds County Sheriff's Office & Jail, 2319 Green St, Centerville, MO 63633 (phone: (573) 648-2491).`,
+    courtInfo: `State court proceedings occur at the Reynolds County Courthouse in Centerville (42nd Judicial Circuit). Verify public dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 for bail bond assistance in Reynolds County. Release timing varies by facility staffing and processing.`,
     faqs: [
       {
-        question: "Where are Ellington arrestees held?",
-        answer: "They are held at the Reynolds County Jail in Centerville, MO."
+        question: 'Where are Ellington arrestees held?',
+        answer: "They are typically held at the Reynolds County Sheriff's Office & Jail at 2319 Green St, Centerville, MO 63633 (phone: (573) 648-2491)."
+      },
+      {
+        question: 'How much does a bail bond cost in Ellington, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   bloomfield: {
-    overview: `Bloomfield is the county seat of Stoddard County, Missouri, located along Missouri Route 25. Jody Story Bail Bonds offers fast 24/7 bail bond release at the Stoddard County Jail in Bloomfield.`,
-    policeInfo: `Inmates are booked and held at the Stoddard County Jail, 207 S Sisson St, Bloomfield, MO 63825 (Phone: 573-568-4654).`,
-    courtInfo: `Hearings occur at the Stoddard County Justice Center (303 S Sisson St, Bloomfield) in the 35th Judicial Circuit Court.`,
-    localBondProcess: `Call (573) 854-9264 to dispatch a licensed bondsman to the Bloomfield jail 24/7.`,
+    overview: `Bloomfield is the county seat of Stoddard County, Missouri, located along Missouri Route 25. Jody Story Bail Bonds LLC offers 24/7 bail bond assistance for the Stoddard County Jail in Bloomfield.`,
+    policeInfo: `Inmates are booked and held at the Stoddard County Jail, 207 S Sisson St, Bloomfield, MO 63825 (phone: (573) 568-4654).`,
+    courtInfo: `Hearings occur at the Stoddard County Justice Center (303 S Sisson St, Bloomfield, MO 63825) in the 35th Judicial Circuit Court. Verify public dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 for bail bond assistance for the Bloomfield jail. Release timing depends on facility staffing and processing.`,
     faqs: [
       {
-        question: "Where is the Stoddard County Jail located?",
-        answer: "The jail is at 207 S Sisson St, Bloomfield, MO 63825."
+        question: 'Where is the Stoddard County Jail located?',
+        answer: 'The Stoddard County Jail is located at 207 S Sisson St, Bloomfield, MO 63825 (phone: (573) 568-4654).'
+      },
+      {
+        question: 'How much does a bail bond cost in Bloomfield, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   dexter: {
-    overview: `Dexter is the largest city in Stoddard County, Missouri, located along U.S. Highway 60 and Missouri Route 25. Jody Story Bail Bonds provides rapid 24/7 bail services for Dexter arrests.`,
-    policeInfo: `Arrestees from Dexter PD (305 Cooper St, Dexter, MO 63841) are transported to the Stoddard County Jail in Bloomfield for holding.`,
-    courtInfo: `Dexter Municipal Court handles city charges; state charges go to the 35th Judicial Circuit Court in Bloomfield.`,
-    localBondProcess: `Call (573) 854-9264 for immediate bail release in Dexter, MO.`,
+    overview: `Dexter is the largest city in Stoddard County, Missouri, located along U.S. Highway 60 and Missouri Route 25. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for Dexter arrests.`,
+    policeInfo: `Arrestees from Dexter PD (305 Cooper St, Dexter, MO 63841) are typically transported to the Stoddard County Jail at 207 S Sisson St, Bloomfield, MO 63825 (phone: (573) 568-4654).`,
+    courtInfo: `Dexter Municipal Court handles city ordinance charges; state charges go to the 35th Judicial Circuit Court in Bloomfield. Verify dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 for bail bond assistance in Dexter, MO. Release timing varies by facility staffing and processing.`,
     faqs: [
       {
-        question: "Where are people arrested in Dexter held?",
-        answer: "They are transferred to the Stoddard County Jail at 207 S Sisson St, Bloomfield, MO."
+        question: 'Where are people arrested in Dexter held?',
+        answer: 'They are typically transferred to the Stoddard County Jail at 207 S Sisson St, Bloomfield, MO 63825 (phone: (573) 568-4654).'
+      },
+      {
+        question: 'How much does a bail bond cost in Dexter, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   kennett: {
-    overview: `Kennett is the county seat of Dunklin County, Missouri, in the Bootheel region along U.S. Route 412. Jody Story Bail Bonds provides fast 24/7 bail release in Kennett.`,
-    policeInfo: `Inmates are held at the Dunklin County Justice Center, 1175 County Road 521, Kennett, MO 63857 (Phone: 573-888-4010).`,
-    courtInfo: `Cases are heard at the Dunklin County Courthouse (100 Diver St, Kennett) in the 35th Judicial Circuit Court.`,
-    localBondProcess: `Call (573) 854-9264 to post bail at the Dunklin County Justice Center in Kennett 24/7.`,
+    overview: `Kennett is the county seat of Dunklin County, Missouri, in the Bootheel region along U.S. Route 412. Jody Story Bail Bonds LLC provides 24/7 bail bond assistance for arrests held in Kennett.`,
+    policeInfo: `Inmates are held at the Dunklin County Justice Center, 1175 County Road 521, Kennett, MO 63857 (phone: (573) 888-4010).`,
+    courtInfo: `Cases are heard at the Dunklin County Courthouse (100 Diver St, Kennett, MO 63857) in the 35th Judicial Circuit Court. Check public dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 to begin bail bond paperwork for the Dunklin County Justice Center in Kennett. Release timing depends on facility staffing and processing.`,
     faqs: [
       {
-        question: "Where is the Dunklin County Justice Center in Kennett?",
-        answer: "It is located at 1175 County Road 521, Kennett, MO 63857."
+        question: 'Where is the Dunklin County Justice Center in Kennett?',
+        answer: 'The Dunklin County Justice Center is located at 1175 County Road 521, Kennett, MO 63857 (phone: (573) 888-4010).'
+      },
+      {
+        question: 'How much does a bail bond cost in Kennett, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   },
 
   malden: {
-    overview: `Malden is a major community in northern Dunklin County, Missouri, along Missouri Route 25. Jody Story Bail Bonds offers 24/7 bail bond assistance in Malden.`,
-    policeInfo: `Arrestees from Malden PD (201 S Madison St, Malden, MO 63863) are held at the Dunklin County Justice Center in Kennett.`,
-    courtInfo: `Malden Municipal Court hears city violations; state charges proceed to the 35th Circuit Court in Kennett.`,
-    localBondProcess: `Call (573) 854-9264 for fast 24/7 bail service for Malden arrests.`,
+    overview: `Malden is a major community in northern Dunklin County, Missouri, along Missouri Route 25. Jody Story Bail Bonds LLC offers 24/7 bail bond assistance for Malden arrests.`,
+    policeInfo: `Arrestees from Malden PD (201 S Madison St, Malden, MO 63863) are typically held at the Dunklin County Justice Center, 1175 County Road 521, Kennett, MO 63857 (phone: (573) 888-4010).`,
+    courtInfo: `Malden Municipal Court hears city violations; state charges proceed to the 35th Judicial Circuit Court in Kennett. Check public dockets on Missouri Case.net (https://www.courts.mo.gov/).`,
+    localBondProcess: `Call (573) 854-9264 anytime 24/7 for bail bond assistance for Malden arrests. Release timing varies by facility staffing and processing.`,
     faqs: [
       {
-        question: "Where are Malden arrestees taken?",
-        answer: "They are processed and held at the Dunklin County Justice Center in Kennett, MO."
+        question: 'Where are Malden arrestees taken?',
+        answer: 'They are typically processed and held at the Dunklin County Justice Center, 1175 County Road 521, Kennett, MO 63857 (phone: (573) 888-4010).'
+      },
+      {
+        question: 'How much does a bail bond cost in Malden, MO?',
+        answer: RATE_FAQ_SHORT
       }
     ]
   }

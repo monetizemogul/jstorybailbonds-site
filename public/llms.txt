@@ -8,26 +8,31 @@
 - **Service Base:** Potosi, MO (Service-Area Business; no confirmed public walk-in street address published)
 - **Website:** https://www.jstorybailbonds.com/
 - **Hours:** Open 24 hours a day, 7 days a week, 365 days a year
-- **Pricing:** Standard 10% Missouri bail bond premium (generally non-refundable once posted); payment plan options available for qualifying co-signers
-- **Licensing Verification:** Verify current Missouri bail bond licensing via the Missouri Department of Commerce and Insurance (DCI) at https://insurance.mo.gov/
+- **Pricing Accuracy:** A 10% rate is commonly used in Missouri commercial bail bond practice, though Missouri statute does NOT mandate a fixed 10% commercial fee or maximum cap. Under RSMo § 324.2166 (formerly § 374.775), bonds of $1,000 or less may carry a $50 minimum premium with no added service or investigation fees. Commercial bond premiums (generally non-refundable) are distinct from court-administered 10% cash deposit bonds (Rule 33 / RSMo § 544.455). Payment plans are reviewed case by case and are not guaranteed.
 - **Release Timing:** Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.
 
+## Official Missouri Government References
+- [Missouri Courts & Case.net](https://www.courts.mo.gov/)
+- [Missouri Department of Commerce and Insurance (DCI)](https://insurance.mo.gov/)
+- [Missouri Revised Statutes](https://revisor.mo.gov/main/Home.aspx)
+- [RSMo § 324.2166 (Bonds of $1,000 or Less)](https://revisor.mo.gov/main/OneSection.aspx?section=324.2166)
+
 ## Primary County Service Areas
-- [Washington County Bail Bonds](https://www.jstorybailbonds.com/service-area/washington): Serving Washington County Jail & Sheriff in Potosi, MO (Circuit 24)
-- [St. Francois County Bail Bonds](https://www.jstorybailbonds.com/service-area/st-francois): Serving St. Francois County Detention Center in Farmington, Park Hills, Bonne Terre (Circuit 24)
-- [Ste. Genevieve County Bail Bonds](https://www.jstorybailbonds.com/service-area/ste-genevieve): Serving Ste. Genevieve County Detention Center & historic Ste. Genevieve (Circuit 24)
-- [Madison County Bail Bonds](https://www.jstorybailbonds.com/service-area/madison): Serving Madison County Jail & Sheriff in Fredericktown, MO (Circuit 24)
-- [Franklin County Bail Bonds](https://www.jstorybailbonds.com/service-area/franklin): Serving Franklin County Adult Detention Center in Union & Washington, MO (Circuit 20)
-- [Iron County Bail Bonds](https://www.jstorybailbonds.com/service-area/iron): Serving Iron County Jail in Ironton & Arcadia Valley (Circuit 42)
-- [Dent County Bail Bonds](https://www.jstorybailbonds.com/service-area/dent): Serving Dent County Jail & Sheriff in Salem, MO (Circuit 42)
-- [Wayne County Bail Bonds](https://www.jstorybailbonds.com/service-area/wayne): Serving Wayne County Jail in Greenville & Piedmont (Circuit 42)
-- [Reynolds County Bail Bonds](https://www.jstorybailbonds.com/service-area/reynolds): Serving Reynolds County Jail in Centerville & Ellington (Circuit 42)
-- [Stoddard County Bail Bonds](https://www.jstorybailbonds.com/service-area/stoddard): Serving Stoddard County Jail in Bloomfield & Dexter (Circuit 35)
-- [Dunklin County Bail Bonds](https://www.jstorybailbonds.com/service-area/dunklin): Serving Dunklin County Justice Center in Kennett & Malden (Circuit 35)
+- [Washington County Bail Bonds](https://www.jstorybailbonds.com/service-area/washington): Washington County Jail, 116 W High St, Potosi, MO 63664 | (573) 438-5478 (Circuit 24)
+- [St. Francois County Bail Bonds](https://www.jstorybailbonds.com/service-area/st-francois): St. Francois County Detention Center, 1550 Doubet Rd, Farmington, MO 63640 | (573) 756-3252 (Circuit 24)
+- [Ste. Genevieve County Bail Bonds](https://www.jstorybailbonds.com/service-area/ste-genevieve): Ste. Genevieve County Detention Center, 119 N 3rd St, Ste. Genevieve, MO 63670 | (573) 883-5820 (Circuit 24)
+- [Madison County Bail Bonds](https://www.jstorybailbonds.com/service-area/madison): Madison County Jail, 124 S Market St, Fredericktown, MO 63645 | (573) 783-2288 (Circuit 24)
+- [Franklin County Bail Bonds](https://www.jstorybailbonds.com/service-area/franklin): Franklin County Adult Detention Center, 1 Bruns Ln, Union, MO 63084 | (636) 583-2560 (Circuit 20)
+- [Iron County Bail Bonds](https://www.jstorybailbonds.com/service-area/iron): Iron County Jail, 220 South Shepherd St, Ironton, MO 63650 | Jail (573) 546-7321 (Circuit 42)
+- [Dent County Bail Bonds](https://www.jstorybailbonds.com/service-area/dent): Dent County Jail, 112 E 5th St, Salem, MO 65560 | (573) 729-3241 (Circuit 42)
+- [Wayne County Bail Bonds](https://www.jstorybailbonds.com/service-area/wayne): Wayne County Jail, 125 Maple St, Greenville, MO 63944 | (573) 224-3219 (Circuit 42)
+- [Reynolds County Bail Bonds](https://www.jstorybailbonds.com/service-area/reynolds): Reynolds County Jail, 2319 Green St, Centerville, MO 63633 | (573) 648-2491 (Circuit 42)
+- [Stoddard County Bail Bonds](https://www.jstorybailbonds.com/service-area/stoddard): Stoddard County Jail, 207 S Sisson St, Bloomfield, MO 63825 | (573) 568-4654 (Circuit 35)
+- [Dunklin County Bail Bonds](https://www.jstorybailbonds.com/service-area/dunklin): Dunklin County Justice Center, 1175 County Road 521, Kennett, MO 63857 | (573) 888-4010 (Circuit 35)
 
 ## Featured City Release Centers
-- [Bonne Terre MO Bail Bonds](https://www.jstorybailbonds.com/bonne-terre-mo-bail-bonds--24/7-jail-release-services): 24/7 fast jail release in Bonne Terre, MO
-- [Ironton MO Bail Bonds](https://www.jstorybailbonds.com/ironton-bail-bonds-247-jail-release): Fast jail release in Ironton, MO
+- [Bonne Terre MO Bail Bonds](https://www.jstorybailbonds.com/bonne-terre-mo-bail-bonds--24/7-jail-release-services)
+- [Ironton MO Bail Bonds](https://www.jstorybailbonds.com/ironton-bail-bonds-247-jail-release)
 - [Potosi MO Bail Bonds](https://www.jstorybailbonds.com/service-area/city/potosi)
 - [Farmington MO Bail Bonds](https://www.jstorybailbonds.com/service-area/city/farmington)
 - [Park Hills MO Bail Bonds](https://www.jstorybailbonds.com/service-area/city/park-hills)
@@ -43,13 +48,5 @@
 - [Kennett MO Bail Bonds](https://www.jstorybailbonds.com/service-area/city/kennett)
 - [Malden MO Bail Bonds](https://www.jstorybailbonds.com/service-area/city/malden)
 
-## Core Capabilities & Bond Types Handled
-- **Felony Bail Bonds:** Aggravated charges, property crimes, serious offenses
-- **Misdemeanor Bail Bonds:** Minor offenses, municipal violations
-- **DUI / DWI Bail Bonds:** Driving under the influence, BAC violations
-- **Failure to Appear (FTA) & Bench Warrants:** Fast warrant clearance and quash assistance
-- **Domestic & Probation Violations:** Fast processing through local circuit courts
-- **Payment Plan Options:** Flexible arrangements discussed with qualifying co-signers prior to signing
-
 ## Full Details
-For complete procedural documentation, detention center addresses, and county-by-county guides, see [/llms-full.txt](https://www.jstorybailbonds.com/llms-full.txt).
+For complete procedural documentation, verified detention center addresses/phones, and county-by-county guides, see [/llms-full.txt](https://www.jstorybailbonds.com/llms-full.txt).

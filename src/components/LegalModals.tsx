@@ -30,10 +30,12 @@ const LEGAL_CONTENT = {
     icon: <FileText className="w-8 h-8 text-brand-accent" />,
     content: `
       Engaging ${BUSINESS.legalName} is subject to a written bail bond agreement and the following general terms:
-      - Bail bond premiums in Missouri are typically 10% of the total bail amount set by the court.
+      - ${BUSINESS.pricingPolicy.typicalRateNote}
+      - ${BUSINESS.pricingPolicy.smallBondStatuteNote}
+      - ${BUSINESS.pricingPolicy.paymentPlanNote}
       - Collateral requirements, if any, are evaluated on a case-by-case basis before signing.
       - The indemnitor (co-signer) is responsible for helping ensure the defendant appears at all scheduled court dates.
-      - Premiums are generally non-refundable once the bond is posted and the defendant is released.
+      - Commercial bail bond premiums are generally non-refundable once the bond is posted and the defendant is released.
       - ${BUSINESS.releaseTimelineNote}
     `
   },
@@ -56,11 +58,13 @@ const LEGAL_CONTENT = {
     title: 'Judicial Resources',
     icon: <Landmark className="w-8 h-8 text-brand-accent" />,
     content: `
-      Public judicial and detention resources for Missouri residents:
-      - Missouri Case.net: Public court case lookup by name or case number.
-      - Washington County Jail: 116 W High St, Potosi, MO 63664.
-      - St. Francois County Detention Center: 1550 Doubet Rd, Farmington, MO 63640.
-      - Iron County Jail: 220 S Main St, Ironton, MO 63650.
+      Public judicial, regulatory, and detention resources for Missouri residents:
+      - Missouri Courts & Case.net: https://www.courts.mo.gov/
+      - Missouri Department of Commerce and Insurance (DCI): https://insurance.mo.gov/
+      - Missouri Revised Statutes (RSMo § 324.2166): https://revisor.mo.gov/main/OneSection.aspx?section=324.2166
+      - Washington County Jail: 116 W High St, Potosi, MO 63664 | (573) 438-5478
+      - St. Francois County Detention Center: 1550 Doubet Rd, Farmington, MO 63640 | (573) 756-3252
+      - Iron County Jail: 220 South Shepherd St, Ironton, MO 63650 | (573) 546-7321
 
       Note: ${BUSINESS.legalDisclaimer}
     `

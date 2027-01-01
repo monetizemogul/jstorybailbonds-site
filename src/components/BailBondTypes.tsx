@@ -39,7 +39,7 @@ export default function BailBondTypes({ locationName }: BailBondTypesProps) {
     {
       title: "Cash & Surety Combinations",
       icon: Key,
-      description: `Flexible 10% premium surety bonds, split cash bonds, and property collateral options customized to your family's financial situation.`
+      description: `Commercial surety bonds and collateral options reviewed on a case-by-case basis before signing.`
     },
     {
       title: "24/7 Emergency Jail Release",
@@ -81,7 +81,7 @@ export default function BailBondTypes({ locationName }: BailBondTypesProps) {
               </div>
               <div className="mt-4 pt-3 border-t border-brand-border/40 flex items-center justify-between">
                 <span className="text-[9px] uppercase tracking-widest text-brand-primary font-black">24/7 Available</span>
-                <span className="text-[9px] text-brand-text-dim font-mono">10% Statutory Rate</span>
+                <span className="text-[9px] text-brand-text-dim font-mono">Quote Before Signing</span>
               </div>
             </div>
           );

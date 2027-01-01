@@ -23,8 +23,8 @@ export default function BailProcessSteps({ locationName, jailName }: BailProcess
     {
       number: "03",
       icon: FileSignature,
-      title: "Flexible 10% Financing",
-      detail: `We execute the state-compliant 10% premium agreement. We offer low down payments and customizable installment plans tailored to your budget.`
+      title: "Agreement & Fee Terms",
+      detail: `We review the written bail bond agreement, applicable premium (commonly 10% in Missouri practice; confirm exact quote by phone), and any qualifying payment plan options before signing.`
     },
     {
       number: "04",

@@ -50,7 +50,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <p className="text-brand-primary text-xs uppercase font-black tracking-widest mb-2">PAYMENT PLANS</p>
-                  <p className="text-[10px] uppercase tracking-wide text-brand-muted leading-relaxed font-bold">Flexible financing options to ensure your loved ones come home.</p>
+                  <p className="text-[10px] uppercase tracking-wide text-brand-muted leading-relaxed font-bold">Case-by-case payment plan options for qualifying co-signers (not guaranteed).</p>
                 </div>
               </div>
           </div>
@@ -60,7 +60,7 @@ export default function Hero() {
               <div className="w-full max-w-md">
                 <img 
                   src={heroImage} 
-                  alt="Jody Story Bail Bonds" 
+                  alt="Jody Story Bail Bonds LLC — 24/7 Missouri bail bond services" 
                   className="w-full h-auto shadow-2xl rounded-sm border border-brand-primary/20"
                   width={400}
                   height={267}

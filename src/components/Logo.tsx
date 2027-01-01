@@ -45,7 +45,7 @@ export default function Logo({ className = "w-12 h-12", size = 48, priority = fa
     >
       <img 
         src={LOGO_SOURCES[sourceIndex]} 
-        alt="Jody Story Bail Bonds Official Logo" 
+        alt="Jody Story Bail Bonds LLC logo" 
         className={`${className} object-contain hover:scale-105 transition-all duration-300 rounded-sm drop-shadow-[0_0_8px_rgba(0,210,255,0.2)]`}
         style={{ width: size, height: size, minWidth: size, minHeight: size }}
         decoding="async"

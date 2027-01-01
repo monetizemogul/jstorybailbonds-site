@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { HOME_FAQS } from '../config/business';
+import { HOME_FAQS, BUSINESS } from '../config/business';
 
 export default function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
@@ -53,15 +53,17 @@ export default function FAQ() {
         <div className="mt-16 pt-12 border-t border-brand-border/40 text-center">
           <p className="text-xs uppercase tracking-widest font-bold text-brand-accent mb-4">Official Judicial Resources</p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs text-brand-text-dim">
-            <a href="https://www.courts.mo.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary underline transition-colors">
-              Missouri Case.net (Official Court Case Lookup)
-            </a>
-            <a href="https://dci.mo.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary underline transition-colors">
-              Missouri Department of Commerce & Insurance
-            </a>
-            <a href="https://revisor.mo.gov/main/Home.aspx" target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary underline transition-colors">
-              Missouri Revised Statutes (Bail Regulations)
-            </a>
+            {BUSINESS.authoritativeLinks.map(link => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-primary underline transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
         </div>
       </div>

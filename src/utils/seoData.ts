@@ -50,6 +50,21 @@ function formatParagraphs(text?: string): string {
     .join('\n        ');
 }
 
+function renderAuthoritativeLinks(): string {
+  return `
+      <section>
+        <h2>Official Missouri Judicial &amp; Regulatory Resources</h2>
+        <ul>
+          ${BUSINESS.authoritativeLinks
+            .map(
+              l =>
+                `<li><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.name)}</a></li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </section>`;
+}
+
 function renderContactSection(): string {
   // Represented as a service-area business based in Potosi, MO until the owner
   // confirms whether a private client-facing street address should be published.
@@ -216,19 +231,19 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
   const faqs: FaqItem[] = details.extendedContent?.faqs || [
     {
       question: `How do I secure a bail bond in ${county.name}, MO?`,
-      answer: `To secure an immediate bail bond, contact Jody Story Bail Bonds 24/7 at ${PHONE_NUMBER}. Our experienced bondsmen coordinate directly with the court clerk and duty deputies. You will typically need to pay a standard 10% premium or establish certified collateral to initiate the release procedure. We deal with everything immediately so you can focus on your family.`
+      answer: `Call ${BUSINESS.legalName} 24/7 at ${PHONE_NUMBER}. We verify booking status and bail amount with the holding facility, review written agreement terms with the co-signer, and submit bond paperwork once complete. ${BUSINESS.pricingPolicy.typicalRateNote}`
     },
     {
       question: `Where is the main detention center of ${county.name} located?`,
-      answer: `Individuals arrested in ${county.name} are held at the ${details.jailName}, located at ${details.jailAddress}. Jody Story coordinates directly with the ${details.sheriffOffice} to process paperwork and secure release promptly.`
+      answer: `Individuals arrested in ${county.name} are typically held at the ${details.jailName}, located at ${details.jailAddress}.`
     },
     {
       question: `How long does the bail release process take at ${details.jailName}?`,
-      answer: `${BUSINESS.releaseTimelineNote} Release processing at the ${details.jailName} in ${details.countySeat} depends entirely on facility staff and court schedules.`
+      answer: `${BUSINESS.releaseTimelineNote} Release processing at the ${details.jailName} in ${details.countySeat} depends on facility staffing and court schedules.`
     },
     {
-      question: `Does Jody Story accept flexible payment plans in ${county.name}?`,
-      answer: `Yes, we understand that sudden arrests are stressful and unexpected. We offer payment plan options for qualifying co-signers in ${county.name}. Terms are reviewed before signing.`
+      question: `How much does a bail bond cost in ${county.name}, and are payment plans available?`,
+      answer: `${BUSINESS.pricingPolicy.typicalRateNote} ${BUSINESS.pricingPolicy.smallBondStatuteNote} ${BUSINESS.pricingPolicy.paymentPlanNote}`
     },
     {
       question: `What types of bail bonds does Jody Story handle in ${county.name}?`,
@@ -348,10 +363,10 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
         ${details.extendedContent?.localBondProcess
           ? formatParagraphs(details.extendedContent.localBondProcess)
           : `<ol>
-          <li>Call Jody Story Bail Bonds 24/7 at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</li>
+          <li>Call Jody Story Bail Bonds LLC 24/7 at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</li>
           <li>We confirm inmate booking details, charges, and bail amount with ${escapeHtml(details.jailName)}.</li>
-          <li>We arrange a flexible 10% premium payment plan tailored to your budget.</li>
-          <li>Our licensed bondsman delivers official surety documents to the jail for fast release.</li>
+          <li>We review the written commercial fee, collateral (if any), and case-by-case payment plan terms prior to signing.</li>
+          <li>Once complete, bond paperwork is submitted to the jail; release timing depends on facility staffing and processing.</li>
         </ol>`}
       </section>
       <section>
@@ -369,6 +384,7 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
           ${renderCountyLinks(county.id)}
         </ul>
       </section>
+      ${renderAuthoritativeLinks()}
       ${renderContactSection()}
     </main>`;
 
@@ -411,12 +427,12 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
   const faqs: FaqItem[] = cityExtended?.faqs || countyDetails?.extendedContent?.faqs || [
     {
       question: `How do I secure a bail bond in ${city.name}, MO?`,
-      answer: `To secure an immediate bail bond, contact Jody Story Bail Bonds 24/7 at ${PHONE_NUMBER}. Our experienced bondsmen coordinate directly with the court clerk and duty deputies. You will typically need to pay a standard 10% premium or establish certified collateral to initiate the release procedure.`
+      answer: `Call ${BUSINESS.legalName} 24/7 at ${PHONE_NUMBER}. We verify booking details and bail amount, review written agreement terms prior to signing, and submit bond paperwork once complete. ${BUSINESS.pricingPolicy.typicalRateNote}`
     },
     {
       question: `Where will someone arrested in ${city.name} be taken?`,
       answer: countyDetails
-        ? `Individuals arrested in ${city.name} are processed and held at the ${countyDetails.jailName}, located at ${countyDetails.jailAddress}.`
+        ? `Individuals arrested in ${city.name} are typically processed and held at the ${countyDetails.jailName}, located at ${countyDetails.jailAddress}.`
         : `Most individuals arrested within ${city.name} are processed and held at the county detention center near the local courthouse.`
     },
     {
@@ -426,8 +442,8 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
         : BUSINESS.releaseTimelineNote
     },
     {
-      question: `Does Jody Story offer payment plans in ${city.name}?`,
-      answer: `Yes, we offer payment plan options for qualifying co-signers in ${city.name}. All terms are explained before signing.`
+      question: `How much does a bail bond cost in ${city.name}, and are payment plans available?`,
+      answer: `${BUSINESS.pricingPolicy.typicalRateNote} ${BUSINESS.pricingPolicy.smallBondStatuteNote} ${BUSINESS.pricingPolicy.paymentPlanNote}`
     }
   ];
 
@@ -564,6 +580,7 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
         </ul>
         <p><a href="/service-area/${escapeHtml(city.countyId)}">${escapeHtml(city.countyName)} Bail Bonds</a> | <a href="/">All ${BUSINESS.primaryCountiesCount} Primary Missouri Counties</a></p>
       </section>
+      ${renderAuthoritativeLinks()}
       ${renderContactSection()}
     </main>`;
 
@@ -601,13 +618,15 @@ export function getSeoForHome(): SeoMetadata {
     buildPrimaryBusinessNode(true),
     buildWebSiteNode(),
     {
-      "@type": "WebPage",
+      "@type": ["WebPage", "AboutPage", "ContactPage"],
       "@id": `${SITE_URL}/#webpage`,
       "url": canonicalUrl,
       "name": title,
       "description": description,
       "isPartOf": { "@id": BUSINESS.schemaIds.website },
       "about": { "@id": BUSINESS.schemaIds.business },
+      "mainEntity": { "@id": BUSINESS.schemaIds.business },
+      "significantLink": BUSINESS.authoritativeLinks.map(l => l.url),
       "breadcrumb": { "@id": `${SITE_URL}/#breadcrumb` }
     },
     {
@@ -657,7 +676,7 @@ export function getSeoForHome(): SeoMetadata {
         <ol>
           <li><strong>Call 24/7 Dispatch:</strong> Contact Jody Story at <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</li>
           <li><strong>Verify Charges &amp; Bond:</strong> Have the defendant's full legal name, date of birth, jail facility, and charges or bail amount if known.</li>
-          <li><strong>Payment Arrangements:</strong> Standard 10% non-refundable bail bond premium, with flexible payment plans available.</li>
+          <li><strong>Written Fee &amp; Terms:</strong> ${escapeHtml(BUSINESS.pricingPolicy.typicalRateNote)} ${escapeHtml(BUSINESS.pricingPolicy.paymentPlanNote)}</li>
           <li><strong>Post Bond &amp; Release:</strong> Once paperwork is complete and the bond is posted, ${escapeHtml(BUSINESS.releaseTimelineNote)}</li>
         </ol>
       </section>
@@ -677,6 +696,7 @@ export function getSeoForHome(): SeoMetadata {
         <h2>Common Inquiries</h2>
         ${HOME_FAQS.map(f => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('\n        ')}
       </section>
+      ${renderAuthoritativeLinks()}
       ${renderContactSection()}
     </main>`;
 

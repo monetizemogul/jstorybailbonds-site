@@ -151,7 +151,7 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
               className="bg-brand-surface border border-brand-border p-8 sm:p-10 backdrop-blur-md relative rounded-sm shadow-xl"
             >
               <div className="absolute top-0 right-0 p-3 bg-gradient-purple text-white text-[8px] font-black tracking-widest uppercase">
-                {city.circuit} Certified Bondsman
+                {city.circuit} · 24/7 Bail Bonds
               </div>
               <div className="space-y-6">
                 <div className="flex items-start gap-4 sm:gap-6">
@@ -159,8 +159,8 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
                     <Clock className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">24/7 Fast Jail Release</h3>
-                    <p className="text-xs text-brand-text-dim leading-relaxed">On-call dispatchers and mobile bondsmen stationed near {city.name} ready for immediate response.</p>
+                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">24/7 Bail Bond Assistance</h3>
+                    <p className="text-xs text-brand-text-dim leading-relaxed">Phone dispatch answered 24 hours a day to coordinate bail bond paperwork for arrests in {city.name}.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 sm:gap-6">
@@ -343,9 +343,8 @@ export default function CityPage({ forceCityId }: { forceCityId?: string }) {
                         fast releases for both municipal citations and felony warrants.
                       </p>
                       <p>
-                        Our experienced agents understand the specific bail schedules and release procedures in {city.name}. 
-                        We work closely with local law enforcement to ensure your loved one is processed and released 
-                        without unnecessary delays. You can look up active court calendars and case records directly via the official <a href="https://www.courts.mo.gov/" target="_blank" rel="noopener noreferrer" className="text-brand-accent underline hover:text-white transition-colors">Missouri Courts Portal</a>.
+                        Our agents follow the booking and bond submission procedures required in {city.name} and {city.countyName}.
+                        You can look up active court calendars and case records directly via the official <a href="https://www.courts.mo.gov/" target="_blank" rel="noopener noreferrer" className="text-brand-accent underline hover:text-white transition-colors">Missouri Courts &amp; Case.net Portal</a>, and verify bail bond agent licensing via the <a href="https://insurance.mo.gov/" target="_blank" rel="noopener noreferrer" className="text-brand-accent underline hover:text-white transition-colors">Missouri Department of Commerce and Insurance</a>.
                       </p>
                     </>
                   )}

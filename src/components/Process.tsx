@@ -14,8 +14,8 @@ const steps = [
     icon: FileText,
   },
   {
-    title: "Premium & Payment Plans",
-    description: "Pay the 10% premium. We offer various payment plans and methods for your convenience.",
+    title: "Written Fee Agreement",
+    description: "We confirm the exact bond fee (commonly 10% in Missouri practice; not a legal cap) and any qualifying payment options before signing.",
     icon: Lock,
   },
   {
@@ -114,7 +114,7 @@ export default function Process() {
                   </div>
                   <div>
                     <span className="block text-[7px] uppercase font-mono tracking-wider text-[#E0E4EC]/45">Judicial Circuits Covered</span>
-                    <span className="block text-[10px] font-bold text-[#00D2FF] tracking-wide font-sans mt-0.5">Circuits 20, 24, 35 &amp; 42 • Typical 10% Premium</span>
+                    <span className="block text-[10px] font-bold text-[#00D2FF] tracking-wide font-sans mt-0.5">Circuits 20, 24, 35 &amp; 42 • Confirm Quote by Phone</span>
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -225,7 +225,7 @@ export default function Process() {
               </div>
               <div className="flex items-center gap-4 text-xs font-bold text-white uppercase tracking-widest">
                 <div className="w-2 h-2 bg-brand-accent" />
-                Transparent 10% Standard Premium Terms
+                Written Fee Terms Before Signing
               </div>
             </div>
           </div>

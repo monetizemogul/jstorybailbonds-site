@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { Calculator as CalcIcon, Phone, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Calculator as CalcIcon, Phone, CheckCircle2 } from 'lucide-react';
+import { BUSINESS } from '../config/business';
 
 interface LocalBailCalculatorProps {
   locationName: string;
@@ -41,12 +42,12 @@ export default function LocalBailCalculator({ locationName }: LocalBailCalculato
               {locationName} Bail Cost Calculator
             </h3>
             <p className="text-[10px] text-brand-accent uppercase tracking-widest font-black">
-              Official Missouri 10% Statutory Rate
+              Illustrative 10% Example Estimate
             </p>
           </div>
         </div>
         <span className="hidden sm:inline-block text-[9px] bg-brand-accent/10 border border-brand-accent/30 text-brand-accent px-2.5 py-1 font-black uppercase tracking-wider rounded-sm">
-          0% Interest Terms
+          Call to Confirm Terms
         </span>
       </div>
 
@@ -101,39 +102,43 @@ export default function LocalBailCalculator({ locationName }: LocalBailCalculato
           </div>
 
           <div className="p-4 bg-brand-primary/10 border border-brand-primary/30 rounded-sm">
-            <p className="text-[10px] text-brand-primary uppercase tracking-wider font-bold">10% Standard Premium</p>
+            <p className="text-[10px] text-brand-primary uppercase tracking-wider font-bold">Sample 10% Fee</p>
             <p className="text-2xl font-mono text-brand-accent font-black mt-1">
               ${calculation.standardPremium.toLocaleString()}
             </p>
-            <p className="text-[9px] text-brand-text-dim mt-1">Missouri Legal Maximum</p>
+            <p className="text-[9px] text-brand-text-dim mt-1">Estimate only; not a legal cap</p>
           </div>
 
           <div className="p-4 bg-brand-bg/60 border border-brand-border/60 rounded-sm">
-            <p className="text-[10px] text-brand-text-dim uppercase tracking-wider font-bold">Estimated Down Payment</p>
-            <p className="text-xl font-mono text-[#00D2FF] font-bold mt-1">
-              From ${calculation.minDownPayment.toLocaleString()}
+            <p className="text-[10px] text-brand-text-dim uppercase tracking-wider font-bold">Payment Plans</p>
+            <p className="text-base font-mono text-[#00D2FF] font-bold mt-2">
+              Case-by-Case
             </p>
-            <p className="text-[9px] text-brand-text-dim mt-1">Flexible Payment Plans</p>
+            <p className="text-[9px] text-brand-text-dim mt-1">Disclosed before signing</p>
           </div>
         </div>
+
+        <p className="text-[11px] text-brand-text-dim font-light leading-relaxed">
+          {BUSINESS.pricingPolicy.smallBondStatuteNote} Actual commercial fees, down payments, and collateral requirements are confirmed in writing before signing.
+        </p>
 
         <div className="p-4 bg-brand-surface/40 border border-brand-border/40 rounded-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 text-white text-xs font-bold">
               <CheckCircle2 className="w-4 h-4 text-brand-accent" />
-              <span>Need help with bail for someone in {locationName}?</span>
+              <span>Need bail bond information in {locationName}?</span>
             </div>
             <p className="text-[11px] text-brand-text-dim font-light">
-              We work with cosigners on down payments, collateral, and payment installments.
+              Call 24/7 to confirm exact bond amount, fee quote, and whether payment plan options apply.
             </p>
           </div>
 
           <a
-            href="tel:5738549264"
+            href={BUSINESS.phone.href}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-accent text-black font-black uppercase tracking-widest text-[11px] hover:bg-white transition-all shadow-[0_0_20px_rgba(255,184,0,0.3)] rounded-sm shrink-0"
           >
             <Phone className="w-3.5 h-3.5" />
-            Lock In Rate: (573) 854-9264
+            Call 24/7: {BUSINESS.phone.display}
           </a>
         </div>
       </div>

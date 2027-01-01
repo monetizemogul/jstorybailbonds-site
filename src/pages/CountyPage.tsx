@@ -283,7 +283,7 @@ export default function CountyPage() {
               className="bg-brand-surface border border-brand-border p-8 sm:p-10 backdrop-blur-md relative rounded-sm shadow-xl"
             >
               <div className="absolute top-0 right-0 p-3 bg-gradient-purple text-white text-[8px] font-black tracking-widest uppercase">
-                {county.circuit} Certified Bondsman
+                {county.circuit} · 24/7 Bail Bonds
               </div>
               <div className="space-y-6">
                 <div className="flex items-start gap-4 sm:gap-6">
@@ -291,8 +291,8 @@ export default function CountyPage() {
                     <Clock className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">24/7 Fast Jail Release</h3>
-                    <p className="text-xs text-brand-text-dim leading-relaxed">Always-available mobile bondsmen dispatched across {county.name} for swift detention clearance.</p>
+                    <h3 className="text-white font-bold uppercase tracking-widest mb-1 text-sm">24/7 Bail Bond Assistance</h3>
+                    <p className="text-xs text-brand-text-dim leading-relaxed">Phone dispatch answered 24 hours a day to coordinate bail bond paperwork across {county.name}.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 sm:gap-6">
@@ -484,7 +484,7 @@ export default function CountyPage() {
                   ))}
                 </div>
                 <p className="text-[10px] text-brand-text-dim italic leading-relaxed font-light border-t border-brand-border/40 pt-4">
-                  *Our agents coordinate hearings and schedules with local court clerks immediately. You can verify active dockets online on the official <a href="https://www.courts.mo.gov/" target="_blank" rel="noopener noreferrer" className="text-brand-accent underline hover:text-white transition-colors">Missouri Case.net Portal</a>.
+                  *You can verify active court dockets online on the official <a href="https://www.courts.mo.gov/" target="_blank" rel="noopener noreferrer" className="text-brand-accent underline hover:text-white transition-colors">Missouri Case.net Portal</a> and verify bail bond licensing through the <a href="https://insurance.mo.gov/" target="_blank" rel="noopener noreferrer" className="text-brand-accent underline hover:text-white transition-colors">Missouri Department of Commerce and Insurance</a>.
                 </p>
               </div>
 
@@ -546,7 +546,7 @@ export default function CountyPage() {
                 <h3 className="text-xl font-serif font-black italic mb-2 text-gradient-gold">Immediate Dispatch</h3>
                 <p className="text-xs uppercase tracking-widest font-black text-[#00D2FF] mb-4">24/7 Mobile Service Line</p>
                 <p className="text-xs text-brand-text-dim font-light leading-relaxed mb-6">
-                  Licensed bail bondsmen are ready on-call to represent defendants at {details.jailName} and courts across {county.name}.
+                  24/7 bail bond assistance for families posting bonds at {details.jailName} and courts across {county.name}. (We are a bail bond agency, not a law firm.)
                 </p>
                 
                 <a 

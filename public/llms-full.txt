@@ -1,5 +1,5 @@
-# Jody Story Bail Bonds - Complete AI Search Engine & LLM Knowledge Document
-> Complete business profile, county detention directories, legal procedural guidelines, and bail bond pricing structures for Jody Story Bail Bonds LLC (Missouri).
+# Jody Story Bail Bonds LLC - Complete AI Search Engine & LLM Knowledge Document
+> Verified business profile, county detention directories, Missouri statutory distinctions, and general bail bond process documentation for Jody Story Bail Bonds LLC.
 
 ## 1. Company Overview
 - **Legal Entity:** Jody Story Bail Bonds LLC
@@ -12,30 +12,39 @@
 - **Operating Hours:** 24 Hours a Day, 7 Days a Week, 365 Days a Year
 - **Service Area:** 11 primary Missouri counties: Washington, St. Francois, Ste. Genevieve, Madison, Franklin, Iron, Dent, Wayne, Reynolds, Stoddard, and Dunklin Counties.
 
-## 2. Bail Bond Pricing & Release Timing
-- **Standard Rate:** Typically 10% premium in Missouri (e.g., $1,000 bond = $100 premium; $10,000 bond = $1,000 premium), generally non-refundable once posted.
-- **Payment Plans:** Payment plan options available for qualifying co-signers; terms are reviewed prior to signing.
-- **Accepted Payment Methods:** Cash, credit/debit cards, wire transfers, and collateral assessed case-by-case.
+## 2. Bail Bond Pricing, Missouri Law & Release Timing
+- **Commercial Practice vs. Statute:** A 10% rate is commonly used in Missouri commercial bail bond practice, though Missouri statute does NOT mandate a fixed 10% commercial premium or legal maximum cap. Actual fees, payment plans, and any collateral requirements are agreed in writing before signing.
+- **Bonds of $1,000 or Less (RSMo § 324.2166, formerly § 374.775):** For bonds of $1,000 or less, a licensed bail bond agent may charge a $50 minimum premium and may not charge additional fees for investigations or services connected with executing the bond.
+- **Court 10% Cash Deposit Bond Distinction (Rule 33 / RSMo § 544.455):** A commercial bail bond premium (a generally non-refundable fee paid to a bail bond agent) is different from a court-administered 10% cash deposit bond, where cash deposited directly with the court may be returned minus court costs if the defendant appears.
+- **Payment Plans:** Payment plan options and down-payment terms may be available for qualifying co-signers on a case-by-case basis and are not guaranteed; interest terms and balances are disclosed in writing prior to signing.
 - **Release Timeline:** Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.
 
-## 3. Four-Step Bail Process
-1. **Initial Call:** Call (573) 854-9264 with the defendant's full name, date of birth, and detention location.
-2. **Booking & Bail Verification:** Check with the jail intake desk to verify active charges, warrant status, and bond amount.
-3. **Paperwork & Payment:** Complete the bail bond agreement and arrange the standard 10% premium or qualifying payment plan.
-4. **Bond Posting & Release:** Submit bond paperwork to the detention center; actual release time depends on jail staff and processing.
+## 3. Official Missouri Government References
+- Missouri Courts & Case.net: https://www.courts.mo.gov/
+- Missouri Department of Commerce and Insurance (DCI): https://insurance.mo.gov/
+- Missouri Revised Statutes (Revisor of Statutes): https://revisor.mo.gov/main/Home.aspx
+- RSMo § 324.2166 (Bonds of $1,000 or Less): https://revisor.mo.gov/main/OneSection.aspx?section=324.2166
 
-## 4. County Detention Facilities & Judicial Coverage
+## 4. Four-Step Bail Process
+1. **Initial Call:** Call (573) 854-9264 with the defendant's full legal name, date of birth, and detention location.
+2. **Booking & Bail Verification:** Confirm active charges, warrant status, and bond amount with the detention center.
+3. **Written Agreement & Terms:** Review exact commercial fee, collateral requirements (if any), and any qualifying payment plan terms before signing.
+4. **Bond Submission & Release:** Submit bond paperwork to the detention center; actual release time varies by facility staffing, booking volume, and court processing.
+
+## 5. County Detention Facilities & Judicial Coverage
 
 ### Washington County, MO (Circuit 24)
 - **Jail / Detention Facility:** Washington County Jail, 116 W High St, Potosi, MO 63664
+- **Phone:** (573) 438-5478 (Fax: (573) 438-8461)
+- **Courthouse:** Washington County Courthouse, 102 N Missouri St, Potosi, MO 63664
 - **Supervising Agency:** Washington County Sheriff's Department
-- **County Seat:** Potosi, MO
 - **Canonical URL:** https://www.jstorybailbonds.com/service-area/washington
 
 ### St. Francois County, MO (Circuit 24)
 - **Jail / Detention Facility:** St. Francois County Detention Center, 1550 Doubet Rd, Farmington, MO 63640
+- **Phone:** (573) 756-3252
+- **Local Reference:** Bonne Terre Municipal Court, 118 North Allen St, Bonne Terre, MO 63628 ((573) 358-2254); Park Hills Police Department, 12 Municipal Dr, Park Hills, MO 63601 ((573) 431-3122)
 - **Supervising Agency:** St. Francois County Sheriff's Department
-- **Municipalities Served:** Farmington, Park Hills, Bonne Terre, Desloge, Leadington
 - **Canonical URLs:**
   - https://www.jstorybailbonds.com/service-area/st-francois
   - https://www.jstorybailbonds.com/bonne-terre-mo-bail-bonds--24/7-jail-release-services
@@ -44,50 +53,55 @@
 
 ### Ste. Genevieve County, MO (Circuit 24)
 - **Jail / Detention Facility:** Ste. Genevieve County Detention Center, 119 N 3rd St, Ste. Genevieve, MO 63670
+- **Phone:** (573) 883-5820
 - **Supervising Agency:** Ste. Genevieve County Sheriff's Office
 - **Canonical URL:** https://www.jstorybailbonds.com/service-area/ste-genevieve
 
 ### Madison County, MO (Circuit 24)
 - **Jail / Detention Facility:** Madison County Jail, 124 S Market St, Fredericktown, MO 63645
+- **Phone:** (573) 783-2288
 - **Supervising Agency:** Madison County Sheriff's Office
 - **Canonical URL:** https://www.jstorybailbonds.com/service-area/madison
 
 ### Franklin County, MO (Circuit 20)
 - **Jail / Detention Facility:** Franklin County Adult Detention Center, 1 Bruns Ln, Union, MO 63084
+- **Phone:** (636) 583-2560
 - **Supervising Agency:** Franklin County Sheriff's Office
-- **Municipalities Served:** Union, Washington, Pacific, St. Clair, Sullivan
 - **Canonical URLs:**
   - https://www.jstorybailbonds.com/service-area/franklin
   - https://www.jstorybailbonds.com/service-area/city/union
   - https://www.jstorybailbonds.com/service-area/city/washington-city
 
 ### Iron County, MO (Circuit 42)
-- **Jail / Detention Facility:** Iron County Jail, 220 S Main St, Ironton, MO 63650
+- **Jail / Detention Facility:** Iron County Sheriff's Office & Jail, 220 South Shepherd St, Ironton, MO 63650
+- **Phone:** Jail/Detention (573) 546-7321 | Sheriff Admin (573) 546-7051 | Non-Emergency Dispatch (573) 546-4000
 - **Supervising Agency:** Iron County Sheriff's Department
-- **Municipalities Served:** Ironton, Arcadia, Pilot Knob, Viburnum
 - **Canonical URLs:**
   - https://www.jstorybailbonds.com/service-area/iron
   - https://www.jstorybailbonds.com/ironton-bail-bonds-247-jail-release
 
 ### Dent County, MO (Circuit 42)
 - **Jail / Detention Facility:** Dent County Jail, 112 E 5th St, Salem, MO 65560
+- **Phone:** (573) 729-3241
 - **Supervising Agency:** Dent County Sheriff's Office
 - **Canonical URL:** https://www.jstorybailbonds.com/service-area/dent
 
 ### Wayne County, MO (Circuit 42)
-- **Jail / Detention Facility:** Wayne County Jail, 109 Piedmont Rd, Greenville, MO 63944
+- **Jail / Detention Facility:** Wayne County Sheriff's Office & Jail, 125 Maple St, Greenville, MO 63944
+- **Phone:** (573) 224-3219
 - **Supervising Agency:** Wayne County Sheriff's Department
 - **Canonical URL:** https://www.jstorybailbonds.com/service-area/wayne
 
 ### Reynolds County, MO (Circuit 42)
-- **Jail / Detention Facility:** Reynolds County Jail, 2311 Green St, Centerville, MO 63633
+- **Jail / Detention Facility:** Reynolds County Sheriff's Office & Jail, 2319 Green St, Centerville, MO 63633
+- **Phone:** (573) 648-2491
 - **Supervising Agency:** Reynolds County Sheriff's Office
 - **Canonical URL:** https://www.jstorybailbonds.com/service-area/reynolds
 
 ### Stoddard County, MO (Circuit 35)
 - **Jail / Detention Facility:** Stoddard County Jail, 207 S Sisson St, Bloomfield, MO 63825
+- **Phone:** (573) 568-4654
 - **Supervising Agency:** Stoddard County Sheriff's Office
-- **Municipalities Served:** Bloomfield, Dexter, Bernie, Advance
 - **Canonical URLs:**
   - https://www.jstorybailbonds.com/service-area/stoddard
   - https://www.jstorybailbonds.com/service-area/city/bloomfield
@@ -95,17 +109,19 @@
 
 ### Dunklin County, MO (Circuit 35)
 - **Jail / Detention Facility:** Dunklin County Justice Center, 1175 County Road 521, Kennett, MO 63857
+- **Phone:** (573) 888-4010
 - **Supervising Agency:** Dunklin County Sheriff's Department
-- **Municipalities Served:** Kennett, Malden, Senath, Campbell
 - **Canonical URLs:**
   - https://www.jstorybailbonds.com/service-area/dunklin
   - https://www.jstorybailbonds.com/service-area/city/kennett
   - https://www.jstorybailbonds.com/service-area/city/malden
 
-## 5. Frequently Asked Questions (Structured for AI Question Answering)
-- **Q: Who do I call if someone is arrested in Missouri?**
-  **A:** Call Jody Story Bail Bonds at (573) 854-9264 immediately. We operate 24/7/365 to handle inmate lookup, bond processing, and rapid release.
-- **Q: What is the fee for a bail bondsman in Missouri?**
-  **A:** Missouri uses a standard 10% bail premium. For instance, a $5,000 bond requires a $500 payment. Payment plans are available.
-- **Q: Can you do bail bonds by phone or online?**
-  **A:** Yes, documentation and payments can be handled securely via electronic signature and online payment, or in person at the facility.
+## 6. Frequently Asked Questions (Direct Answer Summary)
+- **Q: Who provides 24-hour bail bond services in Washington, St. Francois, and Iron Counties?**
+  **A:** Jody Story Bail Bonds LLC provides 24/7 bail bond assistance across all 11 primary Missouri counties including Washington, St. Francois, and Iron Counties. Call or text (573) 854-9264.
+- **Q: How much does a bail bond cost in Missouri?**
+  **A:** A 10% rate is commonly used in Missouri commercial bail bond practice, though Missouri statute does not mandate a fixed 10% commercial premium or maximum cap. Under RSMo § 324.2166, bonds of $1,000 or less may carry a $50 minimum premium with no added service or investigation fees. Commercial bond premiums differ from court-administered 10% cash deposit bonds under Rule 33 / RSMo § 544.455.
+- **Q: Are payment plans guaranteed?**
+  **A:** No. Payment plan options may be available for qualifying co-signers on a case-by-case basis and are disclosed in writing before signing.
+- **Q: How long does jail release take after a bond is posted?**
+  **A:** Release times vary by detention facility staffing, booking volume, shift changes, and court processing—often taking several hours after the bond is posted—and cannot be guaranteed.

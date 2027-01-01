@@ -34,8 +34,8 @@ export const countyDetailsMap: Record<string, DetailedCountyInfo> = {
     nearbyStreets: 'W High St, N Mine St, Missouri St, and Breton St',
     localCourts: ['24th Judicial Circuit Court - Washington County', 'Potosi Municipal Court'],
     majorCities: ['Potosi', 'Mineral Point', 'Caledonia', 'Irondale', 'Belgrade'],
-    customIntro: "Washington County, Missouri, is our home base at Jody Story Bail Bonds. Rooted right here in Potosi, our strong local connections help us provide the fastest service possible. Whether you're in Mineral Point, Caledonia, Irondale, or Belgrade, we know the area and the local system inside and out.",
-    localProcedures: 'Bail bonds are processed 24/7 directly at the Washington County Jail in Potosi. Once a judge sets a bail amount, our licensed agents lodge certified paperwork immediately to secure fast inmate release.',
+    customIntro: "Washington County, Missouri, is our home base at Jody Story Bail Bonds LLC. Based in Potosi, we provide 24/7 bail bond assistance for Mineral Point, Caledonia, Irondale, Belgrade, and surrounding Washington County communities.",
+    localProcedures: 'Bail bond paperwork is prepared and submitted 24/7 for the Washington County Jail (116 W High St, Potosi, MO 63664; phone: (573) 438-5478) once the court sets bail. Release timing depends on facility staffing and processing.',
     extendedContent: tier1Data['washington']
   },
   'st-francois': {
@@ -49,8 +49,8 @@ export const countyDetailsMap: Record<string, DetailedCountyInfo> = {
     nearbyStreets: 'Doubet Rd, Karsch Blvd, Liberty St, and Columbia St',
     localCourts: ['24th Judicial Circuit Court - St. Francois County', 'Farmington Municipal Court', 'Park Hills Municipal Court'],
     majorCities: ['Farmington', 'Park Hills', 'Bonne Terre', 'Desloge', 'Leadington'],
-    customIntro: "St. Francois County is one of our key service hubs covering Farmington, Park Hills, Bonne Terre, Desloge, and Leadington. Our local bondsmen are standing by 24/7 to handle the 24th Judicial Circuit and St. Francois County Detention Center paperwork quickly.",
-    localProcedures: 'Bail processing occurs 24/7 at the St. Francois County Detention Center on Doubet Road. Upon bail determination, our bondsmen file certified surety forms for prompt release.',
+    customIntro: "St. Francois County is one of our primary service areas covering Farmington, Park Hills, Bonne Terre, Desloge, and Leadington. Call 24/7 for bail bond assistance involving the 24th Judicial Circuit and the St. Francois County Detention Center.",
+    localProcedures: 'Bail bond paperwork is coordinated 24/7 for the St. Francois County Detention Center (1550 Doubet Rd, Farmington, MO 63640; phone: (573) 756-3252) after bail is set. Release timing depends on jail staffing and intake volume.',
     extendedContent: tier1Data['st-francois']
   },
   'ste-genevieve': {
@@ -103,14 +103,14 @@ export const countyDetailsMap: Record<string, DetailedCountyInfo> = {
     name: 'Iron County',
     countySeat: 'Ironton',
     jailName: 'Iron County Jail',
-    jailAddress: '220 S Main St, Ironton, MO 63650',
+    jailAddress: '220 South Shepherd St, Ironton, MO 63650',
     sheriffOffice: "Iron County Sheriff's Department",
     highways: 'Missouri Route 21, Missouri Route 72, and Missouri Route 49',
-    nearbyStreets: 'S Main St, Wayne St, Knob St, and Marble St',
+    nearbyStreets: 'S Shepherd St, S Main St, Wayne St, and Knob St',
     localCourts: ['42nd Judicial Circuit Court - Iron County', 'Ironton Municipal Court'],
     majorCities: ['Ironton', 'Pilot Knob', 'Arcadia', 'Viburnum', 'Belleview'],
-    customIntro: "In Ironton, Pilot Knob, Arcadia, and Viburnum, Jody Story Bail Bonds is available 24/7. We provide compassionate, fast bail services for the 42nd Judicial Circuit Court and Iron County Jail.",
-    localProcedures: 'Bail postings are accepted 24/7 at the Iron County Jail in Ironton. Our agents file certified paperwork directly with jail deputies.',
+    customIntro: "In Ironton, Pilot Knob, Arcadia, and Viburnum, Jody Story Bail Bonds LLC is available 24/7 for confidential bail bond assistance covering the 42nd Judicial Circuit Court and Iron County Jail.",
+    localProcedures: 'Bail bond paperwork is coordinated 24/7 for the Iron County Jail (220 South Shepherd St, Ironton, MO 63650; Jail: (573) 546-7321, Sheriff Admin: (573) 546-7051, Non-Emergency Dispatch: (573) 546-4000). Release timing varies by facility staffing and processing.',
     extendedContent: tier1Data['iron']
   },
   dent: {
@@ -133,14 +133,14 @@ export const countyDetailsMap: Record<string, DetailedCountyInfo> = {
     name: 'Wayne County',
     countySeat: 'Greenville',
     jailName: 'Wayne County Jail',
-    jailAddress: '109 Piedmont Rd, Greenville, MO 63944',
+    jailAddress: '125 Maple St, Greenville, MO 63944',
     sheriffOffice: "Wayne County Sheriff's Department",
     highways: 'U.S. Route 67, Missouri Route 34, and Missouri Route 172',
-    nearbyStreets: 'Piedmont Rd, Main St, Walnut St, and Court St',
+    nearbyStreets: 'Maple St, Main St, Walnut St, and Court St',
     localCourts: ['42nd Judicial Circuit Court - Wayne County'],
     majorCities: ['Greenville', 'Piedmont', 'Patterson', 'Williamsville', 'Hiram'],
-    customIntro: "Jody Story Bail Bonds provides 24-hour bail services in Greenville, Piedmont, and Wayne County. We coordinate with the 42nd Judicial Circuit and Wayne County Sheriff staff for immediate release.",
-    localProcedures: 'Bail forms are submitted 24/7 at the Wayne County Jail on Piedmont Road in Greenville to start the release process immediately.',
+    customIntro: "Jody Story Bail Bonds LLC provides 24-hour bail bond assistance in Greenville, Piedmont, and across Wayne County for the 42nd Judicial Circuit.",
+    localProcedures: 'Bail bond paperwork is coordinated 24/7 for the Wayne County Sheriff\'s Office & Jail (125 Maple St, Greenville, MO 63944; phone: (573) 224-3219). Release timing depends on facility processing.',
     extendedContent: tier1Data['wayne']
   },
   reynolds: {
@@ -148,14 +148,14 @@ export const countyDetailsMap: Record<string, DetailedCountyInfo> = {
     name: 'Reynolds County',
     countySeat: 'Centerville',
     jailName: 'Reynolds County Jail',
-    jailAddress: '2311 Green St, Centerville, MO 63633',
+    jailAddress: '2319 Green St, Centerville, MO 63633',
     sheriffOffice: "Reynolds County Sheriff's Office",
     highways: 'Missouri Route 21, Missouri Route 72, and Missouri Route 106',
     nearbyStreets: 'Green St, Main St, Pine St, and Elm St',
     localCourts: ['42nd Judicial Circuit Court - Reynolds County'],
     majorCities: ['Centerville', 'Ellington', 'Lesterville', 'Bunker', 'Redford'],
-    customIntro: "Serving Centerville, Ellington, Lesterville, and Bunker, Jody Story Bail Bonds offers prompt 24/7 bail assistance throughout Reynolds County.",
-    localProcedures: 'Bail bonds are accepted 24 hours a day at the Reynolds County Jail in Centerville once bail terms are finalized.',
+    customIntro: "Serving Centerville, Ellington, Lesterville, and Bunker, Jody Story Bail Bonds LLC offers 24/7 bail bond assistance throughout Reynolds County.",
+    localProcedures: 'Bail bond paperwork is coordinated 24/7 for the Reynolds County Sheriff\'s Office & Jail (2319 Green St, Centerville, MO 63633; phone: (573) 648-2491) once bail terms are finalized.',
     extendedContent: tier1Data['reynolds']
   },
   stoddard: {

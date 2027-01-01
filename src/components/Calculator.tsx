@@ -1,13 +1,17 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calculator as CalcIcon, Info, HelpCircle } from 'lucide-react';
+import { Calculator as CalcIcon } from 'lucide-react';
+import { BUSINESS } from '../config/business';
 
 export default function Calculator() {
   const [bondAmount, setBondAmount] = useState<number>(1000);
-  const feePercentage = 0.10; // 10% standard
+  const feePercentage = 0.10; // Common Missouri commercial bail bond estimate (not a statutory mandate)
 
-  const fee = useMemo(() => bondAmount * feePercentage, [bondAmount]);
+  const fee = useMemo(() => {
+    if (bondAmount <= 0) return 0;
+    return Math.round(bondAmount * feePercentage);
+  }, [bondAmount]);
 
   return (
     <section id="calculator" className="py-32 bg-brand-muted">
@@ -16,17 +20,20 @@ export default function Calculator() {
           <div>
             <span className="text-[10px] uppercase font-bold tracking-[0.3em] text-brand-accent mb-4 block">Fee Transparency</span>
             <h2 className="font-serif text-4xl md:text-5xl font-normal text-white mb-8">
-              Bail Bond <span className="text-brand-accent italic font-bold">Calculator</span>
+              Bail Bond <span className="text-brand-accent italic font-bold">Estimator</span>
             </h2>
-            <p className="text-brand-text-dim text-lg mb-10 leading-relaxed font-light">
-              Understand your obligation clearly with no hidden costs. Most bonds require a non-refundable premium set by law.
+            <p className="text-brand-text-dim text-lg mb-8 leading-relaxed font-light">
+              {BUSINESS.pricingPolicy.typicalRateNote}
+            </p>
+            <p className="text-brand-text-dim text-xs mb-10 leading-relaxed font-light">
+              {BUSINESS.pricingPolicy.smallBondStatuteNote}
             </p>
             
             <div className="space-y-6">
               {[
-                "Strict adherence to legal fee caps",
-                "Interest-free financing for qualified co-signers",
-                "Complimentary case assessment",
+                "Written fee disclosure before signing",
+                "Payment plans reviewed case by case (not guaranteed)",
+                "24/7 phone quotes at (573) 854-9264",
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-4 text-white/90">
                   <div className="w-1.5 h-1.5 bg-brand-accent rotate-45" />
@@ -42,7 +49,7 @@ export default function Calculator() {
             
             <div className="flex items-center gap-3 mb-10 text-brand-accent">
               <CalcIcon className="w-5 h-5" />
-              <h3 className="text-xs font-bold uppercase tracking-[0.3em]">Premium Estimator</h3>
+              <h3 className="text-xs font-bold uppercase tracking-[0.3em]">Sample 10% Estimate</h3>
             </div>
             
             <div className="space-y-10">
@@ -80,8 +87,8 @@ export default function Calculator() {
               
               <div className="p-8 bg-brand-bg border border-brand-border flex justify-between items-center shadow-[inset_0_0_20px_rgba(0,210,255,0.05)]">
                 <div>
-                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">Calculated Premium</div>
-                  <div className="text-[9px] text-brand-accent-light mt-1 uppercase tracking-tighter">Standard 10% Legal Rate</div>
+                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">Estimated Fee (10% Example)</div>
+                  <div className="text-[9px] text-brand-accent-light mt-1 uppercase tracking-tighter">Not a statutory mandate; confirm final quote by phone</div>
                 </div>
                 <div className="text-4xl font-mono font-bold text-brand-accent tracking-tighter drop-shadow-[0_0_10px_rgba(255,184,0,0.3)]">
                   <span className="text-xl mr-1 font-serif italic">$</span>
@@ -90,8 +97,11 @@ export default function Calculator() {
               </div>
               
               <Link to="/#contact" className="w-full bg-brand-accent text-black py-5 text-xs font-bold uppercase tracking-[0.2em] hover:bg-brand-accent/90 transition-all shadow-xl shadow-brand-accent/5 block text-center">
-                Request Immediate Assistance
+                Request a Direct Quote
               </Link>
+              <p className="text-[10px] text-brand-text-dim leading-relaxed font-light">
+                {BUSINESS.pricingPolicy.depositBondDistinction}
+              </p>
             </div>
           </div>
         </div>

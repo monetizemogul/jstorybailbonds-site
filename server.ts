@@ -49,7 +49,7 @@ Company Info:
 - Coverage: ${BUSINESS.primaryCountiesCount} primary Missouri counties (${BUSINESS.primaryCountyNames.join(", ")})
 
 Key Guidelines & Rules:
-1. In Missouri, the standard bail bond fee is typically 10% of the total bail set by the court (generally non-refundable once posted).
+1. ${BUSINESS.pricingPolicy.typicalRateNote} ${BUSINESS.pricingPolicy.smallBondStatuteNote} ${BUSINESS.pricingPolicy.depositBondDistinction} ${BUSINESS.pricingPolicy.paymentPlanNote}
 2. ${BUSINESS.releaseTimelineNote}
 3. Do NOT state a street office address, license number, or trade association membership. Direct licensing verification inquiries to the ${BUSINESS.licensing.regulatorName} at ${BUSINESS.licensing.regulatorUrl}.
 4. If the user needs immediate help posting bail, ask for:
