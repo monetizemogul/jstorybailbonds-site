@@ -17,7 +17,7 @@ export default function Footer() {
   return (
     <footer className="bg-brand-bg text-brand-text pt-24 pb-28 border-t border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 lg:grid-cols-5 gap-16 mb-20">
+        <div className="grid md:grid-cols-4 lg:grid-cols-6 gap-12 lg:gap-10 mb-20">
           <div className="col-span-1 md:col-span-2 lg:col-span-2">
             <div className="mb-8">
               <Link to="/" className="flex items-center gap-4 group">

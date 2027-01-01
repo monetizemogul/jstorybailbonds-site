@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { Calculator as CalcIcon } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 
@@ -64,7 +63,8 @@ export default function Calculator() {
                     type="number" 
                     value={bondAmount || ''}
                     onChange={(e) => {
-                      const val = Math.max(0, Math.min(10000000, Number(e.target.value)));
+                      const parsed = Number(e.target.value);
+                      const val = Number.isFinite(parsed) ? Math.max(0, Math.min(10000000, parsed)) : 0;
                       setBondAmount(val);
                     }}
                     className="w-full bg-transparent border-b border-brand-border py-4 pl-8 pr-4 text-4xl font-mono font-bold text-white focus:outline-none focus:border-brand-accent transition-all"

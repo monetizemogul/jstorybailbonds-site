@@ -165,7 +165,7 @@ function createRateLimiter(windowMs: number, maxRequests: number) {
 
 function sanitizeChatHistory(raw: unknown): Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> {
   if (!Array.isArray(raw)) return [];
-  return raw
+  const cleaned = raw
     .slice(-12)
     .filter((entry: any) => entry && (entry.role === "user" || entry.role === "model"))
     .map((entry: any) => {
@@ -174,6 +174,8 @@ function sanitizeChatHistory(raw: unknown): Array<{ role: "user" | "model"; part
       return { role: entry.role as "user" | "model", parts: [{ text }] };
     })
     .filter((entry) => entry.parts[0].text.length > 0);
+  const firstUserIdx = cleaned.findIndex((entry) => entry.role === "user");
+  return firstUserIdx === -1 ? [] : cleaned.slice(firstUserIdx);
 }
 
 const contactRateLimit = createRateLimiter(10 * 60 * 1000, 5);
@@ -450,11 +452,11 @@ async function startServer() {
       }
 
       if (!ai) {
-        return res.status(200).json({ text: "Demo mode: AI features will be available once a GEMINI_API_KEY is configured. Please call or text us at (573) 854-9264 for immediate assistance." });
+        return res.status(200).json({ text: "For immediate 24/7 Missouri bail bond assistance, please call or text Jody Story Bail Bonds directly at (573) 854-9264." });
       }
 
       const response = await ai.models.generateContent({
-        model: "gemini-3.6-flash",
+        model: "gemini-helium",
         contents: contents,
         config: {
           systemInstruction: SYSTEM_PROMPT,

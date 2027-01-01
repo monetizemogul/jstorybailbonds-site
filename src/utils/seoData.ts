@@ -333,7 +333,7 @@ export function getSeoForCounty(countyId: string): SeoMetadata | null {
       <p><strong>Immediate 24/7 Dispatch:</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
       <p>${escapeHtml(details.customIntro)}</p>
     </header>
-    <main>
+    <main id="main-content">
       ${details.extendedContent?.overview ? `
       <section>
         <h2>24/7 Bail Bond Services in ${escapeHtml(county.name)}, Missouri</h2>
@@ -528,7 +528,7 @@ export function getSeoForCity(cityId: string): SeoMetadata | null {
       <p>${escapeHtml(city.description)}</p>
       <p><a href="/service-area/${escapeHtml(city.countyId)}">View full ${escapeHtml(city.countyName)} bail bond guide</a></p>
     </header>
-    <main>
+    <main id="main-content">
       <section>
         <h2>Fast Jail Release &amp; Local Overview for ${escapeHtml(city.name)}</h2>
         ${cityExtended?.overview
@@ -669,7 +669,7 @@ export function getSeoForHome(): SeoMetadata {
       <p><strong>Instant 24-Hour Dispatch:</strong> <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a></p>
       <p>One Call Away From Setting You Free! Serving ${BUSINESS.primaryCountiesCount} primary counties in Missouri with professional, discreet, and rapid bail bond assistance.</p>
     </header>
-    <main>
+    <main id="main-content">
       <section id="how-it-works">
         <h2>How the Bail Process Works</h2>
         <p>Reliable assistance around the clock, 365 days a year, with flexible payment plans to help bring your loved ones home.</p>
@@ -740,7 +740,7 @@ export function getHtmlFallbackFor404(): string {
       <p><strong>Need immediate 24/7 bail assistance in Missouri?</strong> Call <a href="${PHONE_HREF}">${escapeHtml(PHONE_NUMBER)}</a>.</p>
       <p><a href="/">Return to the Jody Story Bail Bonds Homepage</a></p>
     </header>
-    <main>
+    <main id="main-content">
       <section>
         <h2>Explore Active Missouri Service Counties</h2>
         <ul>

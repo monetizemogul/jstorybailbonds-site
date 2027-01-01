@@ -49,7 +49,7 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number }
 
 function sanitizeHistory(raw: unknown): Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> {
   if (!Array.isArray(raw)) return [];
-  return raw
+  const cleaned = raw
     .slice(-12)
     .filter((entry: any) => entry && (entry.role === 'user' || entry.role === 'model'))
     .map((entry: any) => {
@@ -58,6 +58,8 @@ function sanitizeHistory(raw: unknown): Array<{ role: 'user' | 'model'; parts: A
       return { role: entry.role as 'user' | 'model', parts: [{ text }] };
     })
     .filter((entry) => entry.parts[0].text.length > 0);
+  const firstUserIdx = cleaned.findIndex((entry) => entry.role === 'user');
+  return firstUserIdx === -1 ? [] : cleaned.slice(firstUserIdx);
 }
 
 const SYSTEM_PROMPT = `
@@ -163,7 +165,7 @@ export default async function handler(req: any, res: any) {
 
     const ai = new GoogleGenAI({ apiKey: geminiApiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-3.6-flash',
+      model: 'gemini-helium',
       contents,
       config: { systemInstruction: SYSTEM_PROMPT },
     });

@@ -5,27 +5,6 @@ import { cn } from '../lib/utils';
 
 import { BUSINESS } from '../config/business';
 
-const SYSTEM_PROMPT = `
-You are the AI Assistant for "${BUSINESS.legalName}".
-Your goal is to provide helpful, calm, and factual information about the bail bond process.
-IMPORTANT: ${BUSINESS.legalDisclaimer}
-Company Info:
-- Name: ${BUSINESS.legalName}
-- Model: ${BUSINESS.businessType} based in ${BUSINESS.location.locality}, ${BUSINESS.location.region}
-- Hours: ${BUSINESS.hoursDescription}
-- Areas Served: ${BUSINESS.primaryCountiesCount} primary counties in Missouri (${BUSINESS.primaryCountyNames.join(', ')}).
-- Phone: ${BUSINESS.phone.display}
-- Email: ${BUSINESS.email}
-- Website: ${BUSINESS.siteUrl}
-- Tone: Empathetic, professional, and direct.
-Key Info to share:
-1. We are available 24/7 by phone at ${BUSINESS.phone.display}.
-2. ${BUSINESS.pricingPolicy.typicalRateNote} ${BUSINESS.pricingPolicy.smallBondStatuteNote} ${BUSINESS.pricingPolicy.depositBondDistinction} ${BUSINESS.pricingPolicy.paymentPlanNote}
-3. ${BUSINESS.releaseTimelineNote}
-4. Do NOT state a street office address, license number, or trade association membership. Direct licensing verification inquiries to the ${BUSINESS.licensing.regulatorName} at ${BUSINESS.licensing.regulatorUrl}.
-5. If asked for legal advice or attorney representation, politely decline and recommend consulting a licensed Missouri attorney.
-`;
-
 interface AIChatOverlayProps {
   onClose: () => void;
 }
@@ -55,38 +34,60 @@ export default function AIChatOverlay({ onClose }: AIChatOverlayProps) {
     setIsLoading(true);
 
     try {
-      const history = messages.map(msg => ({
-        role: msg.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: msg.content }],
-      }));
-
-      // Add system prompt to history as first message if history is empty or as context
-      if (history.length === 0) {
-        history.push({ role: 'user', parts: [{ text: SYSTEM_PROMPT }] });
-        history.push({ role: 'model', parts: [{ text: "Understood. I will act as the Jody Story Bail Bonds AI Assistant." }] });
-      }
+      // Omit leading assistant greeting so conversation history always starts with a user turn.
+      const firstUserIdx = messages.findIndex((msg) => msg.role === 'user');
+      const history = firstUserIdx === -1
+        ? []
+        : messages.slice(firstUserIdx).map((msg) => ({
+            role: msg.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: msg.content }],
+          }));
 
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           message: sanitizedInput,
-          history: history 
+          history,
         }),
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error("Failed to connect to chat service");
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content:
+              typeof data.text === 'string' && data.text.trim()
+                ? data.text
+                : `I'm having trouble connecting right now. Please call or text us at ${BUSINESS.phone.display} for 24/7 assistance.`,
+          },
+        ]);
+        return;
       }
 
-      const data = await response.json();
-      
-      setMessages(prev => [...prev, { role: 'assistant', content: data.text || "I'm sorry, I couldn't process that. Please call our office." }]);
-    } catch (error) {
-      console.error(error);
-      setMessages(prev => [...prev, { role: 'assistant', content: "I'm having trouble connecting. Please call us at 573-854-9264 for immediate assistance." }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content:
+            typeof data.text === 'string' && data.text.trim()
+              ? data.text
+              : `I'm sorry, I couldn't process that. Please call or text ${BUSINESS.phone.display} for immediate assistance.`,
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: `I'm having trouble connecting. Please call or text us at ${BUSINESS.phone.display} for immediate assistance.`,
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }

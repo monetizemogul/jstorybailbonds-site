@@ -254,7 +254,7 @@ export default function BailDispatcherOverlay({ onClose }: BailDispatcherOverlay
               <div className="space-y-2 text-[10px] text-brand-text-dim uppercase tracking-widest font-medium">
                 <div className="flex justify-between"><span>Defendant:</span> <span className="text-white">{intake.defendantName}</span></div>
                 <div className="flex justify-between"><span>County:</span> <span className="text-white">{intake.county}</span></div>
-                <div className="flex justify-between"><span>Bond:</span> <span className="text-white">${intake.bondAmount}</span></div>
+                <div className="flex justify-between"><span>Bond:</span> <span className="text-white">{/^\d/.test(intake.bondAmount.trim()) ? `$${intake.bondAmount.trim()}` : (intake.bondAmount.trim() || 'Unknown')}</span></div>
               </div>
             </div>
             
