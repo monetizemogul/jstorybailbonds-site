@@ -10,7 +10,7 @@ import {
   sendChatLeadAlert,
   sendLeadEmail,
   stripHeaderControls,
-} from "./api/_lib/email";
+} from "./api/_lib/email.js";
 import {
   BARE_HOST,
   CANONICAL_HOST,

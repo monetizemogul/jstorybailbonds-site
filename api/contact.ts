@@ -1,4 +1,4 @@
-import { EMAIL_REGEX, sendLeadEmail, stripHeaderControls } from './_lib/email';
+import { EMAIL_REGEX, sendLeadEmail, stripHeaderControls } from './_lib/email.js';
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;

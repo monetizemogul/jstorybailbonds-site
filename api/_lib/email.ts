@@ -55,7 +55,6 @@ export async function sendLeadEmail(payload: LeadEmailPayload): Promise<LeadEmai
     };
   }
 
-  const resend = new Resend(apiKey);
   const isDispatcher = payload.source === 'express-dispatcher';
   const safeEmailRaw = payload.email ? stripHeaderControls(payload.email) : '';
   const hasValidReplyTo = safeEmailRaw.length > 0 && EMAIL_REGEX.test(safeEmailRaw);
@@ -71,8 +70,10 @@ export async function sendLeadEmail(payload: LeadEmailPayload): Promise<LeadEmai
   const subjectPrefix = isDispatcher ? 'Express Dispatch Lead' : 'New Bail Bond Lead';
   const subject = stripHeaderControls(`${subjectPrefix}: ${payload.name} (${payload.county})`).slice(0, 180);
 
+  let resend: Resend | null = null;
   let adminSent = false;
   try {
+    resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
       from: fromEmail,
       to: [contactEmail],
@@ -109,7 +110,7 @@ export async function sendLeadEmail(payload: LeadEmailPayload): Promise<LeadEmai
   // Send a minimal confirmation only to validated main contact-form emails
   // (never echo untrusted user input, mitigating spam/phishing relay abuse).
   let clientSent = false;
-  if (adminSent && !isDispatcher && hasValidReplyTo) {
+  if (resend && adminSent && !isDispatcher && hasValidReplyTo) {
     try {
       const { data, error } = await resend.emails.send({
         from: fromEmail,
@@ -160,7 +161,6 @@ export async function sendChatLeadAlert(payload: ChatLeadAlertPayload): Promise<
   const { apiKey, contactEmail, fromEmail } = getResendConfig();
   if (!apiKey) return false;
 
-  const resend = new Resend(apiKey);
   const cleanPhone = payload.detectedPhone ? stripHeaderControls(payload.detectedPhone) : '';
   const cleanEmail = payload.detectedEmail ? stripHeaderControls(payload.detectedEmail) : '';
   const hasValidReplyTo = cleanEmail.length > 0 && EMAIL_REGEX.test(cleanEmail);
@@ -181,6 +181,7 @@ export async function sendChatLeadAlert(payload: ChatLeadAlertPayload): Promise<
   const subject = stripHeaderControls(`AI Chat Lead Notification (${subjectTag})`).slice(0, 180);
 
   try {
+    const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
       from: fromEmail,
       to: [contactEmail],

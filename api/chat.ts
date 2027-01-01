@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { sendChatLeadAlert } from './_lib/email';
+import { sendChatLeadAlert } from './_lib/email.js';
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 15;
