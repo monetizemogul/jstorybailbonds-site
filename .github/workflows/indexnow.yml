@@ -1,0 +1,147 @@
+name: IndexNow
+
+on:
+  repository_dispatch:
+    types:
+      - vercel.deployment.success
+      - vercel.deployment.promoted
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate live site and report URLs without sending IndexNow POST"
+        required: false
+        type: boolean
+        default: false
+      rebaseline:
+        description: "Explicitly rebuild baseline and submit all canonical URLs once (use only after artifact expiration or intentional full reset)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Submit changed canonical URLs to IndexNow
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'repository_dispatch' &&
+        (github.event.action == 'vercel.deployment.success' || github.event.action == 'vercel.deployment.promoted') &&
+        github.event.client_payload.environment == 'production') ||
+      (github.event_name == 'deployment_status' &&
+        github.event.deployment_status.state == 'success' &&
+        (github.event.deployment.environment == 'Production' || github.event.deployment.environment == 'production')) ||
+      (github.event_name == 'workflow_dispatch' &&
+        github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+
+    steps:
+      - name: Checkout repository (read-only)
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Verify event eligibility
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          CLIENT_PAYLOAD_ENV: ${{ github.event.client_payload.environment }}
+          DEPLOYMENT_STATE: ${{ github.event.deployment_status.state }}
+          DEPLOYMENT_ENV: ${{ github.event.deployment.environment }}
+          GITHUB_REF: ${{ github.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          node --input-type=module -e '
+            import { evaluateGitHubEvent } from "./scripts/indexnow/runner.mjs";
+            const res = evaluateGitHubEvent({
+              eventName: process.env.EVENT_NAME,
+              action: process.env.EVENT_ACTION,
+              clientPayloadEnv: process.env.CLIENT_PAYLOAD_ENV,
+              deploymentState: process.env.DEPLOYMENT_STATE,
+              deploymentEnv: process.env.DEPLOYMENT_ENV,
+              ref: process.env.GITHUB_REF,
+              defaultBranch: process.env.DEFAULT_BRANCH,
+            });
+            console.log(res.reason);
+            if (!res.run) process.exit(78);
+          '
+
+      - name: Restore previous successful IndexNow baseline artifact
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p .indexnow-state
+          ARTIFACTS_JSON=$(gh api "repos/${REPO}/actions/artifacts?name=indexnow-baseline&per_page=100")
+          ARTIFACT_ID=$(printf '%s' "${ARTIFACTS_JSON}" \
+            | jq -r '.artifacts | map(select(.expired == false)) | sort_by(.created_at) | last | .id // empty')
+          TOTAL_BASELINES=$(printf '%s' "${ARTIFACTS_JSON}" | jq -r '.total_count // 0')
+
+          if [ -n "${ARTIFACT_ID}" ]; then
+            echo "Found active baseline artifact id=${ARTIFACT_ID}"
+            gh api "repos/${REPO}/actions/artifacts/${ARTIFACT_ID}/zip" > .indexnow-state/baseline.zip
+            unzip -o .indexnow-state/baseline.zip -d .indexnow-state
+            rm -f .indexnow-state/baseline.zip
+            if [ -f .indexnow-state/baseline.json ]; then
+              echo "baseline_status=present" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Active baseline artifact id=${ARTIFACT_ID} did not contain baseline.json; failing closed."
+            echo "baseline_status=missing_after_prior" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Use indexnow-baseline artifact history (not workflow run count) so skipped
+          # preview runs and successful dry_run runs never trigger a false expiration.
+          if [ "${TOTAL_BASELINES}" -gt 0 ]; then
+            echo "No active baseline artifact remains, but ${TOTAL_BASELINES} expired/prior baseline artifact record(s) exist."
+            echo "baseline_status=missing_after_prior" >> "$GITHUB_OUTPUT"
+          else
+            echo "No prior accepted IndexNow baseline artifact exists; treating as initial run."
+            echo "baseline_status=initial" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run IndexNow validation and single-batch submission
+        env:
+          BASELINE_STATUS: ${{ steps.restore.outputs.baseline_status }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}
+          REBASELINE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.rebaseline || 'false' }}
+          EXPECTED_COMMIT: ${{ github.event.client_payload.git.sha || github.event.deployment.sha || '' }}
+        run: |
+          mkdir -p .indexnow-state/out
+          ARGS=("--baseline-status=${BASELINE_STATUS}" "--manifest-out=.indexnow-state/out/baseline.json")
+          if [ -f .indexnow-state/baseline.json ]; then
+            ARGS+=("--manifest-in=.indexnow-state/baseline.json")
+          fi
+          if [ "${DRY_RUN}" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          if [ "${REBASELINE}" = "true" ]; then
+            ARGS+=("--rebaseline")
+          fi
+          if [ -n "${EXPECTED_COMMIT}" ]; then
+            ARGS+=("--expected-commit=${EXPECTED_COMMIT}")
+          fi
+          node scripts/indexnow/runner.mjs "${ARGS[@]}"
+
+      - name: Save updated IndexNow baseline artifact
+        if: success() && hashFiles('.indexnow-state/out/baseline.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: indexnow-baseline
+          path: .indexnow-state/out/baseline.json
+          retention-days: 90
+          if-no-files-found: error
